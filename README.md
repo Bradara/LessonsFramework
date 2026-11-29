@@ -520,6 +520,68 @@ toc: true
 
 Версиите на `d3`/`markmap-view`/`markmap-toolbar` (`libs/markmap/`) се управляват от `download_libs.py`. `markmap-embed.js`/`.css` са собствени файлове на проекта (не се вендорват от CDN), както `md-embed.js`.
 
+### Мисловна карта, вградена в урока (един урок – един файл)
+
+Вместо отделен `.md` файл, mermaid кодът може да стои в самия урок в `<script type="text/markdown" id="mindmap-src">…</script>` и да се подаде на `renderMermaidMindmap` като `data:` URL (виж `Lessons/IT/8 клас/6. Правила за използване и инсталиране на периферни устройства.html`):
+
+```js
+const src = document.getElementById('mindmap-src').textContent;
+renderMermaidMindmap('mindmap-svg', 'data:text/markdown;charset=utf-8,' + encodeURIComponent(src));
+```
+
+## 📝 Moodle XML банки с въпроси (`moodle_xml.py`)
+
+Упражненията от уроците се изнасят като банка с въпроси за Moodle (импорт: **Банка с въпроси → Импортиране → формат Moodle XML**), за да се ползват в тестове.
+
+### Структура
+
+```text
+Lessons/<предмет>/<клас>/moodle/
+├── <име на урока>.json   ← спецификация (редактира се на ръка)
+└── <име на урока>.xml    ← генериран файл за импорт в Moodle (не се редактира на ръка)
+```
+
+Папката `moodle/` е в `IGNORE_ITEMS` на `scanner.py` и не се показва в таблото.
+
+### Генериране
+
+```powershell
+python moodle_xml.py "Lessons/IT/8 клас/moodle/6. Правила за използване и инсталиране на периферни устройства.json"
+python moodle_xml.py --all     # всички Lessons/**/moodle/*.json
+```
+
+### Спецификация
+
+```json
+{
+  "category": "ИТ 8 клас/Урок 6 – …",
+  "prefix": "ИТ8-У6",
+  "groups": [
+    {"category": "1. Схема", "questions": [ {"type": "multichoice", "text": "…", "answers": ["…"], "correct": 0} ]}
+  ]
+}
+```
+
+- `category` + `groups[].category` → категории `$course$/top/<category>/<група>` в банката (Moodle ги създава при импорта). Групите позволяват в теста да се теглят случайни въпроси от всяка група.
+- `prefix` → имената на въпросите стават `ИТ8-У6-01 …`, `ИТ8-У6-02 …`.
+- Общи полета на въпрос: `name` (по избор – иначе от текста), `generalfeedback`, `grade` (по подразбиране 1), `penalty`.
+
+| Упражнение в урока | `type` | Полета |
+|---|---|---|
+| Тест с един/няколко верни отговора | `multichoice` | `answers[]`, `correct` (индекс или списък), `feedback[]` |
+| Правилно / грешно | `truefalse` | `answer` (true/false), `feedback` (обяснение при грешка) |
+| Свързване (понятие → значение, разпределяне по групи) | `matching` (в XML: `type="matching"`, не `match`) | `pairs [[въпрос, отговор]]`, `distractors[]` |
+| Подреждане на звена / попълване на празнини с падащо меню | `gapselect` | `text` с `[[1]]…[[n]]`, `options[]` (options[i] е верният за `[[i+1]]`), `extra[]` |
+| Кратък текстов отговор | `shortanswer` | `answers[]` (всички приети), `casesensitive` |
+| Пресмятане (число) | `numerical` | `answer`, `tolerance`, `unit` |
+| Подреждане на стъпки | `ordering` | `items[]` в правилния ред — **изисква типа Ordering** (стандартен от Moodle 4.4, в по-стари версии – плъгин `qtype_ordering`); иначе ползвай `gapselect` |
+
+Скриптът проверява дали XML-ът е добре формиран и дали всеки `[[n]]` присъства в текста. Текстът на въпросите е HTML (без `<p>` се обвива автоматично); отговорите в `matching`/`gapselect` са само текст.
+
+> ℹ️ Въпроси тип „Плъзгане на думи в текст“ (`ddwtos`) и „Есе“ (`essay`) **не се ползват** – всички въпроси трябва да се оценяват автоматично. Вместо тях: `gapselect` (падащо меню в празнините), `matching` (съпоставяне), `shortanswer` или `multichoice`. Скриптът отказва `ddwtos` и `essay`.
+
+> ⚠️ Папката `moodle/` се публикува в GitHub Pages заедно със сайта – отговорите са публично достъпни (както и в самите уроци).
+
 ## 🐛 Troubleshooting
 
 ### CORS грешка / NetworkError (НАЙ-ЧЕСТО)

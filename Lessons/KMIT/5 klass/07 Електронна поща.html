@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Електронна поща - Образователен Портал</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="../../../libs/font-awesome/all.min.css">
+
+    <!-- markmap-embed (интерактивна мисловна карта, вградена по-долу в <script type="text/markdown" id="mindmap-src">) -->
+    <link rel="stylesheet" href="../../../libs/markmap-embed.css">
+
+    <style>
+        :root {
+            --surface: #FFFFFF;
+            --ink: #1B2230;
+            --muted: #55627A;
+            --line: #DAE0EA;
+            --cell: #E9EEF5;
+            --accent: #764ba2;
+            --accent-soft: #EFE9F8;
+            --teal: #1D8073;
+            --teal-soft: #D6EFEB;
+            --red: #C23B4B;
+            --red-soft: #F8DDE0;
+            --on-fill: #1B2230;
+            --b1: #F0B254; --b2: #5CC2B3; --b3: #9DB9EC; --b4: #F08F99;
+            --b5: #A9D691; --b6: #C3AEEA; --b7: #F5A877; --b8: #B7C2D2;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 2rem;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            overflow: clip;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .header-content { position: relative; z-index: 1; }
+        .header h1 { font-size: 2.3rem; font-weight: 700; margin-bottom: 0.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); line-height: 1.2; }
+        .header p { font-size: 1.1rem; font-weight: 300; opacity: 0.95; }
+
+        .content { padding: 3rem 2.5rem; }
+
+        /* Меню за превключване между активностите */
+        .activity-menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 2.5rem; }
+        .menu-btn {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            padding: 0.9rem 1.6rem;
+            border: 2px solid #e2e8f0; border-radius: 12px;
+            background: white; color: #555;
+            font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 600;
+            cursor: pointer; transition: all 0.25s ease;
+        }
+        .menu-btn:hover { border-color: #764ba2; color: #764ba2; }
+        .menu-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: transparent; color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; animation: slideIn 0.4s ease-out; }
+
+        .footer { background: #f8f9fa; padding: 2rem; text-align: center; color: #777; font-size: 0.9rem; }
+
+        /* ---------- Общи ---------- */
+        h2, h3 { margin: 0; line-height: 1.25; }
+        h2 { font-size: 1.5rem; font-weight: 700; color: #4c3a8f; }
+        h3 { font-size: 1.15rem; font-weight: 600; }
+        button { font: inherit; color: inherit; }
+        :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+        .sec-head { display: grid; gap: 8px; margin-bottom: 26px; max-width: 780px; }
+        .sec-head p { color: var(--muted); }
+        .section { margin-top: 3rem; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; border: 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; font-weight: 600; font-size: .95rem; cursor: pointer; justify-self: start; transition: transform .15s, box-shadow .15s; }
+        .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(102,126,234,.4); }
+        .btn.ghost { background: white; color: #764ba2; border: 2px solid #d9d4f2; }
+        .btn.small { padding: 6px 12px; font-size: .85rem; }
+        code { padding: 1px 6px; border-radius: 6px; background: #f2f3f7; font-size: .92em; }
+
+        /* ---------- Урок: карта с теми ---------- */
+        .map-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+        .map { position: relative; }
+        .map svg.links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+        .map-grid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 18px; }
+        .node { position: relative; display: grid; gap: 4px; align-content: center; min-height: 108px; padding: 14px 16px; border-radius: 16px; border: 2px solid transparent; background: var(--surface); box-shadow: 0 2px 10px rgba(27,34,48,.12); text-align: left; cursor: pointer; transition: transform .15s, border-color .15s; }
+        .node:hover { transform: translateY(-2px); }
+        .node .ico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: var(--on-fill); font-size: 16px; }
+        .node strong { font-weight: 600; font-size: 15px; line-height: 1.25; }
+        .node small { font-size: 12.5px; color: var(--muted); line-height: 1.3; }
+        .node[aria-pressed="true"] { border-color: var(--accent); }
+        .node.seen::after { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; top: 8px; right: 10px; font-size: 12px; color: var(--teal); }
+        .center { display: grid; place-items: center; text-align: center; border-radius: 50%; aspect-ratio: 1; max-width: 170px; width: 100%; justify-self: center; align-self: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; padding: 16px; }
+        .center i { font-size: 34px; margin-bottom: 4px; }
+        .center strong { font-size: 19px; line-height: 1.15; display: block; }
+        .detail { position: sticky; top: 16px; display: grid; gap: 16px; padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 4px 18px rgba(0,0,0,.08); min-width: 0; }
+        .detail .chip { justify-self: start; padding: 4px 12px; border-radius: 999px; color: var(--on-fill); font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+        .detail ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+        .detail li::marker { color: var(--accent); }
+        .detail .fun { padding: 12px 14px; border-radius: 12px; background: #fffbea; border-left: 4px solid #E8A33D; font-size: .95rem; }
+        .detail .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .detail .tags span { padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: #4c3a8f; font-size: 13px; font-weight: 600; }
+
+        /* адрес на три части */
+        .addr-demo { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; font-size: 18px; font-weight: 700; }
+        .addr-demo span { display: grid; justify-items: center; padding: 8px 12px; border-radius: 12px; line-height: 1.2; }
+        .addr-demo small { font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 4px; }
+
+        /* правила за безопасност */
+        .rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+        .rule { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; padding: 16px; border-radius: 16px; background: #fafafa; border: 2px solid #eee8f8; }
+        .rule .ri { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--red-soft); color: var(--red); font-size: 18px; }
+        .rule.good .ri { background: var(--teal-soft); color: var(--teal); }
+        .rule p { font-size: .95rem; line-height: 1.5; }
+        .rule b { display: block; margin-bottom: 2px; }
+
+        .boxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+        .box { padding: 20px 22px; border-radius: 16px; background: #fafafa; border: 2px solid #e5e1f7; display: grid; gap: 10px; align-content: start; }
+        .box h3 { color: #4c3a8f; display: flex; align-items: center; gap: 8px; }
+        .box ul, .box ol { padding-left: 20px; display: grid; gap: 6px; }
+        .box a { color: var(--accent); font-weight: 600; }
+        .box.fun { background: #fffbea; border-color: #f3dfa6; }
+        details { border-radius: 10px; background: #fff; border: 1px solid var(--line); padding: 8px 12px; }
+        details summary { cursor: pointer; font-weight: 600; }
+        details p { margin-top: 6px; color: var(--muted); font-size: .95rem; }
+
+        .mindmap-wrapper { border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.15); padding: 1rem; background: #fafafa; }
+        .mindmap-hint { margin: 0 0 .75rem; font-size: .85rem; color: #666; }
+        .mindmap-hint i { color: #764ba2; }
+
+        /* ---------- Пощенски тренажор ---------- */
+        .sim-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+        .mail { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid #c9cfdb; box-shadow: 0 10px 30px rgba(0,0,0,.15); background: #fff; min-width: 0; }
+        .m-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #f4f1fb; border-bottom: 1px solid #e3e6ec; }
+        .m-logo { display: flex; align-items: center; gap: 8px; font-weight: 800; color: #4c3a8f; font-size: 17px; }
+        .m-logo i { color: #E8A33D; font-size: 20px; }
+        .m-me { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); min-width: 0; }
+        .m-me .av { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--b5); font-size: 17px; flex: none; }
+        .m-me .addr { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .m-body { display: grid; grid-template-columns: 200px minmax(0, 1fr); height: 470px; }
+        .m-side { display: flex; flex-direction: column; gap: 4px; padding: 12px 10px; border-right: 1px solid #e3e6ec; background: #fbfbfd; overflow-y: auto; }
+        .m-compose { display: flex; align-items: center; gap: 10px; padding: 12px 16px; margin-bottom: 8px; border: 0; border-radius: 14px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; font-weight: 700; cursor: pointer; box-shadow: 0 3px 10px rgba(102,126,234,.35); }
+        .m-folder { display: flex; align-items: center; gap: 10px; padding: 7px 12px; border: 0; border-radius: 999px; background: transparent; cursor: pointer; font-size: 14px; text-align: left; color: var(--ink); }
+        .m-folder:hover { background: #eef0f5; }
+        .m-folder.on { background: var(--accent-soft); color: #4c3a8f; font-weight: 700; }
+        .m-folder i { width: 18px; text-align: center; color: var(--muted); }
+        .m-folder.on i { color: var(--accent); }
+        .m-folder .cnt { margin-left: auto; font-size: 12px; font-weight: 700; }
+        .m-newf { margin-top: 6px; padding-top: 8px; border-top: 1px solid #e3e6ec; display: grid; gap: 6px; }
+        .m-newf input { width: 100%; padding: 6px 10px; border-radius: 8px; border: 2px solid var(--line); font: inherit; font-size: 13px; }
+        .m-newf input:focus { outline: none; border-color: var(--accent); }
+        .m-link { border: 0; background: transparent; color: var(--accent); font-weight: 600; font-size: 13px; cursor: pointer; text-align: left; padding: 4px 12px; }
+        .m-main { position: relative; overflow-y: auto; min-width: 0; }
+        .m-head { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; background: #fff; border-bottom: 1px solid #e3e6ec; font-weight: 700; color: #4c3a8f; }
+        .m-head .grow { flex: 1; }
+        .m-row { display: grid; grid-template-columns: 32px 150px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 9px 14px; border-bottom: 1px solid #f0f1f5; cursor: pointer; font-size: 14px; }
+        .m-row:hover { background: #f7f5fc; }
+        .m-row.unread { font-weight: 700; background: #fbfaff; }
+        .m-row .who, .m-row .subj { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .m-row .subj span { color: var(--muted); font-weight: 400; }
+        .m-row .date { font-size: 12px; color: var(--muted); }
+        .m-row .clip { color: var(--muted); margin-left: 4px; font-size: 12px; }
+        .m-star { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; color: #b8bec9; }
+        .m-star:hover { background: #eef0f5; }
+        .m-star.on { color: #E8A33D; }
+        .m-empty { padding: 40px 20px; text-align: center; color: var(--muted); }
+        .m-empty i { font-size: 40px; color: #c3b6e2; display: block; margin-bottom: 8px; }
+        .m-read { padding: 16px 20px; display: grid; gap: 12px; }
+        .m-read h4 { font-size: 19px; line-height: 1.3; }
+        .m-meta { display: grid; gap: 2px; font-size: 13.5px; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid #eee; }
+        .m-meta b { color: var(--ink); }
+        .m-text { font-size: 15px; line-height: 1.65; color: var(--ink); }
+        .m-text p + p { margin-top: 8px; }
+        .m-text a { color: #1a5fd0; text-decoration: underline; cursor: pointer; font-weight: 600; }
+        .m-att { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: #fafafa; font-size: 13px; }
+        .m-att i { color: var(--red); }
+        .m-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .m-acts select { padding: 6px 10px; border-radius: 8px; border: 2px solid var(--line); font: inherit; font-size: 13px; background: #fff; }
+        .m-warn { padding: 10px 12px; border-radius: 10px; background: #fff4e5; border-left: 4px solid #E8A33D; font-size: 13.5px; }
+        .m-form { padding: 12px 16px; display: grid; gap: 6px; }
+        .m-field { display: grid; grid-template-columns: 54px minmax(0, 1fr); align-items: center; gap: 8px; border-bottom: 1px solid #eee; padding: 2px 0; }
+        .m-field label { font-size: 13px; color: var(--muted); font-weight: 600; }
+        .m-field input { border: 0; padding: 7px 4px; font: inherit; font-size: 14px; background: transparent; min-width: 0; }
+        .m-field input:focus { outline: none; background: #faf8ff; }
+        .m-form textarea { min-height: 150px; resize: vertical; border: 1px solid #eee; border-radius: 10px; padding: 10px; font: inherit; font-size: 14px; line-height: 1.5; }
+        .m-form textarea:focus { outline: none; border-color: var(--accent); }
+        .m-ftip { font-size: 12px; color: var(--muted); }
+        .m-err { padding: 8px 12px; border-radius: 10px; background: var(--red-soft); font-size: 13.5px; }
+        .m-out { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; text-align: center; background: linear-gradient(135deg, #eef0ff, #f6efff); padding: 20px; }
+        .m-out .card { display: grid; gap: 12px; justify-items: center; max-width: 340px; padding: 26px; border-radius: 18px; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+        .m-out .card i { font-size: 42px; color: var(--accent); }
+
+        .missions { display: grid; gap: 10px; padding: 18px; border-radius: 18px; background: #fafafa; border: 2px solid #e5e1f7; position: sticky; top: 16px; }
+        .missions h3 { color: #4c3a8f; }
+        .mprog { height: 10px; border-radius: 999px; background: #e6e2f3; overflow: hidden; }
+        .mprog span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #667eea, #764ba2); transition: width .3s; }
+        .mission { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; font-size: 14px; line-height: 1.45; }
+        .mission .mi { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #e6e8ef; color: #fff; font-size: 11px; }
+        .mission.done .mi { background: var(--teal); }
+        .mission.done .mt { color: var(--muted); text-decoration: line-through; }
+        .mission.cur .mi { background: var(--accent); }
+        .mission.cur .mt { font-weight: 700; }
+        .mission small { display: block; color: var(--muted); font-size: 12.5px; text-decoration: none; font-weight: 400; }
+        .sim-msg { padding: 10px 12px; border-radius: 10px; font-size: 14px; }
+        .sim-msg.ok { background: var(--teal-soft); }
+        .sim-msg.no { background: var(--red-soft); }
+
+        /* ---------- Упражнения ---------- */
+        .ex { padding: 24px; border-radius: 20px; background: #fafafa; border: 2px solid #e5e1f7; display: grid; gap: 16px; }
+        .ex + .ex { margin-top: 26px; }
+        .ex-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+        .ex-head h3 { color: #4c3a8f; display: flex; gap: 10px; align-items: center; }
+        .ex-head h3 .num { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; font-size: 14px; }
+        .ex .hint { color: var(--muted); font-size: .95rem; }
+        .result { padding: 12px 16px; border-radius: 12px; font-weight: 600; }
+        .result.ok { background: var(--teal-soft); }
+        .result.no { background: #fffbea; }
+
+        /* сортиране */
+        .pool { display: flex; flex-wrap: wrap; gap: 10px; min-height: 60px; padding: 12px; border-radius: 14px; border: 2px dashed #cfc8e8; background: #fff; }
+        .bins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .bin { min-height: 180px; padding: 12px; border-radius: 16px; border: 3px dashed; display: flex; flex-direction: column; gap: 8px; transition: background .15s; }
+        .bin h4 { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; }
+        .bin.safe { border-color: #7cc8bd; background: #f0faf8; }
+        .bin.safe h4 { color: var(--teal); }
+        .bin.danger { border-color: #ec9aa4; background: #fdf3f4; }
+        .bin.danger h4 { color: var(--red); }
+        .bin.over { background: #efe9f8; }
+        .dcard { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: #fff; border: 2px solid var(--line); box-shadow: 0 2px 6px rgba(0,0,0,.06); font-size: 14px; line-height: 1.4; cursor: grab; touch-action: none; user-select: none; max-width: 100%; }
+        .dcard i.grip { color: #b8bec9; }
+        .dcard.sel { border-color: var(--accent); box-shadow: 0 0 0 3px #ddd2f2; }
+        .dcard.right { border-color: var(--teal); background: var(--teal-soft); }
+        .dcard.wrong { border-color: var(--red); background: var(--red-soft); }
+        .dcard .why { display: block; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+        .dcard.ghost { position: fixed; z-index: 1000; pointer-events: none; opacity: .9; transform: rotate(-2deg); box-shadow: 0 10px 24px rgba(0,0,0,.2); }
+        .dcard.placeholder { opacity: .35; }
+
+        /* попълване на пропуски */
+        .bank { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border-radius: 14px; background: #fff; border: 2px dashed #cfc8e8; min-height: 56px; }
+        .word { padding: 6px 14px; border-radius: 999px; border: 2px solid #d9d4f2; background: var(--accent-soft); color: #4c3a8f; font-weight: 600; font-size: 14px; cursor: pointer; }
+        .word:hover { border-color: var(--accent); }
+        .word.used { visibility: hidden; }
+        .fill-text { font-size: 1.05rem; line-height: 2.3; padding: 16px 18px; border-radius: 14px; background: #fff; }
+        .blank { display: inline-flex; align-items: center; justify-content: center; min-width: 120px; padding: 0 10px; height: 34px; margin: 0 2px; vertical-align: middle; border: 0; border-bottom: 3px solid #b6abd9; border-radius: 8px 8px 0 0; background: #f6f3fc; cursor: pointer; font-weight: 600; color: #4c3a8f; font-size: .98rem; }
+        .blank.focus { border-bottom-color: var(--accent); background: #ece4fa; box-shadow: 0 0 0 2px #ddd2f2; }
+        .blank.right { background: var(--teal-soft); border-bottom-color: var(--teal); color: var(--teal); }
+        .blank.wrong { background: var(--red-soft); border-bottom-color: var(--red); color: var(--red); }
+
+        /* свързване */
+        .match { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 12px 26px; }
+        .match .col { display: grid; gap: 10px; align-content: start; }
+        .mbtn { padding: 12px 14px; border-radius: 12px; border: 2px solid var(--line); background: #fff; text-align: left; cursor: pointer; font-size: 14px; line-height: 1.4; transition: all .15s; }
+        .mbtn.term { font-weight: 700; }
+        .mbtn:hover:not(:disabled) { border-color: var(--accent); }
+        .mbtn.sel { border-color: var(--accent); background: var(--accent-soft); }
+        .mbtn.done { border-color: var(--teal); background: var(--teal-soft); cursor: default; }
+        .mbtn.shake { animation: shake .35s; border-color: var(--red); }
+        @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+        .mbtn .pair { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 12px; }
+
+        /* правилно или грешно (адреси и пароли) */
+        .verdicts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .vd { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: #fff; border: 2px solid var(--line); }
+        .vd .val { font-family: Consolas, 'Courier New', monospace; font-size: 15px; font-weight: 700; word-break: break-all; }
+        .vd .pick { display: flex; gap: 6px; }
+        .vd .pick button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; border: 2px solid var(--line); background: #fff; cursor: pointer; font-size: 13px; font-weight: 600; }
+        .vd .pick button:hover:not(:disabled) { border-color: var(--accent); }
+        .vd .pick button:disabled { cursor: default; }
+        .vd .pick button.chosen-ok { border-color: var(--teal); background: var(--teal-soft); }
+        .vd .pick button.chosen-no { border-color: var(--red); background: var(--red-soft); }
+        .vd .why { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+        .vd.right { border-color: var(--teal); }
+        .vd.wrong { border-color: var(--red); }
+
+        /* ---------- Флаш карти ---------- */
+        .fc-wrap { display: grid; justify-items: center; gap: 18px; }
+        .fc { width: min(560px, 100%); height: 300px; perspective: 1200px; cursor: pointer; border: 0; background: transparent; padding: 0; }
+        .fc-inner { position: relative; width: 100%; height: 100%; transition: transform .6s; transform-style: preserve-3d; }
+        .fc.flipped .fc-inner { transform: rotateY(180deg); }
+        .fc-face { position: absolute; inset: 0; display: grid; place-items: center; gap: 10px; align-content: center; padding: 28px; border-radius: 22px; backface-visibility: hidden; -webkit-backface-visibility: hidden; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.15); }
+        .fc-front { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; }
+        .fc-front i { font-size: 46px; opacity: .9; }
+        .fc-front b { font-size: 1.6rem; line-height: 1.25; }
+        .fc-front small { opacity: .8; font-size: .85rem; }
+        .fc-back { background: #fff; border: 3px solid #d9d4f2; color: var(--ink); transform: rotateY(180deg); font-size: 1.1rem; line-height: 1.55; }
+        .fc-nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; }
+        .fc-count { font-weight: 700; color: var(--muted); min-width: 70px; text-align: center; }
+        .dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+        .dots button { width: 12px; height: 12px; border-radius: 50%; border: 0; background: #d9d4f2; cursor: pointer; padding: 0; }
+        .dots button.on { background: var(--accent); }
+
+        /* ---------- Тест ---------- */
+        .score { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 18px; margin-bottom: 20px; border-radius: 14px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; box-shadow: 0 4px 15px rgba(102,126,234,.35); }
+        .score .bar { flex: 1 1 200px; height: 10px; border-radius: 999px; background: rgba(255,255,255,.25); overflow: hidden; }
+        .score .bar span { display: block; height: 100%; width: 0; background: #fff; transition: width .3s; }
+        .score .btn { background: #fff; color: #4c3a8f; padding: 8px 14px; }
+        .qs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+        .q { display: grid; gap: 12px; align-content: start; padding: 20px; border-radius: 16px; background: #fafafa; border: 2px solid #e5e1f7; min-width: 0; }
+        .q .qn { font-size: 13px; font-weight: 700; color: var(--accent); }
+        .q .prompt { font-weight: 700; font-size: 1.05rem; line-height: 1.4; }
+        .opts { display: grid; gap: 8px; }
+        .opt { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; text-align: left; cursor: pointer; transition: all .2s; font-size: 14.5px; }
+        .opt:hover:not(:disabled) { border-color: var(--accent); background: #faf8ff; }
+        .opt:disabled { cursor: default; }
+        .opt .l { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--cell); font-weight: 700; font-size: 14px; }
+        .opt.right { border-color: var(--teal); background: var(--teal-soft); }
+        .opt.right .l { background: var(--teal); color: #FFFFFF; }
+        .opt.wrong { border-color: var(--red); background: var(--red-soft); }
+        .opt.wrong .l { background: var(--red); color: #FFFFFF; }
+        .fb { padding: 12px 14px; border-radius: 10px; font-size: 15px; }
+        .fb.ok { background: var(--teal-soft); }
+        .fb.no { background: var(--red-soft); }
+        .final { margin-top: 20px; padding: 20px 24px; border-radius: 16px; background: #fffbea; border-left: 5px solid #E8A33D; font-weight: 600; font-size: 1.05rem; }
+
+        @media (max-width: 900px) {
+            .map-layout, .qs, .sim-layout, .boxes, .verdicts { grid-template-columns: minmax(0, 1fr); }
+            .detail, .missions { position: static; }
+        }
+        @media (max-width: 768px) {
+            body { padding: 1rem; }
+            .header { padding: 2.2rem 1.4rem; }
+            .header h1 { font-size: 1.7rem; }
+            .header p { font-size: 1rem; }
+            .content { padding: 2rem 1.2rem; }
+            .menu-btn { padding: 0.7rem 1rem; font-size: 0.9rem; }
+            .match { grid-template-columns: minmax(0, 1fr); }
+            .bins { grid-template-columns: minmax(0, 1fr); }
+            .m-body { grid-template-columns: minmax(0, 1fr); height: auto; }
+            .m-side { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid #e3e6ec; }
+            .m-compose { width: 100%; }
+            .m-newf { width: 100%; }
+            .m-main { height: 440px; }
+            .m-row { grid-template-columns: 32px minmax(0, 1fr) auto; }
+            .m-row .who { grid-column: 2; }
+            .m-row .subj { grid-column: 2 / -1; }
+            .m-me .addr { display: none; }
+        }
+        @media (max-width: 640px) {
+            .map svg.links { display: none; }
+            .map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .center { grid-column: 1 / -1; order: -1; max-width: 140px; }
+            .node { min-height: 92px; }
+            .detail, .ex { padding: 18px; }
+            .fc { height: 330px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-envelope-open-text"></i> Електронна поща</h1>
+                <p>Електронно писмо, адрес и безопасно използване · КМИТ - 5 клас</p>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <div class="activity-menu">
+                <button class="menu-btn active" data-tab="lesson" onclick="showTab('lesson')">
+                    <i class="fas fa-book-open"></i> Урок
+                </button>
+                <button class="menu-btn" data-tab="mindmap" onclick="showTab('mindmap')">
+                    <i class="fas fa-diagram-project"></i> Мисловна карта
+                </button>
+                <button class="menu-btn" data-tab="mail" onclick="showTab('mail')">
+                    <i class="fas fa-inbox"></i> Пощенски тренажор
+                </button>
+                <button class="menu-btn" data-tab="exercises" onclick="showTab('exercises')">
+                    <i class="fas fa-puzzle-piece"></i> Упражнения
+                </button>
+                <button class="menu-btn" data-tab="cards" onclick="showTab('cards')">
+                    <i class="fas fa-clone"></i> Флаш карти
+                </button>
+                <button class="menu-btn" data-tab="quiz" onclick="showTab('quiz')">
+                    <i class="fas fa-circle-question"></i> Тест
+                </button>
+            </div>
+
+            <!-- ===================== Урок ===================== -->
+            <div id="panel-lesson" class="tab-panel active">
+                <div class="sec-head">
+                    <h2>Предизвикателство</h2>
+                    <p>Ваши близки са в чужбина, а трябва да ги поканите на семейно събитие. Поканата трябва да е в писмен вид. По колко начина можете да направите това? При традиционното писмо адресът се изписва на плик, писмото се поставя в него и се предава на пощенска или куриерска служба. А как става по електронен път? Щракни върху всяка тема от картата.</p>
+                </div>
+                <div class="map-layout">
+                    <div class="map" id="map">
+                        <svg class="links" id="links" aria-hidden="true"></svg>
+                        <div class="map-grid" id="mapGrid"></div>
+                    </div>
+                    <aside class="detail" id="detail" aria-live="polite"></aside>
+                </div>
+
+                <div class="section" id="safety">
+                    <div class="sec-head">
+                        <h2><i class="fas fa-shield-halved"></i> Правила за безопасно използване на електронна поща</h2>
+                        <p>Електронната поща е една от основните услуги в интернет, но крие рискове за компютъра и за личните данни. Спазвай тези правила.</p>
+                    </div>
+                    <div class="rules" id="rules"></div>
+                </div>
+
+                <div class="section">
+                    <div class="boxes">
+                        <div class="box">
+                            <h3><i class="fas fa-laptop"></i> Задачи от учебника</h3>
+                            <ol>
+                                <li><b>Задача 1.</b> Създайте електронна поща в избран пощенски сървър (<a href="https://accounts.google.com/signup" target="_blank" rel="noopener">Gmail</a>, <a href="https://signup.live.com" target="_blank" rel="noopener">Outlook</a>) – заедно с родител или учител.</li>
+                                <li><b>Задача 2.</b> Отворете програма за работа с електронна поща и разгледайте основните менюта. Можете да тренирате първо в <b>Пощенския тренажор</b>.</li>
+                                <li><b>Задача 3.</b> Създайте пощенска папка с име „Училищни“.</li>
+                                <li><b>Задача 4.</b> В кои случаи има опасност за компютъра или за личните данни? Реши упражнение 1 в раздел <b>Упражнения</b>.</li>
+                            </ol>
+                        </div>
+                        <div class="box">
+                            <h3><i class="fas fa-comments"></i> Въпроси и упражнения</h3>
+                            <details><summary>Може ли адресът да е на кирилица? А паролата? А текстът на писмото?</summary><p>Адресът – не: името се състои от латински букви, цифри и някои символи (. _ -). Паролата също се пише с латински букви, цифри и символи. Текстът на писмото може да е на кирилица – на всеки език.</p></details>
+                            <details><summary>Кое може да е адрес: help @pleven.bg, office@montana-bg, team@itbook.bg, team.itbook.bg?</summary><p>Само <b>team@itbook.bg</b>. В първия има интервал, във втория името на сървъра няма точка (montana-bg), а в последния липсва знакът @.</p></details>
+                            <details><summary>Какви може да са причините за забавяне на отговора на писмо?</summary><p>Получателят още не е отворил пощата си, няма интернет, писмото е попаднало в папка „Спам“, адресът е сгрешен, получателят е зает или на почивка.</p></details>
+                            <details><summary>По какви критерии може да групираме писмата?</summary><p>По подател (семейство, приятели, училище), по тема (училищни, спорт, кръжоци), по важност, по дата. За всяка група създаваме отделна папка.</p></details>
+                            <details><summary>Трябва ли да споделяте паролата си? Коя парола е надеждна?</summary><p>Не – паролата е ключът към пощата и не се споделя с приятели. Надеждната парола съдържа букви, цифри и специални символи и не е рождена дата, име на домашен любимец и др.</p></details>
+                        </div>
+                        <div class="box fun">
+                            <h3><i class="fas fa-lightbulb" style="color:#E8A33D"></i> Интересно</h3>
+                            <p>Създателят на електронната поща, заради когото и до днес използваме знака <b>@</b> в адресите, е <b>Реймънд Самуел Томлинсън</b>. През <b>1971 г.</b> той създава софтуер за изпращане на текстови съобщения от потребител на една машина до потребител на друга машина в мрежата <i>ARPANET</i>.</p>
+                        </div>
+                        <div class="box">
+                            <h3><i class="fas fa-house-user"></i> Заедно с родителя</h3>
+                            <ul>
+                                <li>Попитайте родителите си за какво по-точно използват електронната поща.</li>
+                                <li>Кой пощенски сървър използват вашите родители и защо?</li>
+                                <li>Покажете им как се работи с поща от телефон или таблет.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===================== Мисловна карта ===================== -->
+            <div id="panel-mindmap" class="tab-panel">
+                <div class="mindmap-wrapper">
+                    <p class="mindmap-hint"><i class="fas fa-circle-info"></i> Кликни върху възел, за да разгънеш или свиеш клона му. Плъзгай за преместване, скрол или бутоните долу вдясно за мащаб.</p>
+                    <div class="markmap-host">
+                        <svg id="mindmap-svg"></svg>
+                        <div class="markmap-toolbar-host"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===================== Пощенски тренажор ===================== -->
+            <div id="panel-mail" class="tab-panel">
+                <div class="sec-head">
+                    <h2>Пощенски тренажор</h2>
+                    <p>Това е учебна пощенска кутия с измислени писма и адреси. Нищо не се изпраща наистина. Изпълни мисиите вдясно: чети писма, създай папка, разпознай опасните писма и изпрати покана.</p>
+                </div>
+                <div class="sim-layout">
+                    <div class="mail" id="mail">
+                        <div class="m-top">
+                            <span class="m-logo"><i class="fas fa-envelope"></i> Поща</span>
+                            <span class="m-me"><span class="av" aria-hidden="true">🙂</span><span class="addr" id="meAddr"></span>
+                                <button class="btn ghost small" type="button" id="mLogout"><i class="fas fa-right-from-bracket"></i> Изход</button></span>
+                        </div>
+                        <div class="m-body">
+                            <nav class="m-side" id="mSide" aria-label="Пощенски кутии"></nav>
+                            <div class="m-main" id="mMain" aria-live="polite"></div>
+                        </div>
+                    </div>
+
+                    <aside class="missions" id="missions">
+                        <h3><i class="fas fa-flag-checkered"></i> Мисии</h3>
+                        <div class="mprog" aria-hidden="true"><span id="mBar"></span></div>
+                        <p class="hint" style="font-size:13px;color:var(--muted)">Изпълнени <b id="mDone">0</b> от <b id="mTotal">0</b></p>
+                        <div id="mList" style="display:grid;gap:10px"></div>
+                        <div id="mMsg" aria-live="polite"></div>
+                        <button type="button" class="btn ghost" id="mReset"><i class="fas fa-rotate-left"></i> Отначало</button>
+                    </aside>
+                </div>
+            </div>
+
+            <!-- ===================== Упражнения ===================== -->
+            <div id="panel-exercises" class="tab-panel">
+                <div class="ex" id="exSort">
+                    <div class="ex-head">
+                        <h3><span class="num">1</span> Безопасно или опасно?</h3>
+                        <button class="btn ghost" type="button" id="sortReset"><i class="fas fa-rotate-left"></i> Отначало</button>
+                    </div>
+                    <p class="hint">Плъзни всяка карта в правилната кутия. Можеш и да щракнеш карта, а после кутията.</p>
+                    <div class="pool" id="sortPool"></div>
+                    <div class="bins">
+                        <div class="bin safe" data-bin="safe"><h4><i class="fas fa-circle-check"></i> Безопасно</h4></div>
+                        <div class="bin danger" data-bin="danger"><h4><i class="fas fa-triangle-exclamation"></i> Опасно</h4></div>
+                    </div>
+                    <button class="btn" type="button" id="sortCheck"><i class="fas fa-check"></i> Провери</button>
+                    <div id="sortResult" aria-live="polite"></div>
+                </div>
+
+                <div class="ex" id="exAddr">
+                    <div class="ex-head">
+                        <h3><span class="num">2</span> Правилен ли е адресът?</h3>
+                        <button class="btn ghost" type="button" id="addrReset"><i class="fas fa-rotate-left"></i> Отначало</button>
+                    </div>
+                    <p class="hint">Адресът има три части: име, знака @ и име на пощенския сървър. Името е от латински букви, цифри и символите . _ - без интервали. За всеки запис избери „Правилен“ или „Грешен“.</p>
+                    <div class="verdicts" id="addrList"></div>
+                    <div id="addrResult" aria-live="polite"></div>
+                </div>
+
+                <div class="ex" id="exPass">
+                    <div class="ex-head">
+                        <h3><span class="num">3</span> Надеждна ли е паролата?</h3>
+                        <button class="btn ghost" type="button" id="passReset"><i class="fas fa-rotate-left"></i> Отначало</button>
+                    </div>
+                    <p class="hint">Ученикът се казва Иван, роден е на 15.03.2015 г., а кучето му е Шаро. Коя парола е надеждна и коя – лесна за разгадаване?</p>
+                    <div class="verdicts" id="passList"></div>
+                    <div id="passResult" aria-live="polite"></div>
+                </div>
+
+                <div class="ex" id="exFill">
+                    <div class="ex-head">
+                        <h3><span class="num">4</span> Попълни пропуските</h3>
+                        <button class="btn ghost" type="button" id="fillReset"><i class="fas fa-rotate-left"></i> Отначало</button>
+                    </div>
+                    <p class="hint">Щракни върху дума, за да попълни избраното празно място. Щракни върху попълнено място, за да върнеш думата. Внимание: две думи са излишни.</p>
+                    <div class="bank" id="fillBank"></div>
+                    <div class="fill-text" id="fillText"></div>
+                    <button class="btn" type="button" id="fillCheck"><i class="fas fa-check"></i> Провери</button>
+                    <div id="fillResult" aria-live="polite"></div>
+                </div>
+
+                <div class="ex" id="exMatch">
+                    <div class="ex-head">
+                        <h3><span class="num">5</span> Свържи понятието с обяснението</h3>
+                        <button class="btn ghost" type="button" id="matchReset"><i class="fas fa-rotate-left"></i> Отначало</button>
+                    </div>
+                    <p class="hint">Щракни понятие отляво, а после неговото обяснение отдясно.</p>
+                    <div class="match">
+                        <div class="col" id="matchTerms"></div>
+                        <div class="col" id="matchDefs"></div>
+                    </div>
+                    <div id="matchResult" aria-live="polite"></div>
+                </div>
+            </div>
+
+            <!-- ===================== Флаш карти ===================== -->
+            <div id="panel-cards" class="tab-panel">
+                <div class="sec-head">
+                    <h2>Флаш карти</h2>
+                    <p>Прочети въпроса, опитай да отговориш наум и щракни картата, за да я обърнеш.</p>
+                </div>
+                <div class="fc-wrap">
+                    <button class="fc" type="button" id="fc" aria-live="polite">
+                        <div class="fc-inner">
+                            <div class="fc-face fc-front" id="fcFront"></div>
+                            <div class="fc-face fc-back" id="fcBack"></div>
+                        </div>
+                    </button>
+                    <div class="fc-nav">
+                        <button class="btn ghost" type="button" id="fcPrev"><i class="fas fa-arrow-left"></i> Назад</button>
+                        <span class="fc-count" id="fcCount"></span>
+                        <button class="btn" type="button" id="fcNext">Напред <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <div class="dots" id="fcDots"></div>
+                    <button class="btn ghost" type="button" id="fcShuffle"><i class="fas fa-shuffle"></i> Разбъркай</button>
+                </div>
+            </div>
+
+            <!-- ===================== Тест ===================== -->
+            <div id="panel-quiz" class="tab-panel">
+                <div class="sec-head">
+                    <h2>Тест: провери се</h2>
+                    <p>Щракни върху отговор, за да видиш дали е верен и защо.</p>
+                </div>
+                <div class="score">
+                    <span>Отговорени <strong id="answered">0</strong> от <strong id="total">0</strong></span>
+                    <span>Верни <strong id="correct">0</strong></span>
+                    <div class="bar" aria-hidden="true"><span id="barFill"></span></div>
+                    <button class="btn" type="button" id="resetQuiz">Започни отначало</button>
+                </div>
+                <div class="qs" id="qs"></div>
+                <p class="final" id="final" hidden></p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2026 Образователен Портал | Създадено с ❤️ за ученето</p>
+            <p style="margin-top:.4rem;font-size:.85rem">По урок 8 „Електронна поща“ от учебника по КМИТ за 5 клас (стр. 24–27).</p>
+        </div>
+    </div>
+
+    <!-- Изходен код на мисловната карта (mermaid mindmap) – рендира се от markmap-embed при първото отваряне на раздела -->
+    <script type="text/markdown" id="mindmap-src">
+```mermaid
+mindmap
+  root((Електронна поща))
+    Какво е e-mail
+      Изпращане на електронни писма
+      Прикачени файлове
+        Документи, снимки, видео
+      Получателят не е нужно да е на линия
+    Пощенски сървър
+      Изпълнява ролята на куриер
+      Gmail, Outlook, ABV
+      Избираме го по
+        Език
+        Свободно място
+        Сигурност и скорост
+        Размер на прикачените файлове
+    Адрес
+      Три части
+        Име
+        Знакът @
+        Име на пощенския сървър
+      Латински букви и цифри
+      Символи . _ -
+      Без интервали
+      student@gmail.com
+    Електронно писмо
+      Заглавна част
+        Адрес на подателя
+        Адрес на получателя
+        Тема – Subject
+        До, Як, Ск
+      Тяло
+      Бутон Send
+    Пощенски кутии
+      Inbox – Входяща поща
+      Sent – Изпратени
+      Спам – непоискани писма
+      Собствени папки
+        Училищни
+      Статус
+        Прочетено, непрочетено
+        Важно
+    Групов адрес
+      Служебна кореспонденция
+      Електронни бюлетини
+      Отписване чрез линк в писмото
+    Безопасност
+      Надеждна парола
+        Букви, цифри и символи
+        Без рождени дати и имена
+        Не я споделяме
+      Изход от профила
+      Не отваряме писма от непознати
+      Внимаваме с непознати
+      Не отговаряме на обидни писма
+        Казваме на родителите
+    Интересно
+      Реймънд Томлинсън
+      Знакът @
+      1971 г. – ARPANET
+```
+    </script>
+
+    <script>
+        // Случаен фон на страницата от папка backgrounds/
+        (function () {
+            const backgrounds = [
+                '../../../backgrounds/IT.jpg',
+                '../../../backgrounds/Informatics.jpg',
+                '../../../backgrounds/Lessons.jpg',
+                '../../../backgrounds/Malta.jpg',
+                '../../../backgrounds/Modul1.jpg',
+                '../../../backgrounds/Modul2.jpg',
+                '../../../backgrounds/Modul2.png',
+                '../../../backgrounds/Modul3.jpg',
+                '../../../backgrounds/Modul4.jpg',
+                '../../../backgrounds/Other.jpg',
+                '../../../backgrounds/Start.jpg'
+            ];
+            const pick = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+            document.body.style.backgroundImage =
+                `linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.45)), url('${pick}')`;
+        })();
+
+        const mindmapInitialized = { mindmap: false };
+
+        // markmap измерва контейнера при инициализация, затова панелът първо става
+        // видим (класът "active") и чак тогава се рисува; веднъж не се пресъздава.
+        function showTab(name) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('panel-' + name).classList.add('active');
+            document.querySelector(`.menu-btn[data-tab="${name}"]`).classList.add('active');
+
+            if (name === 'mindmap' && !mindmapInitialized.mindmap) {
+                mindmapInitialized.mindmap = true;
+                // markmap-embed.js чете .md чрез fetch() – подаваме вградения текст като data: URL
+                const mindmapSource = document.getElementById('mindmap-src').textContent;
+                renderMermaidMindmap('mindmap-svg', 'data:text/markdown;charset=utf-8,' + encodeURIComponent(mindmapSource));
+            }
+            window.dispatchEvent(new Event('resize'));
+        }
+    </script>
+    <script src="../../../libs/markmap-embed.js"></script>
+
+    <script>
+(function () {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+
+  /* =====================================================================
+     УРОК: карта с 8 теми
+     ===================================================================== */
+  const BR = [
+    { id: "what", t: "Електронна поща", sub: "e-mail", icon: "fa-envelope", col: "--b1",
+      pts: ["<b>Електронната поща</b> (<i>e-mail</i>) е предназначена за изпращане на електронни текстови съобщения (писма) от един потребител на друг.",
+            "Към писмата могат да бъдат <b>прикачени</b> текстови документи, изображения, видео и други файлове.",
+            "Съобщение, изпратено или получено по електронна поща, се нарича <b>електронно писмо</b>.",
+            "Когато се изпраща писмо, <b>НЕ</b> е нужно получателят да е на линия – писмото го чака в пощенската му кутия."],
+      fun: "Сравни: обикновено писмо – плик, адрес, пощальон, дни път. Електронно писмо – пристига за секунди, където и да е по света." },
+    { id: "server", t: "Пощенски сървър", sub: "куриерът на писмата", icon: "fa-server", col: "--b2",
+      pts: ["Ролята на куриер при електронната поща се изпълнява от <b>пощенски сървър</b> (<i>e-mail server</i>).",
+            "Писмото се пази на сървъра в пощенската кутия на получателя, докато той не влезе в пощата си през интернет.",
+            "Изборът на сървър зависи от това, което предпочитаме: <b>език</b>, <b>свободно място</b> за файлове, <b>сигурност</b>, <b>скорост</b>, <b>размер на прикачените файлове</b>."],
+      tags: ["Gmail", "Outlook", "ABV"],
+      fun: "Попитай родителите си кой пощенски сървър използват и защо." },
+    { id: "addr", t: "Адрес", sub: "име @ сървър", icon: "fa-at", col: "--b3",
+      pts: ["Адресът за електронна поща се състои от <b>три части</b>: име, знака <b>@</b> и име на пощенския сървър.",
+            "<div class=\"addr-demo\"><span style=\"background:var(--b5)\">student<small>име</small></span><span style=\"background:var(--b1)\">@<small>„кльомба“</small></span><span style=\"background:var(--b3)\">gmail.com<small>сървър</small></span></div>",
+            "Името се състои от ограничен брой <b>латински букви</b> и <b>цифри</b> и евентуално символите <code>.</code> <code>_</code> <code>-</code>. Интервали няма.",
+            "Най-важно при създаване на пощата е да измислим <b>уникално потребителско име</b>. Препоръчва се собственото и фамилното име (или части от тях), а не прякори.",
+            "Името на пощенския сървър се добавя автоматично."],
+      tags: ["student@gmail.com", "teacher_1@abv.bg", "school_bg@outlook.com"],
+      fun: "Знакът @ на английски се чете „at“ (ет), а на български често му казваме „кльомба“ или „маймунско а“.", lab: true },
+    { id: "letter", t: "Електронно писмо", sub: "три основни части", icon: "fa-envelope-open-text", col: "--b4",
+      pts: ["Всяко електронно писмо има <b>три основни части</b>:",
+            "<b>Заглавна част</b> – адрес на подателя, адрес на получателя (<b>До</b>) и заглавие – тема (<i>Subject</i>).",
+            "<b>Тяло</b> – самият текст на писмото.",
+            "Бутон <b>Send</b> (Изпращане).",
+            "В полето <b>Як</b> пишем адреси, които получават явно копие, а в <b>Ск</b> – скрито копие (другите получатели не го виждат)."],
+      fun: "Добрата тема казва за какво е писмото още преди да е отворено, например „Покана за рождения ден на Мария“.", lab: true },
+    { id: "boxes", t: "Пощенски кутии", sub: "Inbox, Sent и папки", icon: "fa-inbox", col: "--b5",
+      pts: ["Всяка програма за поща има пощенски кутии. Най-важните са: <b>Inbox</b> (Входяща поща) – получените писма и <b>Sent</b> (Изпратени) – изпратените писма.",
+            "Потребителят може да си създаде <b>собствени папки</b>, в които да групира писмата си, например „Училищни“.",
+            "Всяко писмо има <b>статус</b>: прочетено, непрочетено, важно и др. Отбелязва се с цвят или знак (например звезда)."],
+      fun: "Задача 3: създай папка „Училищни“. Пробвай първо в Пощенския тренажор!", lab: true },
+    { id: "spam", t: "Спам и групов адрес", sub: "непоискани писма", icon: "fa-ban", col: "--b6",
+      pts: ["Електронните писма с непоискано съдържание се наричат <b>спам</b>. Пощата може да ги отделя в кутия <b>Спам</b> (<i>Spam</i>).",
+            "Понякога сървърът сам оценява важно писмо като спам. Тогава трябва да се извади от папка „Спам“.",
+            "Когато често се пишат писма до една и съща група хора, се прави <b>групов адрес</b>. Тази услуга е платена и се използва за служебна кореспонденция или за електронни бюлетини.",
+            "Ако получаваш нежелани рекламни писма от групов адрес, можеш да излезеш от списъка чрез <b>линк в края на писмото</b>."],
+      fun: "Проверявай понякога папка „Спам“ – там може да е попаднало важно писмо.", lab: true },
+    { id: "pass", t: "Парола", sub: "ключът към пощата", icon: "fa-key", col: "--b7",
+      pts: ["Създаването на поща изисква <b>надеждна парола</b>. Тя е ключът за достъп до пощата.",
+            "Надеждната парола се състои от <b>букви, цифри и специални символи</b>.",
+            "Паролата не трябва да е лесна за разгадаване от хора, които ви познават. Избягвайте <b>рождени дати</b>, <b>имена на домашни любимци</b> и др.",
+            "Паролата <b>не се споделя</b> с други хора – дори с приятели."],
+      fun: "Пример за надеждна парола: Zel3n_Dub#7. А „sharo2015“ се разгадава лесно от всеки, който познава кучето ти." },
+    { id: "logout", t: "Изход от профила", sub: "винаги в края", icon: "fa-right-from-bracket", col: "--b8",
+      pts: ["При приключване на работа с пощата <b>винаги излизайте от профила си</b>, а не само от браузъра.",
+            "Така следващият потребител на компютъра няма да намери пощата ви отворена.",
+            "Това пази личните ви данни и кореспонденцията от злоупотреба."],
+      fun: "В Gmail и Outlook бутонът за изход е под снимката (аватара) на профила горе вдясно – „Изход“.", lab: true }
+  ];
+
+  const grid = $("mapGrid");
+  const slots = [0, 1, 2, 3, 5, 6, 7, 8];
+  const cells = new Array(9);
+  BR.forEach((b, k) => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "node"; btn.id = "node-" + b.id;
+    btn.setAttribute("aria-pressed", "false");
+    btn.innerHTML = '<span class="ico" style="background:var(' + b.col + ')"><i class="fas ' + b.icon + '"></i></span><strong>' + esc(b.t) + "</strong><small>" + esc(b.sub) + "</small>";
+    btn.addEventListener("click", () => select(k));
+    cells[slots[k]] = btn;
+  });
+  const center = document.createElement("div");
+  center.className = "center";
+  center.innerHTML = '<div><i class="fas fa-envelope-open-text"></i><strong>Електронна поща</strong></div>';
+  cells[4] = center;
+  cells.forEach((el) => grid.appendChild(el));
+
+  function drawLinks() {
+    const svg = $("links"), map = $("map");
+    const r = map.getBoundingClientRect();
+    if (!r.width) return;
+    svg.setAttribute("viewBox", "0 0 " + r.width + " " + r.height);
+    const cr = center.getBoundingClientRect();
+    const cx = cr.left - r.left + cr.width / 2, cy = cr.top - r.top + cr.height / 2;
+    svg.innerHTML = BR.map((b) => {
+      const nr = $("node-" + b.id).getBoundingClientRect();
+      const x = nr.left - r.left + nr.width / 2, y = nr.top - r.top + nr.height / 2;
+      return '<line x1="' + cx + '" y1="' + cy + '" x2="' + x + '" y2="' + y + '" stroke="var(' + b.col + ')" stroke-width="5" stroke-linecap="round"/>';
+    }).join("");
+  }
+
+  function select(k) {
+    const b = BR[k];
+    BR.forEach((x, j) => $("node-" + x.id).setAttribute("aria-pressed", j === k ? "true" : "false"));
+    $("node-" + b.id).classList.add("seen");
+    $("detail").innerHTML =
+      '<span class="chip" style="background:var(' + b.col + ')">' + (k + 1) + " от " + BR.length + "</span>" +
+      "<h3>" + esc(b.t) + "</h3>" +
+      "<ul>" + b.pts.map((p) => "<li>" + p + "</li>").join("") + "</ul>" +
+      (b.tags ? '<div class="tags">' + b.tags.map((t) => "<span>" + esc(t) + "</span>").join("") + "</div>" : "") +
+      '<p class="fun"><i class="fas fa-lightbulb" style="color:#E8A33D"></i> ' + esc(b.fun) + "</p>" +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
+      (b.lab ? '<button class="btn" type="button" id="tryBranch"><i class="fas fa-inbox"></i> Пробвай в тренажора</button>' : "") +
+      (k < BR.length - 1 ? '<button class="btn ghost" type="button" id="nextBranch">Следваща тема <i class="fas fa-arrow-right"></i></button>'
+                         : '<button class="btn ghost" type="button" id="toSafety">Към правилата <i class="fas fa-arrow-down"></i></button>') +
+      "</div>";
+    if (b.lab) $("tryBranch").addEventListener("click", () => { showTab("mail"); $("panel-mail").scrollIntoView({ block: "start" }); });
+    if ($("nextBranch")) $("nextBranch").addEventListener("click", () => select(k + 1));
+    if ($("toSafety")) $("toSafety").addEventListener("click", () => $("safety").scrollIntoView({ behavior: "smooth", block: "start" }));
+  }
+  select(0);
+  drawLinks();
+  if ("ResizeObserver" in window) new ResizeObserver(drawLinks).observe($("map"));
+  else window.addEventListener("resize", drawLinks);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawLinks);
+
+  /* правила за безопасност */
+  const RULES = [
+    { i: "fa-user-xmark", t: "Не отваряй писма от непознат подател", d: "Може да съдържат вирус или друга програма, която да повреди компютъра." },
+    { i: "fa-masks-theater", t: "Внимавай с непознати", d: "Хората онлайн често се представят за такива, каквито не са." },
+    { i: "fa-comment-slash", t: "Не отговаряй на обидни писма", d: "на заплашващи, неприлични или такива, от които се чувстваш неудобно. Информирай родителите си." },
+    { i: "fa-link-slash", t: "Не щраквай линкове в подозрителни писма", d: "особено ако адресът на подателя почти съвпада с познат адрес." },
+    { i: "fa-gift", t: "Не вярвай на „големи награди“", d: "Не пиши името си, адреса и телефона си и не посещавай сайта от такова писмо." },
+    { i: "fa-key", t: "Не споделяй паролата си", d: "Избягвай рождени дати и имена на домашни любимци в паролата." },
+    { i: "fa-right-from-bracket", t: "Излизай от профила", d: "в края на работа – а не само от браузъра.", good: true },
+    { i: "fa-person-chalkboard", t: "Кажи на родител или учител", d: "ако получиш писмо, което те смущава или плаши.", good: true }
+  ];
+  $("rules").innerHTML = RULES.map((r) =>
+    '<div class="rule' + (r.good ? " good" : "") + '"><span class="ri"><i class="fas ' + r.i + '"></i></span><p><b>' + esc(r.t) + "</b>" + esc(r.d) + "</p></div>").join("");
+
+  /* =====================================================================
+     ПОЩЕНСКИ ТРЕНАЖОР (всички адреси и писма са измислени и живеят само тук)
+     ===================================================================== */
+  const ME = "uchenik5@poshta.bg";
+  const BABA = "baba.maria@abv.bg";
+  const EMAIL_RE = /^[A-Za-z0-9._-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/;
+  $("meAddr").textContent = ME;
+
+  const SYS = [
+    { id: "inbox", n: "Входяща поща", i: "fa-inbox" },
+    { id: "starred", n: "Със звезда", i: "fa-star" },
+    { id: "sent", n: "Изпратени", i: "fa-paper-plane" },
+    { id: "spam", n: "Спам", i: "fa-ban" },
+    { id: "trash", n: "Кошче", i: "fa-trash-can" }
+  ];
+  function freshMails() {
+    return [
+      { id: "teacher", folder: "inbox", from: "Г-жа Петрова", addr: "teacher_1@abv.bg", to: ME, subj: "Домашна работа по КМИТ", date: "09:15", unread: true, star: false,
+        body: "<p>Здравейте, деца!</p><p>За следващия час прочетете урока „Електронна поща“ и помислете кой адрес е правилен: help @pleven.bg, team@itbook.bg или team.itbook.bg.</p><p>Създайте си папка „Училищни“ и пазете в нея писмата от училище.</p><p>Поздрави, г-жа Петрова</p>" },
+      { id: "ivo", folder: "inbox", from: "Иво Иванов", addr: "ivo.ivanov@poshta.bg", to: ME, subj: "Покана за рожден ден 🎂", date: "08:40", unread: true, star: false,
+        body: "<p>Здрасти!</p><p>Каня те на рождения си ден в събота от 15:00 у нас. Ще има торта и игри!</p><p>Иво</p>" },
+      { id: "prize", folder: "inbox", from: "МЕГА НАГРАДИ!!!", addr: "winner-2026@mega-prize.xyz", to: ME, subj: "Ти спечели НОВ ТЕЛЕФОН!!! Отговори веднага", date: "07:02", unread: true, star: false, danger: true,
+        body: "<p><b>ЧЕСТИТО!!!</b> Ти си нашият 1 000 000-ен посетител и спечели голяма награда!</p><p>За да я получиш, напиши името си, адреса и телефона на мама и посети сайта ни: <a data-act=\"bad\">www.mega-prize.xyz/награда</a></p>" },
+      { id: "phish", folder: "inbox", from: "Поддръжка на пощата", addr: "uchenik5@poshta-bg.com", to: ME, subj: "Пощата ти ще бъде спряна!", date: "Вчера", unread: true, star: false, danger: true,
+        body: "<p>Внимание! Пощата ти ще бъде изтрита днес.</p><p>За да я запазиш, щракни на линка и напиши паролата си: <a data-act=\"bad\">потвърди профила</a></p>" },
+      { id: "books", folder: "inbox", from: "Книжарница „Буквар“", addr: "novini@bukvar.bg", to: "абонати на бюлетина", subj: "Нови детски книги този месец", date: "Вчера", unread: false, star: false, att: "katalog.pdf",
+        body: "<p>Здравейте, приятели на книгите!</p><p>Този месец пристигнаха нови приключенски романи и енциклопедии за животни. Каталогът е прикачен към писмото.</p><p style=\"font-size:13px;color:#55627A\">Получавате това писмо, защото сте абонирани за бюлетина ни. <a data-act=\"unsub\">Отпиши се от списъка</a></p>" },
+      { id: "class", folder: "spam", from: "Класната – г-жа Димова", addr: "school_bg@poshta.bg", to: ME, subj: "Екскурзия в петък – важно!", date: "Пон", unread: true, star: false,
+        body: "<p>Здравейте, родители и деца!</p><p>В петък тръгваме на екскурзия в 8:00 от училището. Носете храна, вода и удобни обувки.</p><p>Г-жа Димова</p>" },
+      { id: "ads", folder: "spam", from: "Супер Оферти", addr: "oferti@reklama-mnogo.biz", to: ME, subj: "Само днес: всичко на половин цена!!!", date: "Пон", unread: false, star: false,
+        body: "<p>Купи сега! Купи сега! Купи сега!</p>" },
+      { id: "mama", folder: "sent", from: "Аз", addr: ME, to: "mama@poshta.bg", subj: "Ще закъснея малко", date: "Пон", unread: false, star: false,
+        body: "<p>Мамо, ще закъснея 15 минути, защото имаме репетиция.</p>" }
+    ];
+  }
+
+  const MISSIONS = [
+    { id: "read", t: "Прочети писмото от учителката", h: "Щракни писмото „Домашна работа по КМИТ“ във Входяща поща." },
+    { id: "star", t: "Отбележи го като важно", h: "Щракни звездата до писмото." },
+    { id: "folder", t: "Създай папка „Училищни“", h: "Под папките вляво: „+ Нова папка“." },
+    { id: "move", t: "Премести писмото от учителката в „Училищни“", h: "Отвори писмото и избери папка от „Премести в“." },
+    { id: "rescue", t: "Спаси важно писмо от папка „Спам“", h: "Отвори „Спам“. Има ли там писмо, което не е спам?" },
+    { id: "danger", t: "Премести двете опасни писма в „Спам“", h: "Обещание за награда и писмо от адрес, който прилича на твоя. Не щраквай линковете им!" },
+    { id: "send", t: "Изпрати покана на баба Мария: " + BABA, h: "„Ново съобщение“. Попълни До, Тема и текст." },
+    { id: "attach", t: "Прикачи снимка към писмо", h: "В новото съобщение – бутонът с кламер." },
+    { id: "logout", t: "Излез от профила", h: "Бутонът „Изход“ горе вдясно." }
+  ];
+
+  const M = { mails: [], folders: [], view: { kind: "list", folder: "inbox" }, done: new Set(), newFolderOpen: false, att: false, seq: 0, out: false };
+  $("mTotal").textContent = MISSIONS.length;
+
+  function msg(kind, html) { $("mMsg").innerHTML = html ? '<div class="sim-msg ' + kind + '">' + html + "</div>" : ""; }
+  function complete(id, html) {
+    if (M.done.has(id)) return;
+    M.done.add(id);
+    const m = MISSIONS.find((x) => x.id === id);
+    msg("ok", html || '<i class="fas fa-star" style="color:#E8A33D"></i> Мисията „' + esc(m.t) + "“ е изпълнена!");
+    renderMissions();
+  }
+  function renderMissions() {
+    const firstOpen = MISSIONS.findIndex((m) => !M.done.has(m.id));
+    $("mList").innerHTML = MISSIONS.map((m, i) => {
+      const d = M.done.has(m.id);
+      return '<div class="mission' + (d ? " done" : "") + (i === firstOpen ? " cur" : "") + '"><span class="mi">' + (d ? '<i class="fas fa-check"></i>' : i + 1) +
+        '</span><span class="mt">' + esc(m.t) + (i === firstOpen ? "<small>" + esc(m.h) + "</small>" : "") + "</span></div>";
+    }).join("");
+    $("mDone").textContent = M.done.size;
+    $("mBar").style.width = (M.done.size / MISSIONS.length * 100) + "%";
+    if (M.done.size === MISSIONS.length) msg("ok", "🎉 Браво! Изпълни всички мисии. Вече можеш да работиш с електронна поща – безопасно!");
+  }
+
+  const mail = (id) => M.mails.find((x) => x.id === id);
+  function folderName(f) { const s = SYS.find((x) => x.id === f); return s ? s.n : f; }
+  function inFolder(f) { return f === "starred" ? M.mails.filter((x) => x.star && x.folder !== "trash") : M.mails.filter((x) => x.folder === f); }
+
+  function renderSide() {
+    const cur = M.view.kind === "list" || M.view.kind === "read" ? M.view.folder : "";
+    const items = SYS.concat(M.folders.map((f) => ({ id: f, n: f, i: "fa-folder", custom: true })));
+    let h = '<button type="button" class="m-compose" id="mCompose"><i class="fas fa-pen"></i> Ново съобщение</button>';
+    h += items.map((f) => {
+      const unread = inFolder(f.id).filter((x) => x.unread).length;
+      return '<button type="button" class="m-folder' + (cur === f.id ? " on" : "") + '" data-f="' + esc(f.id) + '"><i class="fas ' + f.i + '"></i><span>' + esc(f.n) + "</span>" +
+        (unread && f.id !== "starred" ? '<span class="cnt">' + unread + "</span>" : "") + "</button>";
+    }).join("");
+    h += '<div class="m-newf">' + (M.newFolderOpen
+      ? '<form id="mNewF"><input id="mNewFName" maxlength="24" placeholder="Име на папката" aria-label="Име на новата папка"><div style="display:flex;gap:6px;margin-top:6px"><button class="btn small" type="submit">Създай</button><button class="btn ghost small" type="button" id="mNewFCancel">Отказ</button></div><div id="mNewFErr" class="m-ftip"></div></form>'
+      : '<button type="button" class="m-link" id="mNewFOpen"><i class="fas fa-plus"></i> Нова папка</button>') + "</div>";
+    $("mSide").innerHTML = h;
+    if (M.newFolderOpen) $("mNewFName").focus();
+  }
+
+  function renderList(f) {
+    const list = inFolder(f);
+    let h = '<div class="m-head"><span class="grow">' + esc(folderName(f)) + "</span>" +
+      (f === "spam" ? '<span style="font-weight:500;font-size:12.5px;color:var(--muted)">Непоискани писма. Провери дали няма важно писмо!</span>' : "") + "</div>";
+    if (!list.length) h += '<div class="m-empty"><i class="fas fa-envelope-open"></i>Няма писма в тази папка.</div>';
+    h += list.map((x) =>
+      '<div class="m-row' + (x.unread ? " unread" : "") + '" data-open="' + x.id + '" role="button" tabindex="0">' +
+      '<button type="button" class="m-star' + (x.star ? " on" : "") + '" data-star="' + x.id + '" aria-label="Важно" title="Отбележи като важно"><i class="' + (x.star ? "fas" : "far") + ' fa-star"></i></button>' +
+      '<span class="who">' + esc(x.folder === "sent" ? "До: " + x.to : x.from) + "</span>" +
+      '<span class="subj">' + esc(x.subj) + (x.att ? '<i class="fas fa-paperclip clip"></i>' : "") + "</span>" +
+      '<span class="date">' + esc(x.date) + "</span></div>").join("");
+    return h;
+  }
+
+  function renderRead(x) {
+    const opts = ["inbox", "spam", "trash"].concat(M.folders).filter((f) => f !== x.folder);
+    return '<div class="m-head"><button type="button" class="btn ghost small" data-back="1"><i class="fas fa-arrow-left"></i> Назад</button><span class="grow"></span>' +
+      '<button type="button" class="m-star' + (x.star ? " on" : "") + '" data-star="' + x.id + '" aria-label="Важно" title="Отбележи като важно"><i class="' + (x.star ? "fas" : "far") + ' fa-star"></i></button></div>' +
+      '<div class="m-read"><h4>' + esc(x.subj) + "</h4>" +
+      '<div class="m-meta"><span>От: <b>' + esc(x.from) + "</b> &lt;" + esc(x.addr) + "&gt;</span><span>До: " + esc(x.to) + "</span>" +
+      (x.cc ? "<span>Як: " + esc(x.cc) + "</span>" : "") + "<span>" + esc(x.date) + "</span></div>" +
+      (x.danger ? '<div class="m-warn"><i class="fas fa-triangle-exclamation"></i> Писмото е от непознат адрес. Не щраквай линкове и не пиши лични данни!</div>' : "") +
+      '<div class="m-text">' + x.body + "</div>" +
+      (x.att ? '<span class="m-att"><i class="fas ' + (/\.jpg$/.test(x.att) ? "fa-file-image" : "fa-file-pdf") + '"></i>' + esc(x.att) + "</span>" : "") +
+      '<div class="m-acts">' +
+      (x.folder === "spam" ? '<button type="button" class="btn small" data-move="inbox"><i class="fas fa-inbox"></i> Не е спам</button>'
+        : x.folder !== "sent" ? '<button type="button" class="btn ghost small" data-move="spam"><i class="fas fa-ban"></i> Спам</button>' : "") +
+      (x.folder !== "trash" ? '<button type="button" class="btn ghost small" data-move="trash"><i class="fas fa-trash-can"></i> Изтрий</button>' : "") +
+      '<label style="font-size:13px;color:var(--muted)">Премести в: <select id="mMoveSel"><option value="">– избери –</option>' +
+      opts.map((f) => '<option value="' + esc(f) + '">' + esc(folderName(f)) + "</option>").join("") + "</select></label></div></div>";
+  }
+
+  function renderCompose(err) {
+    const c = M.view.draft;
+    return '<div class="m-head"><span class="grow">Ново съобщение</span><button type="button" class="btn ghost small" data-back="1"><i class="fas fa-xmark"></i> Откажи</button></div>' +
+      '<form class="m-form" id="mForm" autocomplete="off">' +
+      '<div class="m-field"><label for="cTo">До</label><input id="cTo" value="' + esc(c.to) + '" spellcheck="false"></div>' +
+      '<div class="m-field"><label for="cCc">Як</label><input id="cCc" value="' + esc(c.cc) + '" spellcheck="false" placeholder="явно копие (по желание)"></div>' +
+      '<div class="m-field"><label for="cBcc">Ск</label><input id="cBcc" value="' + esc(c.bcc) + '" spellcheck="false" placeholder="скрито копие (по желание)"></div>' +
+      '<div class="m-field"><label for="cSubj">Тема</label><input id="cSubj" value="' + esc(c.subj) + '"></div>' +
+      '<textarea id="cBody" aria-label="Текст на писмото" placeholder="Напиши писмото тук…">' + esc(c.body) + "</textarea>" +
+      (c.att ? '<span class="m-att" style="justify-self:start"><i class="fas fa-file-image"></i>pokana.jpg <button type="button" class="m-star" id="cAttX" aria-label="Махни прикачения файл"><i class="fas fa-xmark"></i></button></span>' : "") +
+      (err ? '<div class="m-err"><i class="fas fa-circle-exclamation"></i> ' + err + "</div>" : "") +
+      '<div class="m-acts"><button class="btn" type="submit"><i class="fas fa-paper-plane"></i> Изпрати (Send)</button>' +
+      (c.att ? "" : '<button type="button" class="btn ghost small" id="cAtt"><i class="fas fa-paperclip"></i> Прикачи pokana.jpg</button>') + "</div>" +
+      '<p class="m-ftip">Няколко адреса в едно поле се разделят със запетая.</p></form>';
+  }
+
+  function render() {
+    renderSide();
+    const v = M.view;
+    let h;
+    if (v.kind === "read") h = renderRead(mail(v.id));
+    else if (v.kind === "compose") h = renderCompose(v.err);
+    else h = renderList(v.folder);
+    $("mMain").innerHTML = h;
+    $("mMain").scrollTop = 0;
+    let out = $("mOut");
+    if (M.out && !out) {
+      out = document.createElement("div");
+      out.className = "m-out"; out.id = "mOut";
+      out.innerHTML = '<div class="card"><i class="fas fa-door-open"></i><b>Излязохте от профила си.</b><p style="font-size:14px;color:var(--muted)">Следващият потребител на компютъра няма да види вашата поща.</p><button class="btn" type="button" id="mLogin"><i class="fas fa-right-to-bracket"></i> Влез отново</button></div>';
+      $("mail").appendChild(out);
+    } else if (!M.out && out) out.remove();
+  }
+
+  function go(view) { M.view = view; render(); }
+
+  function moveMail(x, f) {
+    x.folder = f;
+    if (x.id === "teacher" && M.folders.some((n) => n.toLowerCase() === "училищни" && n === f)) complete("move");
+    if (x.id === "class" && f === "inbox") complete("rescue", '<i class="fas fa-life-ring"></i> Браво! Писмото от класната не е спам – върна го във Входяща поща. Затова понякога проверяваме папка „Спам“.');
+    if (x.danger && (f === "inbox" || M.folders.includes(f))) msg("no", '<i class="fas fa-triangle-exclamation"></i> Внимание! Писмото „' + esc(x.subj) + "“ е подозрително. Мястото му е в „Спам“.");
+    const p = mail("prize"), ph = mail("phish");
+    if (p.folder === "spam" && ph.folder === "spam") complete("danger", '<i class="fas fa-shield-halved"></i> Правилно! Опасните писма са в „Спам“. Никога не щраквай линкове и не пиши лични данни или парола в такива писма.');
+    else if (x.danger && f === "spam") msg("ok", "Добре! Едното опасно писмо е в „Спам“. Намери и другото.");
+    go({ kind: "list", folder: M.view.folder === "starred" ? "starred" : (x.folder === "sent" ? "sent" : M.view.folder) });
+  }
+
+  function addrError(field, value, required) {
+    const v = value.trim();
+    if (!v) return required ? "Напиши адрес на получателя в полето <b>До</b>." : "";
+    for (const a of v.split(/\s*[,;]\s*/).filter(Boolean)) {
+      const n = field + ": „" + esc(a) + "“ – ";
+      if (/[А-Яа-яЁё]/.test(a)) return n + "адресът се пише с <b>латински</b> букви, а не на кирилица.";
+      if (/\s/.test(a)) return n + "в адреса не може да има <b>интервали</b>.";
+      const at = (a.match(/@/g) || []).length;
+      if (at === 0) return n + "липсва знакът <b>@</b> между името и пощенския сървър.";
+      if (at > 1) return n + "знакът <b>@</b> трябва да е само един.";
+      if (!EMAIL_RE.test(a)) return n + "провери името и сървъра (например <code>ime@poshta.bg</code> – сървърът има точка).";
+    }
+    return "";
+  }
+
+  function send() {
+    const c = M.view.draft;
+    const err = addrError("До", c.to, true) || addrError("Як", c.cc, false) || addrError("Ск", c.bcc, false) ||
+      (!c.subj.trim() ? "Попълни <b>Тема</b> (Subject) – тя казва на получателя за какво е писмото." : "") ||
+      (!c.body.trim() ? "Писмото е празно – напиши текст в <b>тялото</b> на писмото." : "");
+    if (err) { M.view.err = err; render(); return; }
+    const x = { id: "s" + (++M.seq), folder: "sent", from: "Аз", addr: ME, to: c.to.trim(), cc: c.cc.trim(), subj: c.subj.trim(), date: "сега", unread: false, star: false,
+      att: c.att ? "pokana.jpg" : "", body: esc(c.body).split(/\n/).map((l) => "<p>" + (l || "&nbsp;") + "</p>").join("") };
+    M.mails.unshift(x);
+    const all = (c.to + "," + c.cc + "," + c.bcc).toLowerCase().split(/\s*[,;]\s*/);
+    go({ kind: "list", folder: "sent" });
+    msg("ok", '<i class="fas fa-paper-plane"></i> Писмото е изпратено и е в папка „Изпратени“. Получателят ще го прочете, когато влезе в пощата си – не е нужно да е на линия сега.');
+    if (all.includes(BABA)) complete("send", '<i class="fas fa-envelope-circle-check"></i> Поканата до баба Мария е изпратена! Тя ще я прочете, когато влезе в пощата си – дори да е в чужбина.');
+    if (c.att) complete("attach");
+  }
+
+  // делегирани събития в пощата
+  $("mail").addEventListener("click", (e) => {
+    const t = e.target;
+    if (t.closest("#mLogin")) { M.out = false; render(); return; }
+    if (t.closest("#mLogout")) {
+      M.out = true; render();
+      complete("logout", '<i class="fas fa-right-from-bracket"></i> Правилно! В края на работа винаги излизай от профила си, а не само от браузъра.');
+      return;
+    }
+    const star = t.closest("[data-star]");
+    if (star) {
+      e.stopPropagation();
+      const x = mail(star.dataset.star); x.star = !x.star;
+      if (x.id === "teacher" && x.star) complete("star");
+      render(); return;
+    }
+    if (t.closest("#mCompose")) { go({ kind: "compose", draft: { to: "", cc: "", bcc: "", subj: "", body: "", att: false } }); return; }
+    const fb = t.closest("[data-f]");
+    if (fb) { go({ kind: "list", folder: fb.dataset.f }); return; }
+    if (t.closest("#mNewFOpen")) { M.newFolderOpen = true; renderSide(); return; }
+    if (t.closest("#mNewFCancel")) { M.newFolderOpen = false; renderSide(); return; }
+    const row = t.closest("[data-open]");
+    if (row) {
+      const x = mail(row.dataset.open); x.unread = false;
+      if (x.id === "teacher") complete("read");
+      if (x.danger) msg("no", '<i class="fas fa-triangle-exclamation"></i> Писмо от непознат подател! В истинската поща е по-добре такова писмо изобщо да не се отваря. Премести го в „Спам“.');
+      go({ kind: "read", id: x.id, folder: M.view.folder }); return;
+    }
+    if (t.closest("[data-back]")) { go({ kind: "list", folder: M.view.folder || "inbox" }); return; }
+    const mv = t.closest("[data-move]");
+    if (mv) { moveMail(mail(M.view.id), mv.dataset.move); return; }
+    const a = t.closest("a[data-act]");
+    if (a) {
+      e.preventDefault();
+      if (a.dataset.act === "bad") msg("no", '<i class="fas fa-hand"></i> Стоп! Не щраквай линкове в подозрителни писма. Те могат да откраднат паролата и личните ти данни или да заразят компютъра с вирус.');
+      else msg("ok", '<i class="fas fa-circle-info"></i> Така се излиза от списъка за групов адрес (бюлетин). Повече писма от книжарницата няма да идват.');
+      return;
+    }
+    if (t.closest("#cAtt")) { saveDraft(); M.view.draft.att = true; M.view.err = ""; render(); return; }
+    if (t.closest("#cAttX")) { saveDraft(); M.view.draft.att = false; render(); return; }
+  });
+  $("mail").addEventListener("keydown", (e) => {
+    const row = e.target.closest && e.target.closest("[data-open]");
+    if (row && (e.key === "Enter" || e.key === " ") && e.target === row) { e.preventDefault(); row.click(); }
+  });
+  $("mail").addEventListener("change", (e) => {
+    if (e.target.id === "mMoveSel" && e.target.value) moveMail(mail(M.view.id), e.target.value);
+  });
+  $("mail").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (e.target.id === "mForm") { saveDraft(); send(); return; }
+    if (e.target.id === "mNewF") {
+      const name = $("mNewFName").value.trim().replace(/\s+/g, " ");
+      const lower = name.toLowerCase();
+      if (!name) { $("mNewFErr").textContent = "Напиши име на папката."; return; }
+      if (SYS.some((f) => f.n.toLowerCase() === lower || f.id === lower) || M.folders.some((f) => f.toLowerCase() === lower)) { $("mNewFErr").textContent = "Вече има папка с това име."; return; }
+      M.folders.push(name); M.newFolderOpen = false;
+      if (lower === "училищни") complete("folder", '<i class="fas fa-folder-plus"></i> Папката „Училищни“ е създадена! Сега премести в нея писмото от учителката.');
+      else msg("ok", "Папката „" + esc(name) + "“ е създадена. За мисията създай папка с име „Училищни“.");
+      go({ kind: "list", folder: name });
+    }
+  });
+  function saveDraft() {
+    if (M.view.kind !== "compose") return;
+    const d = M.view.draft;
+    d.to = $("cTo").value; d.cc = $("cCc").value; d.bcc = $("cBcc").value; d.subj = $("cSubj").value; d.body = $("cBody").value;
+  }
+
+  function mailReset() {
+    M.mails = freshMails(); M.folders = []; M.done.clear(); M.newFolderOpen = false; M.out = false; M.seq = 0;
+    msg("", ""); renderMissions(); go({ kind: "list", folder: "inbox" });
+  }
+  $("mReset").addEventListener("click", mailReset);
+  mailReset();
+
+  /* =====================================================================
+     УПРАЖНЕНИЕ 1: сортиране (плъзгане с Pointer Events + щракване)
+     ===================================================================== */
+  const SORT = [
+    { t: "Получавам писмо от съученик, който ме кани на рожден ден.", a: "safe", w: "Познат подател и обикновена покана – няма опасност." },
+    { t: "Получавам писмо от известна книжарница с информация за нови книги.", a: "safe", w: "Това е бюлетин, за който сме се абонирали. Можем да се отпишем чрез линка в края." },
+    { t: "Излизам от профила си, когато свърша работа с пощата.", a: "safe", w: "Така следващият потребител няма да види пощата ни." },
+    { t: "Паролата ми съдържа букви, цифри и специални символи.", a: "safe", w: "Такава парола е надеждна и трудна за разгадаване." },
+    { t: "Казвам на родителите си, когато получа обидно писмо.", a: "safe", w: "Точно така – не отговаряме, а информираме родителите." },
+    { t: "Проверявам папка „Спам“ за важни писма.", a: "safe", w: "Сървърът понякога слага важно писмо в „Спам“." },
+    { t: "Непознат ми пише да си дам телефонния номер, а в получателите са адресите на мои приятели.", a: "danger", w: "Телефонът е лична информация, а непознатият е събрал адресите на приятелите ти." },
+    { t: "Писмо с указания да щракна на хипервръзки от подател, чийто адрес съвпада почти с моя.", a: "danger", w: "Адрес, който „почти“ съвпада, е номер на измамниците. Не щраквай линковете." },
+    { t: "Писмо от непознат: спечелил съм голяма награда и трябва да напиша името си и да посетя сайт.", a: "danger", w: "Никой не раздава награди просто така. Това е капан за личните ти данни." },
+    { t: "Паролата ми е рождената ми дата.", a: "danger", w: "Рождената дата се разгадава лесно от хора, които те познават." },
+    { t: "Отварям прикачен файл в писмо от непознат подател.", a: "danger", w: "Файлът може да съдържа вирус." },
+    { t: "Казвам паролата си на най-добрия си приятел.", a: "danger", w: "Паролата е ключът към пощата и не се споделя." }
+  ];
+  let sortSel = null;
+  function sortInit() {
+    $("sortPool").innerHTML = "";
+    document.querySelectorAll("#exSort .bin").forEach((b) => b.querySelectorAll(".dcard").forEach((c) => c.remove()));
+    $("sortResult").innerHTML = "";
+    sortSel = null;
+    shuffle(SORT.map((s, i) => i)).forEach((i) => {
+      const c = document.createElement("div");
+      c.className = "dcard"; c.dataset.i = i; c.tabIndex = 0;
+      c.setAttribute("role", "button");
+      c.innerHTML = '<i class="fas fa-grip-vertical grip"></i><span>' + esc(SORT[i].t) + "</span>";
+      $("sortPool").appendChild(c);
+    });
+  }
+  function placeCard(card, zone) {
+    card.classList.remove("sel", "right", "wrong");
+    const why = card.querySelector(".why"); if (why) why.remove();
+    zone.appendChild(card);
+    $("sortResult").innerHTML = "";
+  }
+  function zoneAt(x, y) {
+    const el = document.elementFromPoint(x, y);
+    return el ? el.closest("#exSort .bin, #sortPool") : null;
+  }
+  // плъзгане: работи с мишка и с пръст
+  let drag = null;
+  $("exSort").addEventListener("pointerdown", (e) => {
+    const card = e.target.closest(".dcard");
+    if (!card || e.button > 0) return;
+    drag = { card, x0: e.clientX, y0: e.clientY, moved: false, ghost: null, id: e.pointerId };
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      const r = drag.card.getBoundingClientRect();
+      drag.dx = e.clientX - r.left; drag.dy = e.clientY - r.top;
+      drag.ghost = drag.card.cloneNode(true);
+      drag.ghost.classList.add("ghost"); drag.ghost.style.width = r.width + "px";
+      document.body.appendChild(drag.ghost);
+      drag.card.classList.add("placeholder");
+    }
+    drag.ghost.style.left = (e.clientX - drag.dx) + "px";
+    drag.ghost.style.top = (e.clientY - drag.dy) + "px";
+    document.querySelectorAll("#exSort .bin").forEach((b) => b.classList.remove("over"));
+    const z = zoneAt(e.clientX, e.clientY);
+    if (z && z.classList.contains("bin")) z.classList.add("over");
+  });
+  function endDrag(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    document.querySelectorAll("#exSort .bin").forEach((b) => b.classList.remove("over"));
+    if (!d.moved) {
+      // щракване: избор на карта
+      if (sortSel === d.card) { d.card.classList.remove("sel"); sortSel = null; return; }
+      if (sortSel) sortSel.classList.remove("sel");
+      sortSel = d.card; d.card.classList.add("sel");
+      return;
+    }
+    d.ghost.remove(); d.card.classList.remove("placeholder");
+    const z = zoneAt(e.clientX, e.clientY);
+    if (z) placeCard(d.card, z);
+  }
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", () => { if (drag && drag.ghost) { drag.ghost.remove(); drag.card.classList.remove("placeholder"); } drag = null; });
+  // щракване върху кутия, след като е избрана карта
+  document.querySelectorAll("#exSort .bin, #sortPool").forEach((z) => z.addEventListener("click", (e) => {
+    if (!sortSel || e.target.closest(".dcard")) return;
+    placeCard(sortSel, z); sortSel = null;
+  }));
+  $("exSort").addEventListener("keydown", (e) => {
+    const card = e.target.closest(".dcard");
+    if (!card) return;
+    if (e.key === "ArrowLeft") { placeCard(card, document.querySelector("#exSort .bin.safe")); card.focus(); }
+    if (e.key === "ArrowRight") { placeCard(card, document.querySelector("#exSort .bin.danger")); card.focus(); }
+  });
+  $("sortCheck").addEventListener("click", () => {
+    let ok = 0, placed = 0;
+    document.querySelectorAll("#exSort .bin").forEach((b) => b.querySelectorAll(".dcard").forEach((c) => {
+      placed++;
+      const s = SORT[+c.dataset.i], good = s.a === b.dataset.bin;
+      c.classList.toggle("right", good); c.classList.toggle("wrong", !good);
+      let why = c.querySelector(".why");
+      if (!good && !why) { why = document.createElement("small"); why.className = "why"; why.textContent = s.w; c.querySelector("span").appendChild(why); }
+      if (good) ok++;
+    }));
+    const left = SORT.length - placed;
+    $("sortResult").innerHTML = '<div class="result ' + (ok === SORT.length ? "ok" : "no") + '">' +
+      (ok === SORT.length ? "🎉 Отлично! Всички " + SORT.length + " карти са на правилното място." :
+        "Верни: " + ok + " от " + SORT.length + "." + (left ? " Остават още " + left + " карти за подреждане." : "") + " Премести червените карти в другата кутия.") + "</div>";
+  });
+  $("sortReset").addEventListener("click", sortInit);
+  sortInit();
+
+  /* =====================================================================
+     УПРАЖНЕНИЯ 2 и 3: правилно или грешно (адреси, пароли)
+     ===================================================================== */
+  const ADDR = [
+    { v: "team@itbook.bg", ok: true, w: "Име, @ и сървър с точка – всичко е наред." },
+    { v: "help @pleven.bg", ok: false, w: "Има интервал преди @. В адреса не може да има интервали." },
+    { v: "office@montana-bg", ok: false, w: "Името на сървъра няма точка: трябва да е montana.bg." },
+    { v: "team.itbook.bg", ok: false, w: "Липсва знакът @." },
+    { v: "teacher_1@abv.bg", ok: true, w: "Символът _ и цифрите са позволени в името." },
+    { v: "иван@abv.bg", ok: false, w: "Името е на кирилица – пише се с латински букви." },
+    { v: "school_bg@outlook.com", ok: true, w: "Правилен адрес." },
+    { v: "maria@@gmail.com", ok: false, w: "Знакът @ е два пъти – трябва да е само един." },
+    { v: "ivan.petrov-5@gmail.com", ok: true, w: "Точката, тирето и цифрите са позволени." },
+    { v: "student@", ok: false, w: "Липсва името на пощенския сървър след @." }
+  ];
+  const PASS = [
+    { v: "15032015", ok: false, w: "Това е рождената дата на Иван – лесно се разгадава." },
+    { v: "sharo", ok: false, w: "Име на домашен любимец – лесно за отгатване и твърде кратко." },
+    { v: "Zel3n_Dub#7", ok: true, w: "Главни и малки букви, цифри и символи, нищо лично – надеждна." },
+    { v: "123456", ok: false, w: "Една от най-често използваните пароли – отгатва се веднага." },
+    { v: "ivan2015", ok: false, w: "Име и година на раждане – лесно се разгадава." },
+    { v: "7Lun@_Pesh!", ok: true, w: "Букви, цифри и специални символи – надеждна." },
+    { v: "parola", ok: false, w: "Самата дума „парола“ е сред първите, които се пробват." },
+    { v: "Kosh4e+Sin1a", ok: true, w: "Смесица от букви, цифри и символ – надеждна." }
+  ];
+  function verdictInit(listId, resId, data, labels) {
+    let answered = 0, correct = 0;
+    $(resId).innerHTML = "";
+    $(listId).innerHTML = shuffle(data.map((d, i) => i)).map((i) =>
+      '<div class="vd" data-i="' + i + '"><span class="val">' + esc(data[i].v) + '</span><span class="pick">' +
+      '<button type="button" data-a="1"><i class="fas fa-check"></i> ' + labels[0] + '</button>' +
+      '<button type="button" data-a="0"><i class="fas fa-xmark"></i> ' + labels[1] + "</button></span></div>").join("");
+    $(listId).onclick = (e) => {
+      const b = e.target.closest("button[data-a]"); if (!b) return;
+      const row = b.closest(".vd"), d = data[+row.dataset.i];
+      const good = (b.dataset.a === "1") === d.ok;
+      row.querySelectorAll("button").forEach((x) => { x.disabled = true; });
+      b.classList.add(good ? "chosen-ok" : "chosen-no");
+      row.classList.add(good ? "right" : "wrong");
+      row.insertAdjacentHTML("beforeend", '<span class="why">' + (good ? "✓ " : "✗ ") + esc(d.w) + "</span>");
+      answered++; if (good) correct++;
+      if (answered === data.length) $(resId).innerHTML = '<div class="result ' + (correct === data.length ? "ok" : "no") + '">' +
+        (correct === data.length ? "🎉 Браво! Всички отговори са верни." : "Верни: " + correct + " от " + data.length + ". Прочети обясненията при червените и опитай пак.") + "</div>";
+    };
+  }
+  const addrInit = () => verdictInit("addrList", "addrResult", ADDR, ["Правилен", "Грешен"]);
+  const passInit = () => verdictInit("passList", "passResult", PASS, ["Надеждна", "Лесна"]);
+  $("addrReset").addEventListener("click", addrInit);
+  $("passReset").addEventListener("click", passInit);
+  addrInit(); passInit();
+
+  /* =====================================================================
+     УПРАЖНЕНИЕ 4: попълни пропуските
+     ===================================================================== */
+  const FILL = [
+    "Ролята на куриер при електронната поща изпълнява ", "пощенският сървър", ". Адресът се състои от три части: име, знака ",
+    "@", " и име на пощенския сървър. Името се пише с ", "латински", " букви и цифри. Всяко писмо има заглавна част, ",
+    "тяло", " и бутон Send. В заглавната част са адресите на подателя и получателя и ", "темата",
+    " (Subject). Получените писма са в кутия ", "Inbox", ", а изпратените – в ", "Sent",
+    ". Писмата с непоискано съдържание се наричат ", "спам", ". Ключът за достъп до пощата е ", "паролата",
+    ". Когато приключим работа, винаги ", "излизаме", " от профила си."
+  ];
+  const ANSWERS = FILL.filter((x, i) => i % 2 === 1);
+  const EXTRA = ["кирилски", "принтерът"];
+  let fillFocus = 0;
+  function fillInit() {
+    let h = "", bi = 0;
+    FILL.forEach((part, i) => {
+      if (i % 2 === 0) h += esc(part);
+      else { h += '<button type="button" class="blank" data-b="' + bi + '" aria-label="Празно място ' + (bi + 1) + '">&nbsp;</button>'; bi++; }
+    });
+    $("fillText").innerHTML = h;
+    $("fillBank").innerHTML = shuffle(ANSWERS.concat(EXTRA)).map((w) => '<button type="button" class="word" data-w="' + esc(w) + '">' + esc(w) + "</button>").join("");
+    $("fillResult").innerHTML = "";
+    setFillFocus(0);
+  }
+  function blanks() { return Array.from($("fillText").querySelectorAll(".blank")); }
+  function setFillFocus(i) {
+    fillFocus = i;
+    blanks().forEach((b, j) => b.classList.toggle("focus", j === i));
+  }
+  function nextEmpty(from) {
+    const bs = blanks();
+    for (let k = 0; k < bs.length; k++) { const j = (from + k) % bs.length; if (!bs[j].dataset.w) return j; }
+    return -1;
+  }
+  $("fillBank").addEventListener("click", (e) => {
+    const w = e.target.closest(".word"); if (!w) return;
+    let i = fillFocus;
+    if (i < 0 || blanks()[i].dataset.w) i = nextEmpty(Math.max(i, 0));
+    if (i < 0) return;
+    const b = blanks()[i];
+    b.dataset.w = w.dataset.w; b.textContent = w.dataset.w;
+    b.classList.remove("right", "wrong");
+    w.classList.add("used");
+    $("fillResult").innerHTML = "";
+    setFillFocus(nextEmpty(i + 1));
+  });
+  $("fillText").addEventListener("click", (e) => {
+    const b = e.target.closest(".blank"); if (!b) return;
+    if (b.dataset.w) {
+      const w = $("fillBank").querySelector('.word.used[data-w="' + CSS.escape(b.dataset.w) + '"]');
+      if (w) w.classList.remove("used");
+      delete b.dataset.w; b.innerHTML = "&nbsp;"; b.classList.remove("right", "wrong");
+    }
+    setFillFocus(+b.dataset.b);
+  });
+  $("fillCheck").addEventListener("click", () => {
+    let ok = 0, empty = 0;
+    blanks().forEach((b, i) => {
+      b.classList.remove("focus");
+      if (!b.dataset.w) { empty++; return; }
+      const good = b.dataset.w === ANSWERS[i];
+      b.classList.toggle("right", good); b.classList.toggle("wrong", !good);
+      if (good) ok++;
+    });
+    $("fillResult").innerHTML = '<div class="result ' + (ok === ANSWERS.length ? "ok" : "no") + '">' +
+      (ok === ANSWERS.length ? "🎉 Браво! Всички думи са на мястото си." : "Верни: " + ok + " от " + ANSWERS.length + "." + (empty ? " Има още " + empty + " празни места." : "") + " Щракни червените думи, за да ги върнеш, и опитай пак.") + "</div>";
+  });
+  $("fillReset").addEventListener("click", fillInit);
+  fillInit();
+
+  /* =====================================================================
+     УПРАЖНЕНИЕ 5: свързване
+     ===================================================================== */
+  const PAIRS = [
+    ["Електронна поща (e-mail)", "Услуга за изпращане на електронни писма от един потребител на друг."],
+    ["Пощенски сървър", "Изпълнява ролята на куриер и пази писмата в пощенските кутии."],
+    ["Адрес за електронна поща", "Име, знака @ и име на пощенския сървър."],
+    ["Inbox", "Кутия с получените писма – Входяща поща."],
+    ["Sent", "Кутия с изпратените писма."],
+    ["Спам", "Писма с непоискано съдържание."],
+    ["Групов адрес", "Платена услуга за писма до една и съща група хора, например бюлетини."],
+    ["Парола", "Ключът за достъп до пощата; не се споделя с никого."]
+  ];
+  let mSel = null, mDone = 0;
+  function matchInit() {
+    mSel = null; mDone = 0;
+    $("matchTerms").innerHTML = shuffle(PAIRS.map((p, i) => i)).map((i) => '<button type="button" class="mbtn term" data-i="' + i + '">' + esc(PAIRS[i][0]) + "</button>").join("");
+    $("matchDefs").innerHTML = shuffle(PAIRS.map((p, i) => i)).map((i) => '<button type="button" class="mbtn def" data-i="' + i + '">' + esc(PAIRS[i][1]) + "</button>").join("");
+    $("matchResult").innerHTML = "";
+  }
+  $("exMatch").addEventListener("click", (e) => {
+    const b = e.target.closest(".mbtn"); if (!b || b.classList.contains("done")) return;
+    if (!mSel || mSel.classList.contains("term") === b.classList.contains("term")) {
+      if (mSel) mSel.classList.remove("sel");
+      mSel = b; b.classList.add("sel"); return;
+    }
+    if (mSel.dataset.i === b.dataset.i) {
+      mDone++;
+      [mSel, b].forEach((x) => { x.classList.remove("sel"); x.classList.add("done"); x.disabled = true; x.insertAdjacentHTML("afterbegin", '<span class="pair">' + mDone + "</span>"); });
+      mSel = null;
+      if (mDone === PAIRS.length) $("matchResult").innerHTML = '<div class="result ok">🎉 Чудесно! Свърза всички понятия.</div>';
+    } else {
+      const a = mSel; a.classList.remove("sel"); mSel = null;
+      [a, b].forEach((x) => { x.classList.remove("shake"); void x.offsetWidth; x.classList.add("shake"); });
+      setTimeout(() => [a, b].forEach((x) => x.classList.remove("shake")), 400);
+    }
+  });
+  $("matchReset").addEventListener("click", matchInit);
+  matchInit();
+
+  /* =====================================================================
+     ФЛАШ КАРТИ
+     ===================================================================== */
+  let CARDS = [
+    { i: "fa-envelope", q: "За какво е предназначена електронната поща?", a: "За изпращане на електронни писма от един потребител на друг. Към тях може да се прикачат файлове." },
+    { i: "fa-server", q: "Кой изпълнява ролята на куриер при електронната поща?", a: "Пощенският сървър (<i>e-mail server</i>)." },
+    { i: "fa-wifi", q: "Трябва ли получателят да е на линия, за да му изпратим писмо?", a: "Не. Писмото се пази в пощенската му кутия на сървъра, докато влезе в пощата." },
+    { i: "fa-at", q: "От кои три части се състои адресът?", a: "Име, знакът <b>@</b> и име на пощенския сървър, например student@gmail.com." },
+    { i: "fa-font", q: "С какви знаци се пише името в адреса?", a: "С латински букви, цифри и символите . _ - без интервали." },
+    { i: "fa-envelope-open-text", q: "Кои са трите основни части на писмото?", a: "Заглавна част (подател, получател, тема – Subject), тяло и бутон Send." },
+    { i: "fa-copy", q: "Какво означават полетата Як и Ск?", a: "Як – явно копие на писмото; Ск – скрито копие, което другите получатели не виждат." },
+    { i: "fa-inbox", q: "Кои са задължителните пощенски кутии?", a: "Inbox (Входяща поща) и Sent (Изпратени)." },
+    { i: "fa-ban", q: "Какво е спам?", a: "Писма с непоискано съдържание. Понякога в „Спам“ попада и важно писмо – тогава го вадим оттам." },
+    { i: "fa-users", q: "Какво е групов адрес?", a: "Платена услуга за писма до една и съща група хора – служебна поща или бюлетини. Отписваме се чрез линк в края на писмото." },
+    { i: "fa-key", q: "Коя парола е надеждна?", a: "Съдържа букви, цифри и специални символи и не е рождена дата, име на домашен любимец и др." },
+    { i: "fa-right-from-bracket", q: "Какво правим, когато свършим работа с пощата?", a: "Винаги излизаме от профила си, а не само от браузъра." },
+    { i: "fa-user-xmark", q: "Какво правим с писмо от непознат подател?", a: "Не го отваряме – може да съдържа вирус. Не щракваме линкове и не пишем лични данни." },
+    { i: "fa-lightbulb", q: "Кой е създателят на електронната поща?", a: "Реймънд Томлинсън – през 1971 г. в мрежата ARPANET. Заради него използваме знака @." }
+  ];
+  let fcI = 0;
+  function fcRender() {
+    const c = CARDS[fcI];
+    $("fc").classList.remove("flipped");
+    $("fcFront").innerHTML = '<div style="display:grid;gap:12px;justify-items:center"><i class="fas ' + c.i + '"></i><b>' + esc(c.q) + "</b><small>Щракни, за да обърнеш</small></div>";
+    $("fcBack").innerHTML = "<div>" + c.a + "</div>";
+    $("fcCount").textContent = (fcI + 1) + " / " + CARDS.length;
+    $("fcDots").innerHTML = CARDS.map((x, i) => '<button type="button" class="' + (i === fcI ? "on" : "") + '" data-i="' + i + '" aria-label="Карта ' + (i + 1) + '"></button>').join("");
+  }
+  $("fc").addEventListener("click", () => $("fc").classList.toggle("flipped"));
+  $("fcPrev").addEventListener("click", () => { fcI = (fcI - 1 + CARDS.length) % CARDS.length; fcRender(); });
+  $("fcNext").addEventListener("click", () => { fcI = (fcI + 1) % CARDS.length; fcRender(); });
+  $("fcDots").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { fcI = +b.dataset.i; fcRender(); } });
+  $("fcShuffle").addEventListener("click", () => { CARDS = shuffle(CARDS); fcI = 0; fcRender(); });
+  fcRender();
+
+  /* =====================================================================
+     ТЕСТ (първият отговор е верният; при показване се разбъркват)
+     ===================================================================== */
+  const Q = [
+    { p: "За какво е предназначена електронната поща?", o: ["За изпращане на електронни писма", "За рисуване на картинки", "За печатане на документи", "За гледане на филми"], e: "E-mail служи за изпращане на електронни писма, към които може да има прикачени файлове." },
+    { p: "Кой изпълнява ролята на куриер при електронната поща?", o: ["Пощенският сървър", "Браузърът", "Принтерът", "Клавиатурата"], e: "Пощенският сървър (e-mail server) пренася и пази писмата." },
+    { p: "Трябва ли получателят да е на линия, когато му изпращаме писмо?", o: ["Не, писмото го чака в пощенската му кутия", "Да, иначе писмото се губи", "Да, трябва да е включил компютъра", "Само ако писмото е с прикачен файл"], e: "Писмото се пази на сървъра, докато получателят влезе в пощата си." },
+    { p: "Кой от тези адреси е правилен?", o: ["team@itbook.bg", "help @pleven.bg", "office@montana-bg", "team.itbook.bg"], e: "Другите имат интервал, сървър без точка или липсващо @." },
+    { p: "Кой знак отделя името от пощенския сървър в адреса?", o: ["@", "#", "&", "%"], e: "Адресът е: име, @, име на сървъра." },
+    { p: "Може ли името в адреса да е на кирилица?", o: ["Не, пише се с латински букви, цифри и символите . _ -", "Да, винаги", "Само ако е кратко", "Само в Gmail"], e: "Текстът на писмото може да е на кирилица, но адресът – не." },
+    { p: "Кои са трите основни части на електронното писмо?", o: ["Заглавна част, тяло и бутон Send", "Плик, марка и адрес", "Заглавие, картинка и подпис", "Inbox, Sent и Спам"], e: "Заглавната част съдържа подателя, получателя и темата (Subject)." },
+    { p: "Какво пише в полето Subject?", o: ["Темата на писмото", "Паролата", "Адреса на подателя", "Името на сървъра"], e: "Subject е заглавието – темата на писмото." },
+    { p: "В коя кутия са получените писма?", o: ["Inbox – Входяща поща", "Sent – Изпратени", "Спам", "Кошче"], e: "Inbox е за получените, Sent – за изпратените писма." },
+    { p: "Как се наричат писмата с непоискано съдържание?", o: ["Спам", "Бюлетин", "Чернова", "Прикачен файл"], e: "Те се отделят в кутия „Спам“." },
+    { p: "Важно писмо е попаднало в „Спам“. Какво правим?", o: ["Изваждаме го от папка „Спам“", "Изтриваме го", "Не го четем", "Пишем на сървъра да се извини"], e: "Сървърът понякога греши – връщаме писмото във Входяща поща." },
+    { p: "Коя парола е най-надеждна?", o: ["Zel3n_Dub#7", "15032015", "sharo", "123456"], e: "Надеждната парола има букви, цифри и специални символи и не е лична информация." },
+    { p: "Какво правиш, когато свършиш работа с пощата?", o: ["Излизам от профила си", "Само затварям браузъра", "Оставям пощата отворена", "Изключвам монитора"], e: "Така никой друг няма да използва пощата ти." },
+    { p: "Получаваш писмо от непознат, че си спечелил голяма награда. Какво правиш?", o: ["Не отговарям и не щраквам линковете", "Пиша името и адреса си", "Посещавам сайта веднага", "Препращам го на приятели"], e: "Това е капан за личните ти данни." },
+    { p: "Кой е създателят на електронната поща, заради когото използваме знака @?", o: ["Реймънд Томлинсън", "Бил Гейтс", "Тим Бърнърс-Лий", "Стив Джобс"], e: "През 1971 г. Томлинсън създава софтуер за изпращане на съобщения в мрежата ARPANET." }
+  ];
+  const LET = ["а", "б", "в", "г"];
+  let answered = 0, correct = 0;
+  $("total").textContent = Q.length;
+  function renderQuiz() {
+    answered = 0; correct = 0; updateScore();
+    $("final").hidden = true;
+    $("qs").innerHTML = "";
+    Q.forEach((q, qi) => {
+      const card = document.createElement("article");
+      card.className = "q";
+      const order = shuffle(q.o.map((t, k) => ({ t, ok: k === 0 })));
+      card.innerHTML = '<p class="qn">Въпрос ' + (qi + 1) + "</p>" +
+        '<p class="prompt">' + esc(q.p) + "</p>" +
+        '<div class="opts">' + order.map((o, k) => '<button type="button" class="opt" data-ok="' + (o.ok ? 1 : 0) + '"><span class="l">' + LET[k] + "</span><span>" + esc(o.t) + "</span></button>").join("") + "</div>" +
+        '<div class="fb-slot"></div>';
+      card.querySelectorAll(".opt").forEach((btn) => btn.addEventListener("click", () => answer(card, btn, q)));
+      $("qs").appendChild(card);
+    });
+  }
+  function answer(card, btn, q) {
+    const ok = btn.dataset.ok === "1";
+    card.querySelectorAll(".opt").forEach((b) => { b.disabled = true; if (b.dataset.ok === "1") b.classList.add("right"); });
+    if (!ok) btn.classList.add("wrong");
+    answered++; if (ok) correct++;
+    card.querySelector(".fb-slot").innerHTML = '<div class="fb ' + (ok ? "ok" : "no") + '"><strong>' + (ok ? "Вярно!" : "Не точно.") + "</strong> " + esc(q.e) + "</div>";
+    updateScore();
+  }
+  function updateScore() {
+    $("answered").textContent = answered;
+    $("correct").textContent = correct;
+    $("barFill").style.width = (answered / Q.length * 100) + "%";
+    if (answered === Q.length) {
+      const pct = correct / Q.length;
+      $("final").hidden = false;
+      $("final").textContent = "Резултат: " + correct + " от " + Q.length + ". " +
+        (pct >= 0.85 ? "Отлично! Ти си умел и безопасен потребител на електронна поща." : pct >= 0.6 ? "Добре! Прочети обясненията при грешните отговори." : "Прегледай урока и флаш картите и опитай пак.");
+    }
+  }
+  $("resetQuiz").addEventListener("click", () => { renderQuiz(); $("panel-quiz").scrollIntoView({ block: "start" }); });
+  renderQuiz();
+})();
+    </script>
+<!-- fullscreen-toggle: мини бутон горе вдясно за цял екран (виж README). В Moodle iframe-ът трябва да има allowfullscreen, иначе бутонът се скрива сам. -->
+<style>
+#fs-toggle{position:fixed;top:10px;right:10px;z-index:2147483000;width:34px;height:34px;padding:0;border:0;border-radius:8px;background:rgba(15,23,42,.55);color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;opacity:.75;transition:opacity .2s,background .2s}
+#fs-toggle:hover,#fs-toggle:focus-visible{opacity:1;background:rgba(15,23,42,.9)}
+#fs-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<button id="fs-toggle" type="button" title="Цял екран" aria-label="Цял екран"></button>
+<script>
+(function () {
+    var btn = document.getElementById('fs-toggle');
+    var root = document.documentElement;
+    var enter = root.requestFullscreen || root.webkitRequestFullscreen;
+    var exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (!btn || !enter || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) return;
+    var IN = '<svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>';
+    var OUT = '<svg viewBox="0 0 24 24"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></svg>';
+    function active() { return document.fullscreenElement || document.webkitFullscreenElement; }
+    function sync() {
+        btn.innerHTML = active() ? OUT : IN;
+        var t = active() ? 'Изход от цял екран' : 'Цял екран';
+        btn.title = t; btn.setAttribute('aria-label', t);
+    }
+    btn.addEventListener('click', function () {
+        try { active() ? exit.call(document) : enter.call(root); } catch (e) {}
+    });
+    document.addEventListener('fullscreenchange', sync);
+    document.addEventListener('webkitfullscreenchange', sync);
+    sync();
+    btn.style.display = 'inline-flex';
+})();
+</script>
+</body>
+</html>

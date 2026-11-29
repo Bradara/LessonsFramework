@@ -165,6 +165,11 @@
     "path": "Lessons/KMIT/5 klass/06 Използване на интернет в ежедневието.html"
   },
   {
+    "name": "07 Електронна поща",
+    "type": "file",
+    "path": "Lessons/KMIT/5 klass/07 Електронна поща.html"
+  },
+  {
     "name": "Other",
     "type": "folder",
     "path": "Lessons/Other/"
