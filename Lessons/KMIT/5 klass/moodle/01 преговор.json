@@ -1,0 +1,156 @@
+{
+  "category": "КМИТ 5 клас/Урок 1 – Входно равнище (преговор)",
+  "prefix": "КМИТ5-У1",
+  "groups": [
+    {
+      "category": "1. Информация и дигитална среда",
+      "questions": [
+        {
+          "type": "multichoice",
+          "name": "Дейности на дигиталните устройства",
+          "text": "Как се наричат дейностите, които извършват дигиталните устройства?",
+          "answers": [
+            "дигитални",
+            "разбирателни",
+            "информационни",
+            "компютърни"
+          ],
+          "correct": 2,
+          "generalfeedback": "Събирането, съхраняването, обработването и разпространението на информация са информационни дейности.",
+          "shuffle": false
+        },
+        {
+          "type": "multichoice",
+          "name": "Форми на представяне на информацията",
+          "text": "Основните форми на представяне на информацията в дигиталните устройства са:",
+          "answers": [
+            "предметна, картинна и информация за допир",
+            "текстова, числова, графична и звукова",
+            "ароматна, вкусова, топлинна",
+            "информация за допир и отдалеченост"
+          ],
+          "correct": 1,
+          "generalfeedback": "Дигиталните устройства представят информацията като текст, числа, графика и звук.",
+          "shuffle": false
+        },
+        {
+          "type": "multichoice",
+          "name": "Мерна единица със стойност 0 или 1",
+          "text": "Мерната единица за количество информация, която има стойност нула или единица и съответства на отговори „да“ или „не“, се нарича:",
+          "answers": [
+            "бит (b, bit)",
+            "байт (B)",
+            "кибибайт (KiB)",
+            "килобайт (kB)"
+          ],
+          "correct": 0,
+          "generalfeedback": "Битът (binary digit) е най-малката единица – 0 или 1.",
+          "shuffle": false
+        },
+        {
+          "type": "multichoice",
+          "name": "Дигитална идентичност",
+          "text": "Кой от посочените примери е свързан с дигиталната идентичност?",
+          "answers": [
+            "нашата височина",
+            "отбелязани места, които сме посетили",
+            "цветът на косата",
+            "теглото ни"
+          ],
+          "correct": 1,
+          "generalfeedback": "Дигиталната идентичност са следите и данните ни в дигиталната среда – напр. отбелязани места, които сме посетили.",
+          "shuffle": false
+        }
+      ]
+    },
+    {
+      "category": "2. Разклонени алгоритми в Scratch",
+      "questions": [
+        {
+          "type": "multichoice",
+          "name": "Блокът „ако … тогава“",
+          "text": "<p>Блокът</p><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>ако &lt; &gt; тогава</code><ul style=\"list-style:none;margin:0;padding-left:1.2em\"></ul></li></ul><p>за разклонен алгоритъм (без част „иначе“) се нарича:</p>",
+          "answers": [
+            "малък",
+            "непълен",
+            "кратък",
+            "умален"
+          ],
+          "correct": 1,
+          "generalfeedback": "„ако … тогава“ е непълен разклонен алгоритъм; „ако … тогава … иначе“ е пълен.",
+          "shuffle": false
+        },
+        {
+          "type": "multichoice",
+          "name": "Коя група реализира разклонен алгоритъм",
+          "text": "<p>С коя от посочените групи блокове е реализиран <b>разклонен алгоритъм</b>?</p><p>а)</p><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>когато знаменцето е щракнато</code></li><li><code>винаги</code><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>премести се с 10 стъпки</code></li><li><code>изчакай 1 сек</code></li><li><code>кажи „Здравей!“ за 2 сек</code></li></ul></li></ul><p>б)</p><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>когато знаменцето е щракнато</code></li><li><code>винаги</code><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>ако &lt;допира ли Спрайт1?&gt; тогава</code><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>кажи „Здравей!“ за 2 сек</code></li></ul></li></ul></li></ul><p>в)</p><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>когато знаменцето е щракнато</code></li><li><code>винаги</code><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>кажи „Здравей!“ за 2 сек</code></li></ul></li></ul><p>г)</p><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>когато знаменцето е щракнато</code></li><li><code>повтори 10</code><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>кажи „Здравей!“ за 2 сек</code></li></ul></li></ul>",
+          "answers": [
+            "а)",
+            "б)",
+            "в)",
+            "г)"
+          ],
+          "correct": 1,
+          "generalfeedback": "Разклонен алгоритъм има само в б) – с блока „ако … тогава“. В а) и в) има само цикъл „винаги“, а в г) – „повтори 10“.",
+          "shuffle": false
+        },
+        {
+          "type": "multichoice",
+          "name": "Връщане в начална позиция",
+          "text": "<p>При изпълнението на коя от програмите героят ще се върне в начална позиция, след като се докосне до ябълката?</p><p>а)</p><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>когато знаменцето е щракнато</code></li><li><code>отиди до мишка</code></li><li><code>винаги</code><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>ако &lt;допира ли Ябълка?&gt; тогава</code><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>отиди до x: (мишка x) y: (мишка y)</code></li></ul></li></ul></li></ul><p>б)</p><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>когато знаменцето е щракнато</code></li><li><code>отиди до отгоре</code></li><li><code>винаги</code><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>ако &lt;допира ли Ябълка?&gt; тогава</code><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>отиди до случайна позиция</code></li></ul></li></ul></li></ul><p>в)</p><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>когато знаменцето е щракнато</code></li><li><code>винаги</code><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>отиди до x: 0 y: 0</code></li><li><code>ако &lt;допира ли Ябълка?&gt; тогава</code><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>отиди до x: 0 y: 0</code></li></ul></li></ul></li></ul><p>г)</p><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>когато знаменцето е щракнато</code></li><li><code>отиди до x: 0 y: 0</code></li><li><code>винаги</code><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>ако &lt;допира ли Ябълка?&gt; тогава</code><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>отиди до x: 0 y: 0</code></li></ul></li></ul></li></ul>",
+          "answers": [
+            "а)",
+            "б)",
+            "в)",
+            "г)"
+          ],
+          "correct": 3,
+          "generalfeedback": "В г) героят тръгва от x: 0 y: 0 и се връща там, когато докосне ябълката. В в) той се връща в (0, 0) постоянно, не само след докосване; в а) и б) не отива в начална позиция.",
+          "shuffle": false
+        },
+        {
+          "type": "multichoice",
+          "name": "Смяна на костюм",
+          "text": "<p>При изпълнението на кода</p><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>когато знаменцето е щракнато</code></li><li><code>промени костюма на (избери случайно от 1 до 3)</code></li></ul><p>ще се визуализира:</p>",
+          "answers": [
+            "един от три костюма",
+            "първи костюм",
+            "втори костюм",
+            "трети костюм"
+          ],
+          "correct": 0,
+          "generalfeedback": "„избери случайно от 1 до 3“ дава случайно число – затова ще се покаже един от трите костюма.",
+          "shuffle": false
+        },
+        {
+          "type": "multichoice",
+          "name": "Блокът „или“",
+          "text": "<p>Какво е действието на блока <code>&lt; &gt; или &lt; &gt;</code>?</p>",
+          "answers": [
+            "Условието ще има стойност „истина“, ако нито едно от двете вложени условия не е изпълнено.",
+            "Условието ще има стойност „истина“, ако и двете вложени условия са изпълнени.",
+            "Условието ще има стойност „истина“, ако поне едно от двете вложени условия е изпълнено.",
+            "Условието никога не може да е „истина“, ако се използва този блок."
+          ],
+          "correct": 2,
+          "generalfeedback": "„или“ е истина, когато поне едно от условията е изпълнено; „и“ – когато и двете са изпълнени.",
+          "shuffle": false
+        },
+        {
+          "type": "multichoice",
+          "name": "Точки в началото на играта",
+          "text": "<p>При изпълнението на кода героят ще получи в началото на играта:</p><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>когато знаменцето е щракнато</code></li><li><code>направи Точки на 0</code></li><li><code>ако &lt;допира ли Банан?&gt; тогава</code><ul style=\"list-style:none;margin:0;padding-left:1.2em\"><li><code>направи Точки на (избери случайно от 1 до 3)</code></li></ul></li></ul>",
+          "answers": [
+            "0 точки",
+            "1 точка",
+            "3 точки",
+            "между 1 и 3 точки"
+          ],
+          "correct": 0,
+          "generalfeedback": "Точките стават 0, а условието се проверява само веднъж (няма „винаги“). В началото героят не допира банана, затова остават 0 точки.",
+          "shuffle": false
+        }
+      ]
+    }
+  ]
+}
