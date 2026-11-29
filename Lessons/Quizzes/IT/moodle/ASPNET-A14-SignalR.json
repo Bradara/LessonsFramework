@@ -1,0 +1,172 @@
+{
+ "category": "ASP.NET Advanced/A14 – SignalR",
+ "prefix": "A14",
+ "groups": [
+  {
+   "category": "Комуникация в реално време",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Каква е разликата между short polling и long polling?",
+     "answers": [
+      "Short polling пита сървъра на фиксирани интервали; при long polling сървърът държи заявката отворена, докато има нови данни",
+      "Long polling пита по-често от short polling",
+      "Short polling използва WebSocket",
+      "Няма разлика"
+     ],
+     "correct": 0,
+     "generalfeedback": "Short polling е прост и пести ресурси на сървъра, но има закъснение и хаби трафик. Long polling уведомява веднага, но е по-сложен и иска повече ресурси.",
+     "name": "Каква е разликата между short polling и long polling?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кое е вярно за Server-Sent Events (SSE)?",
+     "answers": [
+      "Еднопосочен канал – сървърът праща автоматични обновления към браузъра по HTTP връзка",
+      "Двупосочен канал по една TCP връзка",
+      "Клиентът пита сървъра на всяка секунда",
+      "Работи само с UDP"
+     ],
+     "correct": 0,
+     "generalfeedback": "След начален handshake сървърът държи отговора отворен, докато има събития, връзката не остарее или клиентът не я затвори.",
+     "name": "Кое е вярно за Server-Sent Events (SSE)?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кое е характерно за WebSocket?",
+     "answers": [
+      "Двупосочна (full-duplex) комуникация по една TCP връзка, схеми ws:// и wss://",
+      "Еднопосочна комуникация от сървъра",
+      "Нова HTTP заявка за всяко съобщение",
+      "Работи само в Internet Explorer"
+     ],
+     "correct": 0,
+     "generalfeedback": "Връзката започва с HTTP handshake (upgrade), след което двете страни могат да пращат съобщения по всяко време. Преди WebSocket се ползваха нестандартни решения като Comet.",
+     "name": "Кое е характерно за WebSocket?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво е Remote Procedure Call (RPC)?",
+     "answers": [
+      "Извикване на процедура в друго адресно пространство (друг процес/машина) – името и параметрите се сериализират и пращат по мрежата",
+      "Локално извикване на метод",
+      "Вид база данни",
+      "HTTP статус код"
+     ],
+     "correct": 0,
+     "generalfeedback": "RPC е по природа синхронен – клиентът чака резултата. SignalR предоставя RPC от сървъра към клиента и обратно.",
+     "name": "Какво е Remote Procedure Call (RPC)?"
+    }
+   ]
+  },
+  {
+   "category": "SignalR",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какво е ASP.NET Core SignalR?",
+     "answers": [
+      "Библиотека за добавяне на функционалност в реално време – сървърът праща съдържание към клиентите веднага",
+      "ORM за бази данни",
+      "Framework за тестване",
+      "Шаблонизатор на изгледи"
+     ],
+     "correct": 0,
+     "generalfeedback": "Подходящ за чатове, игри, търгове, табла за наблюдение, известия, съвместна работа. Управлява връзките автоматично, праща до всички, до един клиент или до групи; мащабира се с Azure SignalR Service.",
+     "name": "Какво е ASP.NET Core SignalR?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кои транспорти поддържа SignalR?",
+     "answers": [
+      "WebSockets, Server-Sent Events и Long Polling – избира автоматично най-добрия възможен",
+      "Само WebSockets",
+      "Само HTTP/3",
+      "FTP и SMTP"
+     ],
+     "correct": 0,
+     "generalfeedback": "Изборът зависи от възможностите на сървъра и клиента. WebSockets е предпочитаният, а другите са резервни варианти.",
+     "name": "Кои транспорти поддържа SignalR?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво е Hub в SignalR?",
+     "answers": [
+      "Високо ниво pipeline, чрез който клиентът и сървърът извикват методи един на друг",
+      "Физическо мрежово устройство",
+      "Таблица в базата",
+      "Middleware за статични файлове"
+     ],
+     "correct": 0,
+     "generalfeedback": "Сървърният hub наследява класа Hub. Hub-ът праща съобщение с име на метод и параметри; клиентът намира функцията с това име и я извиква.",
+     "name": "Какво е Hub в SignalR?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кои протоколи за сериализация има вградени в SignalR?",
+     "answers": [
+      "JSON (текстов) и MessagePack (двоичен, по-компактен)",
+      "XML и YAML",
+      "Само CSV",
+      "Protobuf и Avro"
+     ],
+     "correct": 0,
+     "generalfeedback": "MessagePack е като JSON, но бърз и малък – малките числа заемат 1 байт.",
+     "name": "Кои протоколи за сериализация има вградени в SignalR?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво прави Clients.Others.SendAsync(\"ReceiveMessage\", user, msg)?",
+     "answers": [
+      "Извиква ReceiveMessage на всички свързани клиенти, без този, който е извикал метода на hub-а",
+      "Само на клиента, който е извикал метода",
+      "На всички клиенти, включително извикващия",
+      "На клиентите в определена група"
+     ],
+     "correct": 0,
+     "generalfeedback": "Clients.All – всички; Clients.Caller – само извикващият; Clients.Others – всички без него; Clients.Group(\"x\") – група. Групи: Groups.AddToGroupAsync(Context.ConnectionId, \"x\").",
+     "name": "Какво прави Clients.Others.SendAsync(\"ReceiveMessage\", user,"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво съдържа Context в hub-а?",
+     "answers": [
+      "Информация за връзката: ConnectionId, UserIdentifier, User (ClaimsPrincipal), Items",
+      "Списък с всички HTTP заявки",
+      "DbContext на приложението",
+      "Конфигурацията от appsettings.json"
+     ],
+     "correct": 0,
+     "generalfeedback": "Събития за връзката: OnConnectedAsync() и OnDisconnectedAsync().",
+     "name": "Какво съдържа Context в hub-а?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Защо не трябва да се пази състояние в свойства на hub класа?",
+     "answers": [
+      "Hub-овете са transient – всяко извикване на метод става в нова инстанция",
+      "Защото свойствата са забранени в C#",
+      "Защото hub-ът е singleton и състоянието се споделя",
+      "Защото SignalR изтрива базата"
+     ],
+     "correct": 0,
+     "generalfeedback": "Кодът в SignalR е асинхронен – използвай await при async методи, иначе могат да се провалят, ако методът на hub-а свърши по-рано.",
+     "name": "Защо не трябва да се пази състояние в свойства на hub класа?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Как се регистрира SignalR и hub в Program.cs?",
+     "answers": [
+      "builder.Services.AddSignalR(); ... app.MapHub&lt;ChatHub&gt;(\"/chatHub\");",
+      "app.UseSignalR&lt;ChatHub&gt;() без услуги",
+      "builder.Services.AddControllers&lt;ChatHub&gt;()",
+      "[Route(\"/chatHub\")] върху ChatHub"
+     ],
+     "correct": 0,
+     "generalfeedback": "Клиент (JS): new signalR.HubConnectionBuilder().withUrl(\"/chatHub\").build(); connection.on(\"ReceiveMessage\", (u, m) =&gt; ...); connection.start(); connection.invoke(\"SendMessage\", user, msg).",
+     "name": "Как се регистрира SignalR и hub в Program.cs?"
+    }
+   ]
+  }
+ ]
+}

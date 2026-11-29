@@ -1,0 +1,183 @@
+{
+ "category": "ASP.NET Fundamentals/F06 – Model Binding и валидация",
+ "prefix": "F06",
+ "groups": [
+  {
+   "category": "Model binding",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какво е model binding?",
+     "answers": [
+      "Автоматичното попълване на параметрите на action от данните в HTTP заявката",
+      "Свързване на модела с таблица в базата",
+      "Ръчно четене на Request.Form в контролера",
+      "Рендиране на модела в HTML"
+     ],
+     "correct": 0,
+     "generalfeedback": "Framework-ът сам прави binding-а: разглежда параметрите, търси стойности в източниците, конвертира низовете в .NET типове, попълва обектите и стартира валидацията.",
+     "name": "Какво е model binding?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кои са източниците на данни за model binding (по подразбиране, по реда на проверка)?",
+     "answers": [
+      "Form стойности → route данни → query string",
+      "Само тялото на заявката",
+      "Cookies → Session → база данни",
+      "Headers → Body → Form"
+     ],
+     "correct": 0,
+     "generalfeedback": "По подразбиране: form, route, query string. Тялото (JSON) и заглавките се ползват изрично с [FromBody] и [FromHeader].",
+     "name": "Кои са източниците на данни за model binding (по подразбиран"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кой атрибут се използва за JSON в тялото на заявката към Web API?",
+     "answers": [
+      "[FromBody]",
+      "[FromQuery]",
+      "[FromRoute]",
+      "[FromForm]"
+     ],
+     "correct": 0,
+     "generalfeedback": "Може да има само един [FromBody] параметър на action, защото тялото се чете веднъж. [FromQuery] е за ?search=..., [FromRoute] за /products/5, [FromForm] за HTML форми.",
+     "name": "Кой атрибут се използва за JSON в тялото на заявката към Web"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво прави [FromServices] върху параметър на action?",
+     "answers": [
+      "Инжектира услуга от Dependency Injection контейнера",
+      "Чете стойност от HTTP заглавка",
+      "Чете данни от отдалечен сървър",
+      "Валидира параметъра"
+     ],
+     "correct": 0,
+     "generalfeedback": "Използва се, когато услуга трябва само в един action – вместо в конструктора на контролера.",
+     "name": "Какво прави [FromServices] върху параметър на action?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Защо е по-добре binding да е към ViewModel/DTO, а не директно към entity?",
+     "answers": [
+      "За да не може клиентът да зададе чувствителни свойства (напр. IsAdmin) – защита от overposting",
+      "Защото entity класовете не могат да се bind-ват",
+      "Защото е по-бързо",
+      "Защото ViewModel-ите се пазят в базата"
+     ],
+     "correct": 0,
+     "generalfeedback": "Добри практики: DTO/ViewModel, изрични атрибути за API, [Bind] за whitelist на свойства, без bind на пароли и админ флагове, винаги валидация на сървъра.",
+     "name": "Защо е по-добре binding да е към ViewModel/DTO, а не директн"
+    }
+   ]
+  },
+  {
+   "category": "Валидация",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Кое е вярно за client-side и server-side валидацията?",
+     "answers": [
+      "Client-side е за бърза обратна връзка (може да се заобиколи); server-side е задължителна",
+      "Client-side е достатъчна, ако е с jQuery",
+      "Server-side е по избор",
+      "Двете не могат да се ползват заедно"
+     ],
+     "correct": 0,
+     "generalfeedback": "Добра практика е да се ползват и двете, но сигурността идва само от проверката на сървъра.",
+     "name": "Кое е вярно за client-side и server-side валидацията?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кой атрибут проверява, че стойността на свойство е в даден интервал?",
+     "answers": [
+      "[Range(1, 100)]",
+      "[StringLength(100)]",
+      "[Compare(\"Other\")]",
+      "[Required]"
+     ],
+     "correct": 0,
+     "generalfeedback": "Data annotations (System.ComponentModel.DataAnnotations): [Required], [StringLength], [EmailAddress], [Compare], [Range] (с включени граници), [Phone], [Url], [RegularExpression], [MinLength]/[MaxLength].",
+     "name": "Кой атрибут проверява, че стойността на свойство е в даден и"
+    },
+    {
+     "type": "multichoice",
+     "text": "За коя проверка е подходящ атрибутът [Compare]?",
+     "answers": [
+      "„Потвърди паролата“ да съвпада с „Парола“",
+      "Цената да е между 1 и 100",
+      "Имейлът да е във валиден формат",
+      "Полето да не е празно"
+     ],
+     "correct": 0,
+     "generalfeedback": "[Compare(\"Password\")] сравнява две свойства на модела.",
+     "name": "За коя проверка е подходящ атрибутът [Compare]?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кога е подходящ интерфейсът IValidatableObject?",
+     "answers": [
+      "При правила, свързващи няколко свойства – напр. крайната дата да е след началната",
+      "За проверка на едно поле за празна стойност",
+      "За валидация в JavaScript",
+      "За форматиране на дата"
+     ],
+     "correct": 0,
+     "generalfeedback": "Custom ValidationAttribute е за едно свойство с многократно използваема логика. IValidatableObject.Validate() е за правила между свойства. Remote validation прави AJAX проверка, напр. дали потребителското име е свободно.",
+     "name": "Кога е подходящ интерфейсът IValidatableObject?"
+    }
+   ]
+  },
+  {
+   "category": "ModelState",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какво трябва да провери POST action-ът, преди да запише данните?",
+     "answers": [
+      "ModelState.IsValid",
+      "Request.IsAjax",
+      "ViewBag.IsValid",
+      "Model != null е достатъчно"
+     ],
+     "correct": 0,
+     "generalfeedback": "ModelState е речник със стойностите и грешките от binding-а и валидацията. Ако е невалиден, обикновено се връща същият изглед с модела, за да се покажат грешките.",
+     "name": "Какво трябва да провери POST action-ът, преди да запише данн"
+    },
+    {
+     "type": "multichoice",
+     "text": "Как се добавя ръчно грешка, напр. „Името вече е заето“?",
+     "answers": [
+      "ModelState.AddModelError(\"Name\", \"Името вече е заето\")",
+      "throw new ValidationException()",
+      "ViewBag.Error = \"...\"",
+      "return BadRequest() винаги"
+     ],
+     "correct": 0,
+     "generalfeedback": "Първият параметър е името на свойството. С празен низ (\"\") грешката е за целия модел и се показва в summary.",
+     "name": "Как се добавя ръчно грешка, напр. „Името вече е заето“?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кой tag helper показва грешките за конкретно поле?",
+     "answers": [
+      "&lt;span asp-validation-for=\"Email\"&gt;&lt;/span&gt;",
+      "&lt;div asp-validation-summary=\"All\"&gt;&lt;/div&gt;",
+      "&lt;input asp-for=\"Email\" /&gt;",
+      "&lt;label asp-for=\"Email\"&gt;&lt;/label&gt;"
+     ],
+     "feedback": [
+      "",
+      "Този показва обобщение на всички грешки.",
+      "Това е полето за въвеждане, не съобщението за грешка.",
+      ""
+     ],
+     "correct": 0,
+     "generalfeedback": "asp-validation-summary има стойности All, ModelOnly или None. asp-validation-for показва грешката за едно свойство.",
+     "name": "Кой tag helper показва грешките за конкретно поле?"
+    }
+   ]
+  }
+ ]
+}

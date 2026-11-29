@@ -1,0 +1,200 @@
+{
+ "category": "ASP.NET Advanced/A01b – Binding, изгледи, Razor, routing",
+ "prefix": "A01b",
+ "groups": [
+  {
+   "category": "Custom binding и валидация",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какво прави атрибутът [BindRequired]?",
+     "answers": [
+      "Добавя грешка в ModelState, ако binding-ът за параметъра/свойството не успее",
+      "Забранява binding на свойството",
+      "Чете стойността от заглавка",
+      "Хвърля изключение при неуспешен binding"
+     ],
+     "correct": 0,
+     "generalfeedback": "По подразбиране неуспешният binding НЕ хвърля грешка. [BindNever] – никога не bind-вай; [ModelBinder] – задай собствен binder/източник/име.",
+     "name": "Какво прави атрибутът [BindRequired]?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво е нужно за напълно собствен model binder?",
+     "answers": [
+      "Клас, имплементиращ IModelBinder (BindModelAsync), и по избор IModelBinderProvider, регистриран в ModelBinderProviders",
+      "Клас, наследяващ Controller",
+      "Атрибут [FromBody]",
+      "Middleware в Program.cs"
+     ],
+     "correct": 0,
+     "generalfeedback": "BindModelAsync задава bindingContext.Result = ModelBindingResult.Success(model). Provider-ът се вмъква в началото: options.ModelBinderProviders.Insert(0, new ...Provider()).",
+     "name": "Какво е нужно за напълно собствен model binder?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Как се прави собствен валидационен атрибут, напр. [IsBefore(\"01/01/2000\")]?",
+     "answers": [
+      "Наследява се ValidationAttribute и се override-ва IsValid(value, validationContext)",
+      "Имплементира се IModelBinder",
+      "Наследява се Controller",
+      "Добавя се middleware"
+     ],
+     "correct": 0,
+     "generalfeedback": "IsValid връща ValidationResult.Success или new ValidationResult(ErrorMessage). Валидацията се изпълнява след model binding-а.",
+     "name": "Как се прави собствен валидационен атрибут, напр. [IsBefore("
+    }
+   ]
+  },
+  {
+   "category": "Файлове",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какво е задължително за HTML форма за качване на файлове?",
+     "answers": [
+      "method=\"post\" и enctype=\"multipart/form-data\"",
+      "method=\"get\"",
+      "enctype=\"application/json\"",
+      "Атрибут asp-file"
+     ],
+     "correct": 0,
+     "generalfeedback": "Action-ът приема IFormFile (един файл) или List&lt;IFormFile&gt; (атрибут multiple). Съдържанието се копира с await formFile.CopyToAsync(stream). Големите файлове се обработват със streaming.",
+     "name": "Какво е задължително за HTML форма за качване на файлове?"
+    },
+    {
+     "type": "multichoice",
+     "text": "С какво се достъпват физически файлове на сървъра за изтегляне?",
+     "answers": [
+      "PhysicalFileProvider + IFileInfo.CreateReadStream() и return File(stream, mimeType, fileName)",
+      "Request.Form.Files",
+      "ViewBag.File",
+      "app.UseStaticFiles() в action"
+     ],
+     "correct": 0,
+     "generalfeedback": "ASP.NET Core абстрахира файловата система с File Providers (ползват ги и static files middleware, и Razor за изгледите). Добре е да се провери дали файлът съществува.",
+     "name": "С какво се достъпват физически файлове на сървъра за изтегля"
+    }
+   ]
+  },
+  {
+   "category": "Razor синтаксис и специални файлове",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какво ще изведе @(Model.Rating / 10.0), ако Rating = 6?",
+     "answers": [
+      "0.6",
+      "6 / 10.0",
+      "Грешка при компилация",
+      "6"
+     ],
+     "correct": 0,
+     "generalfeedback": "@Model.Rating / 10.0 извежда „6 / 10.0“ – след @ се взима само простият израз. За изчисления се ползва изричен израз @( ... ).",
+     "name": "Какво ще изведе @(Model.Rating / 10.0), ако Rating = 6?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Как се извежда буквален символ @ в Razor?",
+     "answers": [
+      "@@",
+      "\\@",
+      "@:",
+      "@*@*@"
+     ],
+     "correct": 0,
+     "generalfeedback": "@* ... *@ е Razor коментар. @: извежда ред обикновен текст в C# блок. Html.Raw(x) извежда без HTML кодиране (по подразбиране @ кодира).",
+     "name": "Как се извежда буквален символ @ в Razor?"
+    },
+    {
+     "type": "multichoice",
+     "text": "За какво служи _ViewImports.cshtml?",
+     "answers": [
+      "Общи @using, @inject и @addTagHelper директиви за всички изгледи",
+      "Задава layout-а по подразбиране",
+      "Съдържа jQuery validation скриптовете",
+      "Описва маршрутите"
+     ],
+     "correct": 0,
+     "generalfeedback": "Layout по подразбиране е в _ViewStart.cshtml (Layout = null – без layout). Скриптовете за валидация са в _ValidationScriptsPartial.cshtml и се включват в @section Scripts.",
+     "name": "За какво служи _ViewImports.cshtml?"
+    },
+    {
+     "type": "multichoice",
+     "text": "В какъв ред Razor рендира изгледа и layout-а?",
+     "answers": [
+      "Отвътре навън: първо изгледа, после layout-а",
+      "Първо layout-а, после изгледа",
+      "Едновременно",
+      "Само layout-а"
+     ],
+     "correct": 0,
+     "generalfeedback": "Затова секциите, дефинирани в изгледа, са известни, когато layout-ът извика RenderSection. IsSectionDefined() проверява дали секция съществува.",
+     "name": "В какъв ред Razor рендира изгледа и layout-а?"
+    }
+   ]
+  },
+  {
+   "category": "View Components и Tag Helpers",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "С какво View Component е по-мощен от partial изглед?",
+     "answers": [
+      "Има собствен клас с логика (InvokeAsync), може да ползва DI и параметри",
+      "Обработва директно HTTP заявки",
+      "Използва model binding",
+      "Не може да има изглед"
+     ],
+     "correct": 0,
+     "generalfeedback": "View Component: клас, наследяващ ViewComponent, + изглед Views/Shared/Components/{Име}/Default.cshtml. Извиква се с @await Component.InvokeAsync(\"HelloWorld\", new { name = \"David\" }) или &lt;vc:hello-world&gt;. Примери: меню, количка, страничен панел.",
+     "name": "С какво View Component е по-мощен от partial изглед?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Защо Tag Helpers се предпочитат пред HTML Helpers?",
+     "answers": [
+      "Приличат на HTML атрибути (asp-for, asp-action) и намаляват C# кода в изгледа",
+      "HTML Helpers не работят в ASP.NET Core",
+      "Tag Helpers се изпълняват в браузъра",
+      "Tag Helpers не генерират HTML"
+     ],
+     "correct": 0,
+     "generalfeedback": "HTML Helpers (@Html.TextBox, @Html.BeginForm) са методи с много C# в разметката. Собствен Tag Helper наследява TagHelper и override-ва Process(); регистрира се с @addTagHelper.",
+     "name": "Защо Tag Helpers се предпочитат пред HTML Helpers?"
+    }
+   ]
+  },
+  {
+   "category": "Routing",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Към кой URL отговаря Index при [Route(\"Home\")] на контролера и [Route(\"Index\")] на action-а?",
+     "answers": [
+      "/Home/Index",
+      "/Index",
+      "/Home",
+      "/Index/Home"
+     ],
+     "correct": 0,
+     "generalfeedback": "Маршрутите на контролера и action-а се комбинират. Маршрут, започващ с / (напр. [Route(\"/\")]), не се комбинира. Един action може да има няколко маршрута.",
+     "name": "Към кой URL отговаря Index при [Route(\"Home\")] на контролера"
+    },
+    {
+     "type": "multichoice",
+     "text": "Как се сервират статични файлове от папка, различна от wwwroot?",
+     "answers": [
+      "app.UseStaticFiles(new StaticFileOptions { FileProvider = new PhysicalFileProvider(...), RequestPath = \"/files\" })",
+      "Чрез [Route(\"/files\")] на контролер",
+      "Като се преименува папката в wwwroot2",
+      "Невъзможно е"
+     ],
+     "correct": 0,
+     "generalfeedback": "Route constraints могат да са и регулярни изрази: constraints: new { year = @\"\\d{4}\" }.",
+     "name": "Как се сервират статични файлове от папка, различна от wwwro"
+    }
+   ]
+  }
+ ]
+}

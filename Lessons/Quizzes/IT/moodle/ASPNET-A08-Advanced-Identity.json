@@ -1,0 +1,195 @@
+{
+ "category": "ASP.NET Advanced/A08 – Identity за напреднали",
+ "prefix": "A08",
+ "groups": [
+  {
+   "category": "Разширяване на Identity",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Как се добавят полета (напр. FirstName) към потребителя в Identity?",
+     "answers": [
+      "Създава се ApplicationUser : IdentityUser с новите свойства и се ползва вместо IdentityUser",
+      "Добавя се колона ръчно в AspNetUsers без код",
+      "Пише се в appsettings.json",
+      "Не е възможно"
+     ],
+     "correct": 0,
+     "generalfeedback": "След това DbContext, AddIdentity/AddDefaultIdentity и UserManager се параметризират с ApplicationUser, и се прави миграция.",
+     "name": "Как се добавят полета (напр. FirstName) към потребителя в Id"
+    },
+    {
+     "type": "multichoice",
+     "text": "Каква е разликата между AddDefaultIdentity&lt;TUser&gt;() и AddIdentity&lt;TUser, TRole&gt;()?",
+     "answers": [
+      "AddIdentity дава пълен контрол с роли и собствени типове (без готовия UI по подразбиране); AddDefaultIdentity включва готовите UI страници",
+      "AddDefaultIdentity поддържа роли, AddIdentity – не",
+      "Няма разлика",
+      "AddIdentity е само за Web API"
+     ],
+     "correct": 0,
+     "generalfeedback": "При AddIdentity обикновено се добавя .AddEntityFrameworkStores&lt;ApplicationDbContext&gt;().AddDefaultTokenProviders(). Пътищата за вход/изход/отказан достъп се задават с ConfigureApplicationCookie(o =&gt; o.LoginPath = ...).",
+     "name": "Каква е разликата между AddDefaultIdentity<TUser>() и AddIde"
+    }
+   ]
+  },
+  {
+   "category": "Claims и роли",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какво е claim?",
+     "answers": [
+      "Твърдение (име-стойност) за субекта – напр. име, имейл, номер на служител",
+      "Роля, която винаги е „Admin“",
+      "Сесийно cookie",
+      "Тип изключение"
+     ],
+     "correct": 0,
+     "generalfeedback": "Claim-based идентичност: приложението научава за потребителя чрез claims от доставчик. Ролите са claims, но не всички claims са роли.",
+     "name": "Какво е claim?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Как се ограничава достъп само до потребители с claim \"EmployeeNumber\"?",
+     "answers": [
+      "Регистрира се политика options.AddPolicy(\"EmployeeOnly\", p =&gt; p.RequireClaim(\"EmployeeNumber\")) и се ползва [Authorize(Policy = \"EmployeeOnly\")]",
+      "[Authorize(Roles = \"EmployeeNumber\")]",
+      "[AllowAnonymous(\"EmployeeNumber\")]",
+      "if (User.Claims == null) return View();"
+     ],
+     "correct": 0,
+     "generalfeedback": "Claims проверките в ASP.NET Core са декларативни и базирани на политики (AddAuthorization). Най-простата политика проверява само дали claim-ът съществува.",
+     "name": "Как се ограничава достъп само до потребители с claim \"Employ"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво означава [Authorize(Roles = \"User, Student, Trainer\")]?",
+     "answers": [
+      "Достъпът е разрешен, ако потребителят е в поне една от трите роли",
+      "Потребителят трябва да е във всички три роли",
+      "Ролите се създават автоматично",
+      "Никой няма достъп"
+     ],
+     "correct": 0,
+     "generalfeedback": "За да са нужни всички роли, се слагат няколко отделни [Authorize(Roles = \"...\")] атрибута. В кода: User.IsInRole(\"Administrator\").",
+     "name": "Какво означава [Authorize(Roles = \"User, Student, Trainer\")]"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво трябва да се добави, за да работи RoleManager с AddDefaultIdentity?",
+     "answers": [
+      ".AddRoles&lt;IdentityRole&gt;()",
+      ".AddClaims()",
+      ".AddJwtBearer()",
+      "Нищо – ролите са включени по подразбиране"
+     ],
+     "correct": 0,
+     "generalfeedback": "После: await roleManager.RoleExistsAsync(name), await userManager.AddToRoleAsync(user, name).",
+     "name": "Какво трябва да се добави, за да работи RoleManager с AddDef"
+    }
+   ]
+  },
+  {
+   "category": "Areas и видове автентикация",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "За какво служат Areas в MVC?",
+     "answers": [
+      "Разделят голямо приложение на по-малки MVC единици (напр. Admin, Blog, Forum) с отделни контролери и изгледи",
+      "За кеширане на страници",
+      "За сигурност на паролите",
+      "За статичните файлове"
+     ],
+     "correct": 0,
+     "generalfeedback": "Маршрутът трябва да включва area: \"{area:exists}/{controller=Home}/{action=Index}/{id?}\". Контролерите се маркират с [Area(\"Admin\")].",
+     "name": "За какво служат Areas в MVC?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кой вид автентикация е най-подходящ за интранет, където всички са в един Windows домейн (Active Directory)?",
+     "answers": [
+      "Windows Authentication",
+      "JWT",
+      "Social login с Google",
+      "Cookie автентикация с Identity"
+     ],
+     "correct": 0,
+     "generalfeedback": "Видове: cookie-based (Identity, по подразбиране), Windows (ОС удостоверява, за интранет), cloud-based (външна платформа поема потребителите), JWT (токени, за REST API).",
+     "name": "Кой вид автентикация е най-подходящ за интранет, където всич"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво е нужно, за да се добави вход с Google?",
+     "answers": [
+      "Регистрирано приложение в developer конзолата на доставчика и неговите Application ID + Secret (пазени извън кода)",
+      "Само бутон с линк към google.com",
+      "Паролата на потребителя в Gmail",
+      "Нищо – работи автоматично"
+     ],
+     "correct": 0,
+     "generalfeedback": "Social акаунтите прехвърлят сложността на входа към трета страна. Стандартната Login страница добавя форма, която прави POST към /Identity/Account/ExternalLogin с параметър provider.",
+     "name": "Какво е нужно, за да се добави вход с Google?"
+    }
+   ]
+  },
+  {
+   "category": "JWT",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "От какви части се състои JWT и как са разделени?",
+     "answers": [
+      "Header.Payload.Signature – три Base64Url части, разделени с точки",
+      "Само payload в JSON",
+      "Потребителско име и парола, разделени с двоеточие",
+      "Header и body, разделени с празен ред"
+     ],
+     "correct": 0,
+     "generalfeedback": "Header: алгоритъм (напр. HS256) и тип. Payload: claims (sub, name, iat, exp…). Signature: HMACSHA256(header + \".\" + payload, secret) – гарантира, че токенът не е променян.",
+     "name": "От какви части се състои JWT и как са разделени?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Как клиентът изпраща JWT към защитен endpoint?",
+     "answers": [
+      "В заглавката Authorization: Bearer &lt;token&gt;",
+      "В query string ?password=...",
+      "В тялото на всяка заявка като парола",
+      "Сървърът го пази в сесия и клиентът не праща нищо"
+     ],
+     "correct": 0,
+     "generalfeedback": "JWT е stateless – сървърът не пази нищо; при всяка заявка проверява подписа и срока (expiration). Стандарт RFC 7519.",
+     "name": "Как клиентът изпраща JWT към защитен endpoint?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кой пакет и метод конфигурират JWT автентикация в ASP.NET Core?",
+     "answers": [
+      "Microsoft.AspNetCore.Authentication.JwtBearer и AddAuthentication(...).AddJwtBearer(...)",
+      "Microsoft.AspNetCore.Identity.UI и AddDefaultUI()",
+      "Newtonsoft.Json и AddNewtonsoftJson()",
+      "AddCors()"
+     ],
+     "correct": 0,
+     "generalfeedback": "В TokenValidationParameters се задават ValidIssuer, ValidAudience и IssuerSigningKey (SymmetricSecurityKey от секрета в конфигурацията). Нужни са app.UseAuthentication() и app.UseAuthorization().",
+     "name": "Кой пакет и метод конфигурират JWT автентикация в ASP.NET Co"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кое е вярно за payload-а на JWT?",
+     "answers": [
+      "Може да се декодира от всеки (Base64Url) – не слагай пароли и тайни в него",
+      "Шифриран е и не може да се прочете",
+      "Съдържа паролата на потребителя",
+      "Променя се при всяка заявка"
+     ],
+     "correct": 0,
+     "generalfeedback": "Подписът пази от промяна, но не скрива съдържанието. Токенът се генерира с JwtSecurityToken(issuer, audience, claims, expires, signingCredentials) и JwtSecurityTokenHandler().WriteToken(token).",
+     "name": "Кое е вярно за payload-а на JWT?"
+    }
+   ]
+  }
+ ]
+}

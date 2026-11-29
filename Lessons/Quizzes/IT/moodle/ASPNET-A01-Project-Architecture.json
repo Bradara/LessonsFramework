@@ -1,0 +1,182 @@
+{
+ "category": "ASP.NET Advanced/A01 – Архитектура на проекта",
+ "prefix": "A01",
+ "groups": [
+  {
+   "category": "Дизайн и архитектури",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Кое е характерно за Multi-Page Application (MPA)?",
+     "answers": [
+      "HTML се генерира на сървъра и всяко действие зарежда нова страница",
+      "Целият UI работи в браузъра и сървърът връща само JSON",
+      "Лошо SEO по природа",
+      "Front-end и back-end са напълно независими"
+     ],
+     "correct": 0,
+     "generalfeedback": "MPA (ASP.NET Core MVC, Razor Pages): лесно SEO, една технология; минус – тясна връзка между front-end и back-end и презареждане на страницата.",
+     "name": "Кое е характерно за Multi-Page Application (MPA)?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кой е недостатък на Single-Page Application (SPA)?",
+     "answers": [
+      "По-трудно SEO и обикновено две различни технологии (напр. React + Web API)",
+      "Всяко кликване презарежда цялата страница",
+      "Не може да има мобилно приложение със същия back-end",
+      "Не използва JavaScript"
+     ],
+     "correct": 0,
+     "generalfeedback": "SPA: бърза и приятна навигация, ресурсите се зареждат веднъж, back-end-ът (Web API, JSON) може да се ползва и от мобилно приложение. Минуси: SEO, тежък първоначален товар, по-трудна сигурност.",
+     "name": "Кой е недостатък на Single-Page Application (SPA)?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кое е вярно за монолитното приложение?",
+     "answers": [
+      "Един слой/едно приложение – лесно за деплой, подходящо за малки и средни проекти",
+      "Съставено е от десетки независими услуги",
+      "Всяка част има собствена база",
+      "Не може да се деплойне"
+     ],
+     "correct": 0,
+     "generalfeedback": "Монолитът е най-простата архитектура. При голям мащаб липсата на модулност става проблем.",
+     "name": "Кое е вярно за монолитното приложение?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Коя е ключовата разлика между микроуслуги и SOA?",
+     "answers": [
+      "При микроуслугите всяка услуга има собствено хранилище и се деплойва независимо; при SOA услугите споделят обща база и Enterprise Service Bus",
+      "Микроуслугите винаги използват SOAP/XML",
+      "SOA услугите са по-малки от микроуслугите",
+      "Няма разлика"
+     ],
+     "correct": 0,
+     "generalfeedback": "Микроуслугите са слабо свързани, комуникират директно (REST/HTTP) и позволяват continuous deployment.",
+     "name": "Коя е ключовата разлика между микроуслуги и SOA?"
+    }
+   ]
+  },
+  {
+   "category": "MVC срещу Razor Pages",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "От какво се състои една Razor Page?",
+     "answers": [
+      ".cshtml изглед и .cshtml.cs файл (PageModel), който играе ролята на модел и controller action",
+      "Контролер и няколко изгледа",
+      "Само .cshtml файл без C# код",
+      "JavaScript компонент"
+     ],
+     "correct": 0,
+     "generalfeedback": "Razor Pages е page-based (MVVM-подобен) модел: маршрутът идва от папката (Pages/Users/Index.cshtml → /Users/Index). Подходящ е за прости приложения.",
+     "name": "От какво се състои една Razor Page?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кога Razor Pages е по-подходящ избор от MVC?",
+     "answers": [
+      "При прости приложения – предимно четене на данни или проста форма за въвеждане",
+      "При големи приложения с много контролери и сложен routing",
+      "Само при Web API",
+      "Когато няма HTML"
+     ],
+     "correct": 0,
+     "generalfeedback": "MVC: заявката отива към controller/action, после ViewEngine рендира изгледа. Razor Pages: заявката отива директно към страницата.",
+     "name": "Кога Razor Pages е по-подходящ избор от MVC?"
+    }
+   ]
+  },
+  {
+   "category": "AutoMapper и Repository",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какъв проблем решава AutoMapper?",
+     "answers": [
+      "Премахва ръчното копиране на свойства между обекти (entity ↔ ViewModel/DTO)",
+      "Мапва URL-и към контролери",
+      "Създава таблици в базата",
+      "Генерира изгледи"
+     ],
+     "correct": 0,
+     "generalfeedback": "Регистрация: builder.Services.AddAutoMapper(typeof(Program)); после IMapper се инжектира. Мапингите се описват в клас, наследяващ Profile: CreateMap&lt;User, UserViewModel&gt;().",
+     "name": "Какъв проблем решава AutoMapper?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво прави Repository шаблонът?",
+     "answers": [
+      "Капсулира логиката за достъп до данни и я отделя от домейн/бизнес слоя",
+      "Пази паролите на потребителите",
+      "Замества контролерите",
+      "Генерира HTML"
+     ],
+     "correct": 0,
+     "generalfeedback": "Repository централизира общия достъп до данни – по-лесна поддръжка и тестване (с mock-нат интерфейс). Обикновено по едно repository на агрегат или generic IRepository&lt;TEntity&gt;.",
+     "name": "Какво прави Repository шаблонът?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какви методи има типично generic IRepository&lt;TEntity&gt;?",
+     "answers": [
+      "All(), Add(), Update(), Delete(), SaveChangesAsync()",
+      "Render(), Redirect(), View()",
+      "Get(), Post(), Put() като HTTP методи",
+      "Login(), Logout()"
+     ],
+     "correct": 0,
+     "generalfeedback": "Имплементацията (напр. EfRepository&lt;TEntity&gt;) използва DbContext.Set&lt;TEntity&gt;(). All() връща IQueryable, така че филтрите се превеждат до SQL.",
+     "name": "Какви методи има типично generic IRepository<TEntity>?"
+    }
+   ]
+  },
+  {
+   "category": "Бази данни и ORM",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какво е Entity Framework Core?",
+     "answers": [
+      "ORM, който мапва таблиците към C# обекти, превежда LINQ до SQL и следи промените (unit of work)",
+      "База данни от тип NoSQL",
+      "Библиотека за JSON",
+      "Уеб сървър"
+     ],
+     "correct": 0,
+     "generalfeedback": "EF Core: генерира оптимизирани заявки от LINQ, кешира ги, следи промените по entities. Цената е производителност.",
+     "name": "Какво е Entity Framework Core?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво е Dapper в сравнение с EF Core?",
+     "answers": [
+      "Лек и много бърз micro-ORM, „по-близо до метала“ – пишеш SQL сам",
+      "По-тежък ORM с повече функции от EF Core",
+      "NoSQL база данни",
+      "Инструмент за миграции"
+     ],
+     "correct": 0,
+     "generalfeedback": "Dapper е бърз, но сложните заявки са по-трудни и няма change tracking.",
+     "name": "Какво е Dapper в сравнение с EF Core?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кое е предимство на NoSQL базите пред SQL?",
+     "answers": [
+      "Динамична схема – документите могат да имат различна структура и полета се добавят в движение",
+      "Строга, предварително дефинирана схема",
+      "Стандартизиран език за заявки",
+      "Гарантирана консистентност на данните"
+     ],
+     "correct": 0,
+     "generalfeedback": "SQL: мощен, стандартен, бърз при сложни заявки, но изисква предварителна схема. NoSQL (колони, документи, графи, ключ-стойност): гъвкав, но с липса на стандартизация и консистентност.",
+     "name": "Кое е предимство на NoSQL базите пред SQL?"
+    }
+   ]
+  }
+ ]
+}

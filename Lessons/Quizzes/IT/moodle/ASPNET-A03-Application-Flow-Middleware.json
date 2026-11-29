@@ -1,0 +1,195 @@
+{
+ "category": "ASP.NET Advanced/A03 – Поток на приложението, middleware и филтри",
+ "prefix": "A03",
+ "groups": [
+  {
+   "category": "Среди и конфигурация",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Коя е средата по подразбиране в ASP.NET Core, ако ASPNETCORE_ENVIRONMENT не е зададена?",
+     "answers": [
+      "Production",
+      "Development",
+      "Staging",
+      "Test"
+     ],
+     "correct": 0,
+     "generalfeedback": "Средата се чете от ASPNETCORE_ENVIRONMENT. Проверява се с app.Environment.IsDevelopment() / IsStaging() / IsProduction() / IsEnvironment(\"...\").",
+     "name": "Коя е средата по подразбиране в ASP.NET Core, ако ASPNETCORE"
+    },
+    {
+     "type": "multichoice",
+     "text": "Защо app.UseExceptionHandler(\"/Home/Error\") и app.UseHsts() обикновено са в if (!app.Environment.IsDevelopment())?",
+     "answers": [
+      "В Development се показва подробната Developer Exception Page, а в продукция – приятелска страница за грешка без детайли",
+      "Защото в Development няма грешки",
+      "Защото HSTS не работи в продукция",
+      "Защото UseExceptionHandler е само за тестове"
+     ],
+     "correct": 0,
+     "generalfeedback": "Средите (Dev → Test → Stage → Production) определят поведението и дори pipeline-а. Потребителите в продукция не бива да виждат stack trace.",
+     "name": "Защо app.UseExceptionHandler(\"/Home/Error\") и app.UseHsts() "
+    },
+    {
+     "type": "multichoice",
+     "text": "Как контролерът чете стойност \"Greeting\" от appsettings.json?",
+     "answers": [
+      "Инжектира IConfiguration и използва config[\"Greeting\"]",
+      "Чете файла с File.ReadAllText",
+      "Чрез ViewBag.Greeting",
+      "Чрез Request.Query[\"Greeting\"]"
+     ],
+     "correct": 0,
+     "generalfeedback": "Конфигурацията е ключ-стойност от провайдъри: appsettings.json, променливи на средата, аргументи от командния ред, Azure Key Vault и др. Вложени ключове: config[\"Config:Secret\"].",
+     "name": "Как контролерът чете стойност \"Greeting\" от appsettings.json"
+    }
+   ]
+  },
+  {
+   "category": "Обработка на грешки",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какво прави app.UseStatusCodePages()?",
+     "answers": [
+      "Добавя прости страници за отговори с код за грешка (напр. 404) без тяло",
+      "Показва stack trace на изключенията",
+      "Пренасочва всички заявки към HTTPS",
+      "Логва всички заявки"
+     ],
+     "correct": 0,
+     "generalfeedback": "Варианти: UseStatusCodePagesWithRedirects(...) (redirect към страница) и UseStatusCodePagesWithReExecute(...) (изпълнява страницата за грешка в същата заявка, кодът се запазва).",
+     "name": "Какво прави app.UseStatusCodePages()?"
+    }
+   ]
+  },
+  {
+   "category": "Middleware",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какво е middleware в ASP.NET Core?",
+     "answers": [
+      "Компонент в pipeline-а, който обработва заявката/отговора и решава дали да извика следващия компонент",
+      "Слой между контролера и базата",
+      "Клас, наследяващ Controller",
+      "JavaScript библиотека"
+     ],
+     "correct": 0,
+     "generalfeedback": "Всеки middleware може да работи преди и след следващия (await next()). Ако не извика next(), прекъсва (short-circuit) pipeline-а.",
+     "name": "Какво е middleware в ASP.NET Core?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Каква е разликата между app.Use(), app.Run() и app.Map()?",
+     "answers": [
+      "Use свързва middleware-и във верига; Run е краен и спира pipeline-а; Map разклонява pipeline-а по път",
+      "Run свързва middleware-и, Use спира pipeline-а",
+      "Map стартира приложението",
+      "Трите са еднакви"
+     ],
+     "correct": 0,
+     "generalfeedback": "app.Use(async (context, next) =&gt; { ...; await next(); ... }); – inline middleware. Първият Run() приключва обработката.",
+     "name": "Каква е разликата между app.Use(), app.Run() и app.Map()?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Как изглежда клас за собствен middleware?",
+     "answers": [
+      "Приема RequestDelegate next в конструктора и има метод InvokeAsync(HttpContext context, ...), който вика await next(context)",
+      "Наследява Controller и има action Invoke",
+      "Имплементира IActionFilter",
+      "Наследява ViewComponent"
+     ],
+     "correct": 0,
+     "generalfeedback": "Включва се с app.UseMiddleware&lt;CustomMiddleware&gt;() или extension метод app.UseCustom(). Scoped услуги се инжектират като параметри на InvokeAsync.",
+     "name": "Как изглежда клас за собствен middleware?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Защо редът на middleware-ите в Program.cs е важен?",
+     "answers": [
+      "Заявката минава през тях в реда на регистрация, а отговорът – в обратен ред",
+      "Не е важен – ASP.NET Core ги сортира",
+      "Важен е само за статичните файлове",
+      "Само последният middleware се изпълнява"
+     ],
+     "correct": 0,
+     "generalfeedback": "Пример: UseAuthentication трябва да е преди UseAuthorization, а UseStaticFiles – рано, за да не минават файловете през MVC.",
+     "name": "Защо редът на middleware-ите в Program.cs е важен?"
+    }
+   ]
+  },
+  {
+   "category": "Филтри",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Каква е разликата между middleware и филтри?",
+     "answers": [
+      "Middleware работят на ниво целия ASP.NET Core pipeline; филтрите – само в MVC (около action-ите)",
+      "Филтрите се изпълняват преди routing-а",
+      "Middleware имат достъп до ModelState и action аргументите",
+      "Няма разлика"
+     ],
+     "correct": 0,
+     "generalfeedback": "Филтрите знаят за контекста на MVC: action, аргументи, резултат, ModelState.",
+     "name": "Каква е разликата между middleware и филтри?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кои филтри се изпълняват първи?",
+     "answers": [
+      "Authorization филтрите",
+      "Action филтрите",
+      "Result филтрите",
+      "Exception филтрите"
+     ],
+     "correct": 0,
+     "generalfeedback": "Ред: Authorization → Resource → (model binding) → Action (преди/след action-а) → Result (преди/след резултата). Exception филтрите прилагат обща политика за необработени грешки.",
+     "name": "Кои филтри се изпълняват първи?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кой метод на IActionFilter се изпълнява преди action-а?",
+     "answers": [
+      "OnActionExecuting",
+      "OnActionExecuted",
+      "OnResultExecuting",
+      "InvokeAsync"
+     ],
+     "correct": 0,
+     "generalfeedback": "Асинхронно: IAsyncActionFilter.OnActionExecutionAsync(context, next) – код преди, var r = await next();, код след. Глобално: options.Filters.Add(...).",
+     "name": "Кой метод на IActionFilter се изпълнява преди action-а?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Как филтър като атрибут получава зависимости от DI?",
+     "answers": [
+      "Чрез [ServiceFilter(typeof(X))] (филтърът е регистриран в DI) или [TypeFilter(typeof(X))]",
+      "Чрез параметри в конструктора на атрибута от DI",
+      "Чрез [FromServices] върху атрибута",
+      "Не е възможно"
+     ],
+     "correct": 0,
+     "generalfeedback": "Атрибутите не могат да получат зависимости в конструктора. ServiceFilter взима инстанцията от DI контейнера. TypeFilter я създава с ObjectFactory, като зависимостите идват от DI.",
+     "name": "Как филтър като атрибут получава зависимости от DI?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какви свойства дава ControllerContext?",
+     "answers": [
+      "HttpContext (Request, Response), RouteData, ModelState, ActionDescriptor",
+      "Само Request.Body",
+      "Конфигурацията на базата",
+      "Списък с всички middleware-и"
+     ],
+     "correct": 0,
+     "generalfeedback": "Жизнен цикъл на MVC заявка: middleware → routing → създаване на контролер → model binding и валидация → action филтри → action → result филтри → изпълнение на резултата (View engine).",
+     "name": "Какви свойства дава ControllerContext?"
+    }
+   ]
+  }
+ ]
+}

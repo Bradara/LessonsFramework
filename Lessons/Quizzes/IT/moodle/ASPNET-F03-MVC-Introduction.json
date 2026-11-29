@@ -1,0 +1,183 @@
+{
+ "category": "ASP.NET Fundamentals/F03 – Въведение в ASP.NET Core MVC",
+ "prefix": "F03",
+ "groups": [
+  {
+   "category": "ASP.NET Core",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какво е ASP.NET Core?",
+     "answers": [
+      "Междуплатформена framework с отворен код за back-end разработка на C#",
+      "Front-end библиотека за JavaScript",
+      "Система за управление на бази данни",
+      "Framework, който работи само под Windows и IIS"
+     ],
+     "correct": 0,
+     "generalfeedback": "ASP.NET Core работи под Windows, macOS и Linux и може да се хоства в IIS, Nginx, Apache, Docker или самостоятелно (self-host). Видове приложения: Razor Pages, MVC, Web API.",
+     "name": "Какво е ASP.NET Core?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кой тип ASP.NET Core проект е предназначен за уеб услуги и REST API?",
+     "answers": [
+      "ASP.NET Core Web API",
+      "ASP.NET Core MVC",
+      "Razor Pages",
+      "Blazor"
+     ],
+     "feedback": [
+      "",
+      "MVC е за server-side уеб приложения с изгледи (HTML).",
+      "Razor Pages е page-based модел за прости уеб приложения.",
+      ""
+     ],
+     "correct": 0,
+     "generalfeedback": "Web API връща данни (обикновено JSON), а не HTML страници. MVC и Razor Pages генерират HTML на сървъра.",
+     "name": "Кой тип ASP.NET Core проект е предназначен за уеб услуги и R"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кое е вградено в ASP.NET Core „от кутията“?",
+     "answers": [
+      "Dependency Injection и модулен HTTP pipeline от middleware",
+      "Само ORM за бази данни",
+      "Компилатор за JavaScript",
+      "Графичен редактор на изгледи"
+     ],
+     "correct": 0,
+     "generalfeedback": "Основни черти: вграден DI контейнер, лек pipeline от middleware, Razor синтаксис, конфигурация по среди (environments), тестируемост.",
+     "name": "Кое е вградено в ASP.NET Core „от кутията“?"
+    }
+   ]
+  },
+  {
+   "category": "MVC шаблон",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Коя е отговорността на Controller в MVC?",
+     "answers": [
+      "Обработва действията на потребителя, работи с модела и избира изгледа за отговора",
+      "Съхранява данните на приложението",
+      "Описва как изглежда HTML-ът",
+      "Свързва се директно с браузъра без HTTP"
+     ],
+     "correct": 0,
+     "generalfeedback": "Controller = логика на потока: получава заявката, подготвя модел и връща резултат (напр. View). Model = данни. View = UI по данните от модела.",
+     "name": "Коя е отговорността на Controller в MVC?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какви видове модели има в MVC приложение?",
+     "answers": [
+      "View/binding модели (за UI) и domain/database модели (свързани с таблиците чрез ORM)",
+      "Само модели за таблиците в базата",
+      "Само JavaScript модели",
+      "Модели за HTTP заглавките"
+     ],
+     "correct": 0,
+     "generalfeedback": "View model свързва UI на страницата с C# клас. Domain (entity) модел отговаря на таблица в базата чрез ORM като Entity Framework Core.",
+     "name": "Какви видове модели има в MVC приложение?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кой е правилният ред на обработка на заявка в MVC?",
+     "answers": [
+      "Routing → Controller (създава модел) → View (рендира HTML) → HTTP отговор",
+      "View → Controller → Routing → Model",
+      "Model → View → Routing → Controller",
+      "Controller → Routing → Model → View"
+     ],
+     "correct": 0,
+     "generalfeedback": "Заявката се насочва (routing) към action на контролер. Той подготвя модел и избира резултат. View превръща модела в HTML, който се връща в отговора.",
+     "name": "Кой е правилният ред на обработка на заявка в MVC?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво означава принципът „Convention over Configuration“ в ASP.NET Core MVC?",
+     "answers": [
+      "Спазването на имена и структура (напр. HomeController, Views/Home/Index.cshtml) прави ненужна ръчната конфигурация",
+      "Всичко трябва да се конфигурира ръчно в XML",
+      "Конвенциите са забранени",
+      "Конфигурацията е само в базата данни"
+     ],
+     "correct": 0,
+     "generalfeedback": "Пример: URL /Home/About извиква HomeController.About(). return View() търси Views/Home/About.cshtml – без допълнителни настройки.",
+     "name": "Какво означава принципът „Convention over Configuration“ в A"
+    }
+   ]
+  },
+  {
+   "category": "Проект, Razor, статични файлове",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какво ще изведе Razor изгледът при @ViewBag.Message?",
+     "answers": [
+      "Стойността на свойството Message от ViewBag",
+      "Буквално текста „@ViewBag.Message“",
+      "Нищо – @ означава коментар",
+      "Грешка, защото ViewBag не съществува в изгледите"
+     ],
+     "correct": 0,
+     "generalfeedback": "В Razor @израз извежда C# стойност, @{ ... } е C# блок код, а всичко останало е HTML.",
+     "name": "Какво ще изведе Razor изгледът при @ViewBag.Message?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Коя папка в ASP.NET Core проекта е публична за статични файлове (CSS, JS, изображения)?",
+     "answers": [
+      "wwwroot",
+      "Views/Shared",
+      "Controllers",
+      "Properties"
+     ],
+     "correct": 0,
+     "generalfeedback": "Само файловете в wwwroot са публично достъпни; файловете извън нея са защитени. Път /images/photo.jpg сочи към wwwroot/images/photo.jpg.",
+     "name": "Коя папка в ASP.NET Core проекта е публична за статични файл"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво прави app.UseStaticFiles() в Program.cs?",
+     "answers": [
+      "Включва сервирането на статичните файлове от wwwroot",
+      "Компресира всички изгледи",
+      "Включва автентикацията",
+      "Създава папката wwwroot"
+     ],
+     "correct": 0,
+     "generalfeedback": "Без това middleware статичните файлове не се връщат на клиента.",
+     "name": "Какво прави app.UseStaticFiles() в Program.cs?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Изображението не се показва на Linux сървър, а локално под Windows работи. Каква е най-вероятната причина?",
+     "answers": [
+      "Различни главни/малки букви в името на файла – Linux е case-sensitive",
+      "Linux не поддържа изображения",
+      "Липсва app.UseRouting()",
+      "Трябва да е в папката Controllers"
+     ],
+     "correct": 0,
+     "generalfeedback": "Проверки: пътят започва с /, файлът е в wwwroot, името е точно (с правилните главни/малки букви), разширението е правилно (.jpg/.jpeg). DevTools → Network показва дали файлът е зареден.",
+     "name": "Изображението не се показва на Linux сървър, а локално под W"
+    },
+    {
+     "type": "multichoice",
+     "text": "Коя папка в MVC шаблона съдържа общия layout и partial изгледите?",
+     "answers": [
+      "Views/Shared",
+      "wwwroot/css",
+      "Models",
+      "Areas/Data"
+     ],
+     "correct": 0,
+     "generalfeedback": "Views/Shared съдържа _Layout.cshtml и общи partial изгледи. Data съдържа EF моделите, DbContext и миграциите; Areas разделя приложението на отделни модули.",
+     "name": "Коя папка в MVC шаблона съдържа общия layout и partial изгле"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "category": "ASP.NET Fundamentals/F04 – Контролери и маршрутизация",
+ "prefix": "F04",
+ "groups": [
+  {
+   "category": "Routing",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какво значи шаблонът \"{controller=Home}/{action=Index}/{id?}\"?",
+     "answers": [
+      "Контролер по подразбиране Home, action по подразбиране Index, а id е незадължителен параметър",
+      "id е задължителен, а контролерът няма стойност по подразбиране",
+      "Работи само за URL-а \"/Home/Index\"",
+      "? означава, че целият маршрут е незадължителен"
+     ],
+     "correct": 0,
+     "generalfeedback": "= задава стойност по подразбиране, ? прави сегмента незадължителен. URL-ът се сравнява сегмент по сегмент.",
+     "name": "Какво значи шаблонът \"{controller=Home}/{action=Index}/{id?}"
+    },
+    {
+     "type": "multichoice",
+     "text": "При стандартния маршрут кой метод се извиква за URL /Products/Details/5?",
+     "answers": [
+      "ProductsController.Details(5)",
+      "HomeController.Details(5)",
+      "ProductsController.Index(5)",
+      "DetailsController.Products(5)"
+     ],
+     "correct": 0,
+     "generalfeedback": "Първият сегмент е контролерът (Products → ProductsController), вторият е action-ът (Details), третият е id = 5.",
+     "name": "При стандартния маршрут кой метод се извиква за URL /Product"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кой метод се извиква за URL \"/\" при стандартния маршрут?",
+     "answers": [
+      "HomeController.Index()",
+      "HomeController.Default()",
+      "Не се извиква нищо – връща се 404",
+      "IndexController.Home()"
+     ],
+     "correct": 0,
+     "generalfeedback": "Липсващите сегменти взимат стойностите по подразбиране: controller = Home, action = Index, id е празен.",
+     "name": "Кой метод се извиква за URL \"/\" при стандартния маршрут?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво се случва, ако routing не намери съвпадение за URL-а?",
+     "answers": [
+      "Връща се 404 Not Found",
+      "Извиква се HomeController.Index()",
+      "Връща се 500 Internal Server Error",
+      "Браузърът се пренасочва към началната страница"
+     ],
+     "correct": 0,
+     "generalfeedback": "Routing работи преди контролера и решава кой controller/action да се извика. Ако няма съвпадение, отговорът е 404.",
+     "name": "Какво се случва, ако routing не намери съвпадение за URL-а?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Каква е разликата между convention-based и attribute routing?",
+     "answers": [
+      "Convention routing ползва глобален шаблон в Program.cs; attribute routing задава маршрута директно върху контролера/action-а",
+      "Attribute routing е само за Razor Pages",
+      "Convention routing не поддържа параметри",
+      "Няма разлика, имената са синоними"
+     ],
+     "correct": 0,
+     "generalfeedback": "Attribute routing, напр. [Route(\"products/{id}\")] или [HttpGet(\"...\")], дава пълен контрол върху URL-а. Подходящ е за API и нестандартни маршрути.",
+     "name": "Каква е разликата между convention-based и attribute routing"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво постигат атрибутите като [HttpGet] и [HttpPost] върху action?",
+     "answers": [
+      "Ограничават action-а до определен HTTP метод (и могат да зададат URL)",
+      "Правят action-а статичен",
+      "Сменят името на контролера",
+      "Включват автентикация"
+     ],
+     "correct": 0,
+     "generalfeedback": "Така GET и POST заявка към един и същ URL могат да отиват в различни методи (напр. показване и изпращане на форма). Неправилен метод няма да бъде обслужен.",
+     "name": "Какво постигат атрибутите като [HttpGet] и [HttpPost] върху "
+    }
+   ]
+  },
+  {
+   "category": "Контролери и actions",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Кое правило е задължително за клас контролер по конвенция?",
+     "answers": [
+      "Името завършва на \"Controller\" и класът наследява Controller (или ControllerBase)",
+      "Името завършва на \"Service\"",
+      "Класът е static",
+      "Класът е в папката wwwroot"
+     ],
+     "correct": 0,
+     "generalfeedback": "Контролерът е public клас в /Controllers, името му завършва на Controller (ProductsController ↔ {controller}=Products). Наследява Controller (с изгледи) или ControllerBase (за API).",
+     "name": "Кое правило е задължително за клас контролер по конвенция?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кое НЕ е вярно за action методите?",
+     "answers": [
+      "Могат да бъдат static",
+      "Трябва да са public",
+      "Извикват се от routing, а не директно от кода",
+      "Обикновено връщат IActionResult"
+     ],
+     "correct": 0,
+     "generalfeedback": "Actions не могат да са static, защото ASP.NET Core създава инстанция на контролера за всяка заявка. Добра практика: един action – една отговорност.",
+     "name": "Кое НЕ е вярно за action методите?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Как стойността на id от URL-а /Products/Details/5 стига до action-а?",
+     "answers": [
+      "Routing я свързва автоматично с параметъра на метода със същото име (Details(int id))",
+      "Трябва ръчно да се прочете от Request.Body",
+      "Само чрез ViewBag",
+      "Не е възможно – трябва query string"
+     ],
+     "correct": 0,
+     "generalfeedback": "Имената на параметрите трябва да съвпадат с имената в шаблона на маршрута. Routing/model binding ги попълва автоматично.",
+     "name": "Как стойността на id от URL-а /Products/Details/5 стига до a"
+    }
+   ]
+  },
+  {
+   "category": "Action results",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Кой резултат е подходящ, след като формата е изпратена успешно, за да се избегне повторно изпращане?",
+     "answers": [
+      "RedirectToAction(...) (redirect)",
+      "View()",
+      "Content(\"OK\")",
+      "File(...)"
+     ],
+     "correct": 0,
+     "generalfeedback": "Шаблонът Post/Redirect/Get: след успешен POST пренасочваш към друг action (напр. към списъка). Така F5 не изпраща формата отново.",
+     "name": "Кой резултат е подходящ, след като формата е изпратена успеш"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво връща JsonResult (Json(...))?",
+     "answers": [
+      "Данни във формат JSON – за API и AJAX заявки",
+      "HTML страница",
+      "Файл за изтегляне",
+      "Пренасочване към друг URL"
+     ],
+     "correct": 0,
+     "generalfeedback": "ViewResult – HTML, JsonResult – JSON, RedirectResult – пренасочване, ContentResult – обикновен текст, FileResult – файл за сваляне.",
+     "name": "Какво връща JsonResult (Json(...))?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Защо action методите обикновено връщат IActionResult?",
+     "answers": [
+      "Един метод може да върне различни видове резултат (View, NotFound, Redirect…) според ситуацията",
+      "Защото е по-бърз от string",
+      "Защото е задължително по C# стандарт",
+      "За да не може да върне грешка"
+     ],
+     "correct": 0,
+     "generalfeedback": "Пример: return product == null ? NotFound() : View(product). ASP.NET Core обработва резултата и сам изгражда HTTP отговора.",
+     "name": "Защо action методите обикновено връщат IActionResult?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кой helper връща HTTP 400?",
+     "answers": [
+      "BadRequest()",
+      "NotFound()",
+      "Ok()",
+      "Unauthorized()"
+     ],
+     "correct": 0,
+     "generalfeedback": "NotFound() → 404, BadRequest() → 400, Ok() → 200, Unauthorized() → 401. Контролерът връща резултат, а не пише HTML директно.",
+     "name": "Кой helper връща HTTP 400?"
+    }
+   ]
+  }
+ ]
+}

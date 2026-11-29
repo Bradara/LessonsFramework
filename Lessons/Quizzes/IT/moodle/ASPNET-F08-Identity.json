@@ -1,0 +1,176 @@
+{
+ "category": "ASP.NET Fundamentals/F08 – ASP.NET Core Identity",
+ "prefix": "F08",
+ "groups": [
+  {
+   "category": "Автентикация и оторизация",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Каква е разликата между автентикация и оторизация?",
+     "answers": [
+      "Автентикацията проверява кой си; оторизацията – какво имаш право да правиш",
+      "Автентикацията проверява правата, оторизацията – паролата",
+      "Това са синоними",
+      "Оторизацията се прави преди автентикацията"
+     ],
+     "correct": 0,
+     "generalfeedback": "Не можеш да оторизираш потребител, преди да е автентикиран. Доказателства за самоличност: парола, смарт карта, външен токен и др.",
+     "name": "Каква е разликата между автентикация и оторизация?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какъв HTTP статус е типичен при липсваща автентикация в API?",
+     "answers": [
+      "401 Unauthorized",
+      "403 Forbidden",
+      "404 Not Found",
+      "500 Internal Server Error"
+     ],
+     "feedback": [
+      "",
+      "403 е при автентикиран потребител без права (липса на оторизация).",
+      "",
+      ""
+     ],
+     "correct": 0,
+     "generalfeedback": "Името „Unauthorized“ е подвеждащо – 401 всъщност значи „не си автентикиран“. 403 – „знаем кой си, но нямаш права“.",
+     "name": "Какъв HTTP статус е типичен при липсваща автентикация в API?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво прави атрибутът [Authorize] върху контролер?",
+     "answers": [
+      "Позволява достъп до всички негови actions само за влезли потребители",
+      "Криптира отговорите на контролера",
+      "Прави контролера достъпен само за администратори",
+      "Автоматично регистрира потребителя"
+     ],
+     "correct": 0,
+     "generalfeedback": "[AllowAnonymous] върху конкретен action (напр. Login) разрешава достъп и без вход, въпреки [Authorize] на контролера.",
+     "name": "Какво прави атрибутът [Authorize] върху контролер?"
+    }
+   ]
+  },
+  {
+   "category": "ASP.NET Core Identity",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какво е ASP.NET Core Identity?",
+     "answers": [
+      "Вградена система за автентикация и оторизация – потребители, роли, вход/изход, външни доставчици",
+      "Библиотека за валидация на форми",
+      "Сървър за бази данни",
+      "Инструмент за деплой"
+     ],
+     "correct": 0,
+     "generalfeedback": "Поддържа MVC, Razor Pages, Web API (JWT) и SignalR. Данните обикновено се пазят в релационна база чрез Entity Framework Core.",
+     "name": "Какво е ASP.NET Core Identity?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кой NuGet пакет свързва Identity с Entity Framework Core?",
+     "answers": [
+      "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+      "Microsoft.EntityFrameworkCore.Tools",
+      "Newtonsoft.Json",
+      "Microsoft.AspNetCore.SignalR"
+     ],
+     "correct": 0,
+     "generalfeedback": "Конфигурация в Program.cs: builder.Services.AddDefaultIdentity&lt;IdentityUser&gt;(options =&gt; { ... }).AddEntityFrameworkStores&lt;ApplicationDbContext&gt;();",
+     "name": "Кой NuGet пакет свързва Identity с Entity Framework Core?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Къде се настройват изискванията за паролата (цифра, дължина и т.н.)?",
+     "answers": [
+      "В опциите на AddDefaultIdentity в Program.cs (options.Password...)",
+      "В appsettings.json на браузъра",
+      "В _Layout.cshtml",
+      "В таблицата AspNetUsers ръчно"
+     ],
+     "correct": 0,
+     "generalfeedback": "Пример: options.Password.RequireDigit = false; options.SignIn.RequireConfirmedAccount = false; Там се настройват също lockout и имейл потвърждение.",
+     "name": "Къде се настройват изискванията за паролата (цифра, дължина "
+    },
+    {
+     "type": "multichoice",
+     "text": "Защо се прави scaffolding на Identity?",
+     "answers": [
+      "Identity идва като Razor Class Library; scaffolding-ът генерира кода на страниците (Register, Login…), за да ги промениш",
+      "За да създаде базата данни",
+      "За да изтрие стандартните страници",
+      "За да включи HTTPS"
+     ],
+     "correct": 0,
+     "generalfeedback": "Генерираните страници се слагат в папката /Areas/Identity. При scaffolding избираш layout, страниците и DbContext-а.",
+     "name": "Защо се прави scaffolding на Identity?"
+    }
+   ]
+  },
+  {
+   "category": "UserManager и SignInManager",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Кой клас отговаря за създаване на потребители, роли и смяна на пароли?",
+     "answers": [
+      "UserManager&lt;TUser&gt;",
+      "SignInManager&lt;TUser&gt;",
+      "ApplicationDbContext",
+      "IdentityRole"
+     ],
+     "feedback": [
+      "",
+      "SignInManager е за влизане и излизане.",
+      "",
+      ""
+     ],
+     "correct": 0,
+     "generalfeedback": "UserManager: CreateAsync, FindByNameAsync, AddToRoleAsync, GetRolesAsync, ChangePasswordAsync, CheckPasswordAsync, GetUserAsync…",
+     "name": "Кой клас отговаря за създаване на потребители, роли и смяна "
+    },
+    {
+     "type": "multichoice",
+     "text": "С кой метод се прави вход с потребителско име и парола?",
+     "answers": [
+      "_signInManager.PasswordSignInAsync(userName, password, rememberMe, lockoutOnFailure)",
+      "_userManager.CreateAsync(user, password)",
+      "_signInManager.SignOutAsync()",
+      "_userManager.AddToRoleAsync(user, \"User\")"
+     ],
+     "correct": 0,
+     "generalfeedback": "Резултатът (SignInResult) има Succeeded. Изход: await _signInManager.SignOutAsync().",
+     "name": "С кой метод се прави вход с потребителско име и парола?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Как се регистрира нов потребител с парола?",
+     "answers": [
+      "await _userManager.CreateAsync(user, password) и проверка на result.Succeeded",
+      "await _signInManager.PasswordSignInAsync(user, password)",
+      "_context.Users.Add(user) с паролата в чист текст",
+      "new IdentityUser(password)"
+     ],
+     "correct": 0,
+     "generalfeedback": "UserManager хешира паролата и валидира правилата. Паролата никога не се пише в чист текст в базата.",
+     "name": "Как се регистрира нов потребител с парола?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Как в контролер се взима текущо влезлият потребител?",
+     "answers": [
+      "await _userManager.GetUserAsync(this.User)",
+      "HttpContext.Session[\"User\"]",
+      "ViewBag.CurrentUser",
+      "new IdentityUser()"
+     ],
+     "correct": 0,
+     "generalfeedback": "this.User е ClaimsPrincipal от cookie-то. UserManager го превръща в IdentityUser. След това GetRolesAsync(user) връща ролите му.",
+     "name": "Как в контролер се взима текущо влезлият потребител?"
+    }
+   ]
+  }
+ ]
+}

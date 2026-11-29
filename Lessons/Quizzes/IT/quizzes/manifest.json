@@ -95,7 +95,120 @@
       "title": "Информатика 11 клас — Александър Иванов",
       "file": "alex-ivanov-informatika-11.aiken",
       "description": "76 въпроса: графи, дървета, C#, ООП, сортиране, рекурсия, колекции"
+    },
+    {
+      "id": "aspnet-f01",
+      "title": "ASP.NET F01 – Интернет и HTTP",
+      "file": "../moodle/ASPNET-F01-Internet-HTTP.xml",
+      "description": "ASP.NET Fundamentals: 14 въпроса с обяснения от водещия (Moodle XML)"
+    },
+    {
+      "id": "aspnet-f02",
+      "title": "ASP.NET F02 – Git и документация",
+      "file": "../moodle/ASPNET-F02-Git-Documentation.xml",
+      "description": "ASP.NET Fundamentals: 13 въпроса с обяснения от водещия (Moodle XML)"
+    },
+    {
+      "id": "aspnet-f03",
+      "title": "ASP.NET F03 – Въведение в ASP.NET Core MVC",
+      "file": "../moodle/ASPNET-F03-MVC-Introduction.xml",
+      "description": "ASP.NET Fundamentals: 12 въпроса с обяснения от водещия (Moodle XML)"
+    },
+    {
+      "id": "aspnet-f04",
+      "title": "ASP.NET F04 – Контролери и маршрутизация",
+      "file": "../moodle/ASPNET-F04-Controllers-Routing.xml",
+      "description": "ASP.NET Fundamentals: 13 въпроса с обяснения от водещия (Moodle XML)"
+    },
+    {
+      "id": "aspnet-f05",
+      "title": "ASP.NET F05 – Razor изгледи и layouts",
+      "file": "../moodle/ASPNET-F05-Razor-Views-Layouts.xml",
+      "description": "ASP.NET Fundamentals: 12 въпроса с обяснения от водещия (Moodle XML)"
+    },
+    {
+      "id": "aspnet-f06",
+      "title": "ASP.NET F06 – Model Binding и валидация",
+      "file": "../moodle/ASPNET-F06-Model-Binding-Validation.xml",
+      "description": "ASP.NET Fundamentals: 12 въпроса с обяснения от водещия (Moodle XML)"
+    },
+    {
+      "id": "aspnet-f06b",
+      "title": "ASP.NET F06b – Слоеве, услуги и асинхронност",
+      "file": "../moodle/ASPNET-F06b-Services-Layers-Async.xml",
+      "description": "ASP.NET Fundamentals: 12 въпроса с обяснения от водещия (Moodle XML)"
+    },
+    {
+      "id": "aspnet-f07",
+      "title": "ASP.NET F07 – URL-и и изгледи",
+      "file": "../moodle/ASPNET-F07-URLs-Views.xml",
+      "description": "ASP.NET Fundamentals: 12 въпроса с обяснения от водещия (Moodle XML)"
+    },
+    {
+      "id": "aspnet-f08",
+      "title": "ASP.NET F08 – ASP.NET Core Identity",
+      "file": "../moodle/ASPNET-F08-Identity.xml",
+      "description": "ASP.NET Fundamentals: 11 въпроса с обяснения от водещия (Moodle XML)"
+    },
+    {
+      "id": "aspnet-a01",
+      "title": "ASP.NET A01 – Архитектура на проекта",
+      "file": "../moodle/ASPNET-A01-Project-Architecture.xml",
+      "description": "ASP.NET Advanced: 12 въпроса с обяснения от водещия (Moodle XML)"
+    },
+    {
+      "id": "aspnet-a01b",
+      "title": "ASP.NET A01b – Binding, изгледи, Razor, routing",
+      "file": "../moodle/ASPNET-A01b-Binding-Views-Routing.xml",
+      "description": "ASP.NET Advanced: 13 въпроса с обяснения от водещия (Moodle XML)"
+    },
+    {
+      "id": "aspnet-a03",
+      "title": "ASP.NET A03 – Поток на приложението, middleware и филтри",
+      "file": "../moodle/ASPNET-A03-Application-Flow-Middleware.xml",
+      "description": "ASP.NET Advanced: 13 въпроса с обяснения от водещия (Moodle XML)"
+    },
+    {
+      "id": "aspnet-a05",
+      "title": "ASP.NET A05 – Web API",
+      "file": "../moodle/ASPNET-A05-Web-API.xml",
+      "description": "ASP.NET Advanced: 13 въпроса с обяснения от водещия (Moodle XML)"
+    },
+    {
+      "id": "aspnet-a06",
+      "title": "ASP.NET A06 – Сигурност на уеб приложенията",
+      "file": "../moodle/ASPNET-A06-Security.xml",
+      "description": "ASP.NET Advanced: 12 въпроса с обяснения от водещия (Moodle XML)"
+    },
+    {
+      "id": "aspnet-a08",
+      "title": "ASP.NET A08 – Identity за напреднали",
+      "file": "../moodle/ASPNET-A08-Advanced-Identity.xml",
+      "description": "ASP.NET Advanced: 13 въпроса с обяснения от водещия (Moodle XML)"
+    },
+    {
+      "id": "aspnet-a11",
+      "title": "ASP.NET A11 – Тестване",
+      "file": "../moodle/ASPNET-A11-Testing.xml",
+      "description": "ASP.NET Advanced: 13 въпроса с обяснения от водещия (Moodle XML)"
+    },
+    {
+      "id": "aspnet-a12",
+      "title": "ASP.NET A12 – Допълнителни теми",
+      "file": "../moodle/ASPNET-A12-Advanced-Topics.xml",
+      "description": "ASP.NET Advanced: 12 въпроса с обяснения от водещия (Moodle XML)"
+    },
+    {
+      "id": "aspnet-a14",
+      "title": "ASP.NET A14 – SignalR",
+      "file": "../moodle/ASPNET-A14-SignalR.xml",
+      "description": "ASP.NET Advanced: 12 въпроса с обяснения от водещия (Moodle XML)"
+    },
+    {
+      "id": "aspnet-a15",
+      "title": "ASP.NET A15 – Azure, деплой и CI",
+      "file": "../moodle/ASPNET-A15-Azure-Deployment-CI.xml",
+      "description": "ASP.NET Advanced: 11 въпроса с обяснения от водещия (Moodle XML)"
     }
   ]
 }
-

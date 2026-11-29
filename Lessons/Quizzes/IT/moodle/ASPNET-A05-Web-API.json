@@ -1,0 +1,195 @@
+{
+ "category": "ASP.NET Advanced/A05 – Web API",
+ "prefix": "A05",
+ "groups": [
+  {
+   "category": "JSON, XML, AJAX",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Кой е официалният MIME тип за JSON?",
+     "answers": [
+      "application/json",
+      "text/json-data",
+      "application/javascript",
+      "text/html"
+     ],
+     "correct": 0,
+     "generalfeedback": "JSON: двойки ключ-стойност и масиви, четим, произлиза от JavaScript, но е независим от езика. По-кратък и по-бърз от XML, но без схеми и namespace-и.",
+     "name": "Кой е официалният MIME тип за JSON?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кое е вярно за XML в сравнение с JSON?",
+     "answers": [
+      "XML поддържа схеми и namespace-и и е широко използван в SOA (WCF), конфигурация на .NET и Office формати",
+      "XML е по-кратък от JSON",
+      "XML няма йерархия",
+      "XML не поддържа Unicode"
+     ],
+     "correct": 0,
+     "generalfeedback": "MIME типовете на XML са application/xml и text/xml. И двата формата са четими и йерархични.",
+     "name": "Кое е вярно за XML в сравнение с JSON?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво е AJAX?",
+     "answers": [
+      "Набор от техники за асинхронни HTTP заявки от страницата, без презареждане",
+      "Програмен език",
+      "Формат на данни, който замества JSON",
+      "Сървърна framework"
+     ],
+     "correct": 0,
+     "generalfeedback": "AJAX = XMLHttpRequest (или fetch) + JavaScript/DOM. Въпреки името (Asynchronous JavaScript and XML) най-често пренася JSON.",
+     "name": "Какво е AJAX?"
+    },
+    {
+     "type": "multichoice",
+     "text": "При XMLHttpRequest кое условие означава „заявката е завършена успешно“?",
+     "answers": [
+      "readyState == 4 &amp;&amp; status == 200",
+      "readyState == 1",
+      "status == 404",
+      "readyState == 200 &amp;&amp; status == 4"
+     ],
+     "correct": 0,
+     "generalfeedback": "readyState 4 = заявката е приключила и отговорът е готов; status е HTTP кодът. jQuery опростява това: $.ajax({...}).done(...).fail(...), $.get, $.getJSON, $.post, .load().",
+     "name": "При XMLHttpRequest кое условие означава „заявката е завършен"
+    }
+   ]
+  },
+  {
+   "category": "Web услуги и API",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Кое твърдение е вярно?",
+     "answers": [
+      "Всички web услуги са API, но не всички API са web услуги",
+      "Всички API са web услуги",
+      "Web услугите не използват HTTP",
+      "API е само за бази данни"
+     ],
+     "correct": 0,
+     "generalfeedback": "API = договор за комуникация между компоненти (напр. Windows API, JDBC). Web услугата е API, достъпен през мрежата (HTTP, REST, GraphQL, gRPC, SOAP…). Най-популярен е REST.",
+     "name": "Кое твърдение е вярно?"
+    }
+   ]
+  },
+  {
+   "category": "ASP.NET Core Web API",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Как се дефинира API контролер в ASP.NET Core?",
+     "answers": [
+      "Наследява ControllerBase и има атрибутите [ApiController] и [Route(\"api/[controller]\")]",
+      "Наследява Controller и връща само View()",
+      "Наследява ViewComponent",
+      "Няма нужда от атрибути"
+     ],
+     "correct": 0,
+     "generalfeedback": "ControllerBase няма поддръжка на изгледи (за API не е нужна). [controller] в маршрута се заменя с името на контролера без „Controller“.",
+     "name": "Как се дефинира API контролер в ASP.NET Core?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво дава [ApiController] автоматично?",
+     "answers": [
+      "Автоматичен 400 при невалиден ModelState, извеждане на източника на параметрите и ProblemDetails при грешки",
+      "Автентикация с JWT",
+      "Кеширане на всички отговори",
+      "Генериране на изгледи"
+     ],
+     "correct": 0,
+     "generalfeedback": "Също: задължително attribute routing и извеждане на multipart/form-data за [FromForm]. Поведението се променя с ConfigureApiBehaviorOptions (напр. SuppressModelStateInvalidFilter).",
+     "name": "Какво дава [ApiController] автоматично?"
+    },
+    {
+     "type": "multichoice",
+     "text": "При [ApiController] откъде се bind-ва сложен тип параметър (напр. Product product) в POST action?",
+     "answers": [
+      "От тялото на заявката ([FromBody] се подразбира)",
+      "От query string-а",
+      "От route-а",
+      "От заглавките"
+     ],
+     "correct": 0,
+     "generalfeedback": "Сложните типове → [FromBody]; простите (string, int) → [FromQuery], освен ако името не е в маршрута ([FromRoute]).",
+     "name": "При [ApiController] откъде се bind-ва сложен тип параметър ("
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво е ProblemDetails?",
+     "answers": [
+      "Стандартизиран, машинно четим формат за грешки (type, title, status, traceId)",
+      "Клас за логване в база",
+      "Страница с грешка за потребителя",
+      "Тип изключение в C#"
+     ],
+     "correct": 0,
+     "generalfeedback": "С [ApiController] return NotFound(); автоматично връща JSON ProblemDetails със status 404.",
+     "name": "Какво е ProblemDetails?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кой тип връщане е препоръчителен за API action, който може да върне или обект, или NotFound()?",
+     "answers": [
+      "ActionResult&lt;T&gt;",
+      "void",
+      "string",
+      "ViewResult"
+     ],
+     "correct": 0,
+     "generalfeedback": "ActionResult&lt;Product&gt; позволява return product; (става 200 с JSON) или return NotFound();. IActionResult също работи, но губи информацията за типа – тогава се ползва [ProducesResponseType].",
+     "name": "Кой тип връщане е препоръчителен за API action, който може д"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво описва [ProducesResponseType(404)] върху action?",
+     "answers": [
+      "Документира възможен отговор 404 (за Swagger/OpenAPI и клиентите)",
+      "Принуждава action-а винаги да връща 404",
+      "Пренасочва към страница 404",
+      "Скрива action-а"
+     ],
+     "correct": 0,
+     "generalfeedback": "Атрибутът не променя поведението – само документира възможните статус кодове и типове.",
+     "name": "Какво описва [ProducesResponseType(404)] върху action?"
+    }
+   ]
+  },
+  {
+   "category": "Front-end",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Кое е вярно за Angular?",
+     "answers": [
+      "Framework от Google за сложни SPA, написан на TypeScript, базиран на йерархия от компоненти",
+      "jQuery плъгин",
+      "Сървърна .NET библиотека",
+      "Използва контролери и $scope като AngularJS"
+     ],
+     "correct": 0,
+     "generalfeedback": "TypeScript е типизирано надмножество на JavaScript, което се компилира до JS. Angular работи с всякакъв back-end (Web API, Node.js) и поддържа PWA, мобилни (Ionic) и desktop (Electron) приложения.",
+     "name": "Кое е вярно за Angular?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кой jQuery код избира всички елементи с клас menu-item?",
+     "answers": [
+      "$('.menu-item')",
+      "$('#menu-item')",
+      "$('menu-item')",
+      "$(':menu-item')"
+     ],
+     "correct": 0,
+     "generalfeedback": "jQuery ползва CSS селектори: $('div') – таг, $('.x') – клас, $('#id') – id. Методи: .css(), .append()/.prependTo(), .remove(), .on('click', f)/.off().",
+     "name": "Кой jQuery код избира всички елементи с клас menu-item?"
+    }
+   ]
+  }
+ ]
+}

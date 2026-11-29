@@ -1,0 +1,177 @@
+{
+ "category": "ASP.NET Fundamentals/F07 – URL-и и изгледи",
+ "prefix": "F07",
+ "groups": [
+  {
+   "category": "URL-и",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "В URL-а /Books/Details/5?tab=reviews какво е tab=reviews?",
+     "answers": [
+      "Query string параметър – незадължителна допълнителна информация",
+      "Route параметър, който идентифицира ресурса",
+      "Име на action",
+      "Име на контролер"
+     ],
+     "correct": 0,
+     "generalfeedback": "/Books → контролер, /Details → action, /5 → route параметър (идентифицира ресурса, обикновено задължителен), ?tab=reviews → query string (филтриране, сортиране, страниране, табове).",
+     "name": "В URL-а /Books/Details/5?tab=reviews какво е tab=reviews?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво постига route constraint като {id:int}?",
+     "answers": [
+      "Отхвърля на ниво routing URL-и, в които id не е цяло число",
+      "Превръща id в int в изгледа",
+      "Прави id задължителен в базата",
+      "Ограничава броя заявки"
+     ],
+     "correct": 0,
+     "generalfeedback": "Constraints (int, guid, min, max…) валидират параметрите още при маршрутизацията – невалидната заявка не стига до action-а.",
+     "name": "Какво постига route constraint като {id:int}?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Защо в изгледите е по-добре да се използва asp-controller/asp-action (tag helpers) вместо твърдо зададен href?",
+     "answers": [
+      "URL-ът се генерира от routing конфигурацията и не се чупи при промяна на маршрутите",
+      "Защото href не работи в Razor",
+      "Защото tag helper-ите са по-бързи в браузъра",
+      "Защото така URL-ът се криптира"
+     ],
+     "correct": 0,
+     "generalfeedback": "Url.Action() и tag helper-ите (&lt;a asp-controller=\"Books\" asp-action=\"Details\" asp-route-id=\"5\"&gt;) генерират еднакъв URL. В изгледите се предпочитат tag helper-ите.",
+     "name": "Защо в изгледите е по-добре да се използва asp-controller/as"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кое е SEO добра практика за URL-ите?",
+     "answers": [
+      "Четими, описателни URL-и с route сегменти вместо излишни query параметри",
+      "Колкото се може повече query параметри",
+      "URL-и само с GUID-ове",
+      "Различен шаблон за всяка страница"
+     ],
+     "correct": 0,
+     "generalfeedback": "URL-ът трябва да описва какво показва страницата и маршрутите да са последователни и предвидими.",
+     "name": "Кое е SEO добра практика за URL-ите?"
+    }
+   ]
+  },
+  {
+   "category": "Намиране на изгледи и данни към изгледа",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Кога се използва return View(\"ViewName\") вместо return View()?",
+     "answers": [
+      "Когато искаш изрично друг изглед – напр. няколко actions споделят един изглед",
+      "Винаги, защото View() не работи",
+      "Само за partial изгледи",
+      "Когато изгледът е в wwwroot"
+     ],
+     "correct": 0,
+     "generalfeedback": "View() взима името на action-а. Търсенето е Views/{Controller}/{Action}.cshtml, после Views/Shared/{Action}.cshtml като резервен вариант.",
+     "name": "Кога се използва return View(\"ViewName\") вместо return View("
+    },
+    {
+     "type": "multichoice",
+     "text": "Каква е разликата между ViewData и ViewBag?",
+     "answers": [
+      "ViewData е речник и изисква cast; ViewBag е dynamic обвивка над него, без cast, но без проверка при компилация",
+      "ViewBag живее до следващата заявка, ViewData – не",
+      "ViewData е strongly-typed",
+      "Няма разлика – и двете се пазят в базата"
+     ],
+     "correct": 0,
+     "generalfeedback": "И двете са само за текущата заявка. Strongly-typed моделът (@model) е предпочитаният начин – има IntelliSense и проверка при компилация.",
+     "name": "Каква е разликата между ViewData и ViewBag?"
+    },
+    {
+     "type": "multichoice",
+     "text": "За какво е подходящ TempData?",
+     "answers": [
+      "За съобщение, което трябва да оцелее до следващата заявка – напр. „Записано успешно!“ след redirect",
+      "За данни, които трябва да се пазят завинаги",
+      "За подаване на модела към изгледа в същата заявка",
+      "За настройки на приложението"
+     ],
+     "correct": 0,
+     "generalfeedback": "TempData се пази в cookie или session и се чете веднъж в следващата заявка. Затова е идеален за PRG шаблона.",
+     "name": "За какво е подходящ TempData?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Защо изгледите трябва да работят с ViewModel, а не директно с entity класовете?",
+     "answers": [
+      "ViewModel съдържа само данните за изгледа и не свързва UI-а със слоя за данни",
+      "Защото entity класовете не могат да имат свойства",
+      "Защото ViewModel се записва автоматично в базата",
+      "Защото Razor не поддържа entity класове"
+     ],
+     "correct": 0,
+     "generalfeedback": "Обикновено един изглед има един ViewModel. Общи using-и и tag helper-и за всички изгледи се слагат в _ViewImports.cshtml.",
+     "name": "Защо изгледите трябва да работят с ViewModel, а не директно "
+    }
+   ]
+  },
+  {
+   "category": "Навигация и резултати",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Каква е разликата между ViewResult и PartialViewResult?",
+     "answers": [
+      "ViewResult връща цяла страница с layout; PartialViewResult връща фрагмент HTML без layout",
+      "PartialViewResult връща JSON",
+      "ViewResult не може да има модел",
+      "Няма разлика"
+     ],
+     "correct": 0,
+     "generalfeedback": "PartialViewResult често се ползва за AJAX и за части от страницата.",
+     "name": "Каква е разликата между ViewResult и PartialViewResult?"
+    },
+    {
+     "type": "multichoice",
+     "text": "С какво return View(model) се различава от RedirectToAction(...)?",
+     "answers": [
+      "View рендира в същата заявка и URL-ът не се сменя; RedirectToAction започва нова заявка и сменя URL-а",
+      "И двете започват нова заявка",
+      "RedirectToAction запазва въведените данни във формата",
+      "View винаги сменя URL-а"
+     ],
+     "correct": 0,
+     "generalfeedback": "При грешка във валидацията се връща същият изглед с модела (входът се запазва). При успех – redirect.",
+     "name": "С какво return View(model) се различава от RedirectToAction("
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво решава шаблонът Post-Redirect-Get (PRG)?",
+     "answers": [
+      "Предотвратява повторно изпращане на формата при презареждане на страницата",
+      "Ускорява зареждането на изгледите",
+      "Криптира данните на формата",
+      "Позволява GET заявки с тяло"
+     ],
+     "correct": 0,
+     "generalfeedback": "POST → обработка → redirect (302) → GET на новата страница. F5 презарежда само GET-а. Съобщението за успех се предава с TempData.",
+     "name": "Какво решава шаблонът Post-Redirect-Get (PRG)?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кое е вярно за JsonResult и FileResult в MVC приложение?",
+     "answers": [
+      "Може да се ползват и в MVC контролери – за AJAX и изтегляне на файлове",
+      "Работят само в Web API проекти",
+      "FileResult връща HTML",
+      "JsonResult изисква layout"
+     ],
+     "correct": 0,
+     "generalfeedback": "Контролерът определя и отговора, и навигацията: кой резултат, кой изглед, дали има redirect и какви данни отиват към следващата заявка.",
+     "name": "Кое е вярно за JsonResult и FileResult в MVC приложение?"
+    }
+   ]
+  }
+ ]
+}

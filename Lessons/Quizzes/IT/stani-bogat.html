@@ -169,20 +169,107 @@
           throw new Error(`Блок ${n}: Отговор "${origAnswer}" не отговаря на нито една опция.`);
         }
 
-        // Shuffle display order: remap option texts to new random letters
-        const shuffledOrder = [...optionOrder].sort(() => Math.random() - 0.5);
-        const shuffledOptions = {};
-        let newAnswer = origAnswer;
-        shuffledOrder.forEach((origLetter, i) => {
-          const newLetter = optionOrder[i]; // A, B, C, D in original positions
-          shuffledOptions[newLetter] = options[origLetter];
-          if (origLetter === origAnswer) newAnswer = newLetter;
-        });
-
-        questions.push({ question: questionText, options: shuffledOptions, optionOrder, answer: newAnswer });
+        questions.push(makeQuestion(
+          questionText,
+          optionOrder.map(l => options[l]),
+          optionOrder.indexOf(origAnswer)
+        ));
       });
 
       return questions;
+    }
+
+    /* Build a game question from option texts; shuffles display order
+       and assigns letters A–D. */
+    function makeQuestion(questionText, optionTexts, correctIdx, explanation = '', optionFeedback = []) {
+      const letters = ['A', 'B', 'C', 'D'];
+      const order = shuffle(optionTexts.map((_, i) => i));
+      const options = {};
+      const feedback = {};
+      let answer = 'A';
+      order.forEach((origIdx, i) => {
+        options[letters[i]] = optionTexts[origIdx];
+        if (optionFeedback[origIdx]) feedback[letters[i]] = optionFeedback[origIdx];
+        if (origIdx === correctIdx) answer = letters[i];
+      });
+      return {
+        question: questionText, options, optionOrder: letters.slice(0, optionTexts.length), answer,
+        explanation, feedback,
+      };
+    }
+
+    /* =========================================================
+       MOODLE XML PARSER
+       Takes single-answer multichoice questions with ≥ 4 answers.
+       With more than 4 answers: the correct one + 3 random wrong ones.
+       Other types (truefalse, matching, gapselect, …) are skipped,
+       since the game needs exactly 4 options.
+       ========================================================= */
+    function moodleText(el) {
+      if (!el) return '';
+      const textEl = el.querySelector(':scope > text');
+      const raw = textEl ? textEl.textContent : '';
+      const fmt = (el.getAttribute('format') || 'html').toLowerCase();
+      let txt = raw;
+      if (fmt === 'html' || fmt === 'moodle_auto_format') {
+        const html = raw.replace(/<br\s*\/?>/gi, ' ').replace(/<\/(p|div|li|h\d)>/gi, ' ');
+        txt = new DOMParser().parseFromString(html, 'text/html').body.textContent || '';
+      }
+      return txt.replace(/\s+/g, ' ').trim();
+    }
+
+    function parseMoodleXML(text) {
+      const doc = new DOMParser().parseFromString(text, 'application/xml');
+      if (doc.querySelector('parsererror'))
+        throw new Error('Невалиден Moodle XML файл (грешка при разбор на XML).');
+      if (!doc.querySelector('quiz'))
+        throw new Error('Moodle XML файлът няма елемент <quiz>.');
+
+      const questions = [];
+      doc.querySelectorAll('quiz > question[type="multichoice"]').forEach(q => {
+        const single = (q.querySelector(':scope > single')?.textContent || 'true').trim().toLowerCase();
+        if (single === 'false' || single === '0') return; // multiple correct answers
+
+        const qtextEl = q.querySelector(':scope > questiontext');
+        const rawQ = qtextEl?.querySelector(':scope > text')?.textContent || '';
+        if (/<img\b/i.test(rawQ)) return; // images are not available outside Moodle
+        const questionText = moodleText(qtextEl);
+        if (!questionText) return;
+
+        const answers = [...q.querySelectorAll(':scope > answer')]
+          .map(a => ({
+            text: moodleText(a),
+            fraction: parseFloat(a.getAttribute('fraction')) || 0,
+            feedback: moodleText(a.querySelector(':scope > feedback')),
+          }))
+          .filter(a => a.text);
+        if (answers.length < 4) return;
+
+        const best = Math.max(...answers.map(a => a.fraction));
+        if (best <= 0) return;
+        const correct = answers.filter(a => a.fraction === best);
+        if (correct.length !== 1) return;
+
+        const wrong = shuffle(answers.filter(a => a !== correct[0])).slice(0, 3);
+        const picked = [correct[0], ...wrong];
+        questions.push(makeQuestion(
+          questionText,
+          picked.map(a => a.text),
+          0,
+          moodleText(q.querySelector(':scope > generalfeedback')),
+          picked.map(a => a.feedback)
+        ));
+      });
+
+      if (questions.length === 0)
+        throw new Error('В Moodle XML файла няма подходящи въпроси (multichoice с един верен и поне 4 отговора).');
+      return questions;
+    }
+
+    /* Pick the parser by file extension / content. */
+    function parseQuizFile(text, fileName = '') {
+      const isXml = /\.xml$/i.test(fileName) || /^\s*(<\?xml|<quiz[\s>])/i.test(text.replace(/^﻿/, ''));
+      return isXml ? parseMoodleXML(text) : parseAiken(text);
     }
 
     /* =========================================================
@@ -379,6 +466,57 @@
             >
               Благодаря!
             </button>
+          </div>
+        </div>
+      );
+    }
+
+    /* =========================================================
+       HOST COMMENT (explanation after the answer)
+       ========================================================= */
+    function HostComment({ question, chosen, isCorrect, isLast, onContinue }) {
+      useEffect(() => {
+        const h = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onContinue(); } };
+        document.addEventListener('keydown', h);
+        return () => document.removeEventListener('keydown', h);
+      }, [onContinue]);
+
+      const fb = question.feedback || {};
+      const chosenFb  = fb[chosen];
+      const correctFb = !isCorrect ? fb[question.answer] : null;
+      const intro = isCorrect
+        ? 'Точно така, това е верният отговор!'
+        : `Уви, не е ${chosen}. Верният отговор е ${question.answer}: „${question.options[question.answer]}“.`;
+      const btnText = !isCorrect ? 'Към резултата' : isLast ? 'Финал!' : 'Следващ въпрос';
+
+      return (
+        <div className="fade-in flex gap-3 items-start mt-1" role="status" aria-live="polite">
+          <div className="text-4xl select-none shrink-0" aria-hidden="true">🎙️</div>
+          <div className={`flex-1 rounded-2xl rounded-tl-none border p-4 shadow-xl
+              ${isCorrect ? 'bg-green-950/60 border-green-500/40' : 'bg-red-950/50 border-red-500/40'}`}>
+            <p className="text-yellow-400 text-xs font-semibold uppercase tracking-wider mb-1">Водещият:</p>
+            <p className="text-white font-semibold leading-relaxed">{intro}</p>
+            {chosenFb && (
+              <p className="text-gray-200 mt-2 leading-relaxed italic">„{chosenFb}“</p>
+            )}
+            {correctFb && (
+              <p className="text-gray-200 mt-2 leading-relaxed">
+                <span className="text-green-400 font-semibold">За верния отговор: </span>{correctFb}
+              </p>
+            )}
+            {question.explanation && (
+              <p className="text-blue-100 mt-2 leading-relaxed">
+                <i className="fas fa-lightbulb text-yellow-400 mr-2"></i>{question.explanation}
+              </p>
+            )}
+            <div className="flex justify-end mt-3">
+              <button
+                onClick={onContinue}
+                className="bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-bold px-6 py-2.5 rounded-xl transition-colors shadow-lg shadow-yellow-500/20"
+              >
+                {btnText} <i className="fas fa-arrow-right ml-1"></i>
+              </button>
+            </div>
           </div>
         </div>
       );
@@ -597,7 +735,7 @@
             .then(r => r.text())
             .then(txt => {
               let cnt = 0;
-              try { cnt = parseAiken(txt).length; } catch {}
+              try { cnt = parseQuizFile(txt, cat.file).length; } catch {}
               setQCounts(prev => ({ ...prev, [cat.id]: cnt }));
             })
             .catch(() => setQCounts(prev => ({ ...prev, [cat.id]: 0 })));
@@ -745,41 +883,51 @@
       const currentQuestion = gameQs[currentIdx];
       const currentStep     = ladder[currentIdx];
 
+      const [host, setHost] = useState(null); // null | { chosen, isCorrect }
+
+      const proceed = useCallback((chosen) => {
+        setHost(null);
+        const isCorrect = chosen === currentQuestion.answer;
+        const newCorrect = isCorrect ? correctCount + 1 : correctCount;
+
+        if (isCorrect && currentIdx + 1 >= gameQs.length) {
+          // Last question answered correctly → won!
+          onEnd({
+            result: 'won',
+            amount: ladder[ladder.length - 1].amount,
+            correctCount: newCorrect,
+            total: gameQs.length,
+          });
+        } else if (isCorrect) {
+          setCorrect(newCorrect);
+          setCurrentIdx(i => i + 1);
+          setReveal(null);
+          setIsRevealing(false);
+        } else {
+          onEnd({
+            result: 'wrong',
+            amount: getGuaranteedAmount(ladder, currentIdx),
+            correctAnswer: currentQuestion.answer,
+            chosenAnswer: chosen,
+            correctCount,
+            total: gameQs.length,
+            level: currentIdx + 1,
+          });
+        }
+      }, [currentIdx, correctCount, currentQuestion, gameQs, ladder, onEnd]);
+
       const handleAnswer = useCallback((chosen) => {
         if (isRevealing) return;
         setReveal(chosen);
         setIsRevealing(true);
 
         setTimeout(() => {
-          const isCorrect = chosen === currentQuestion.answer;
-          const newCorrect = isCorrect ? correctCount + 1 : correctCount;
-
-          if (isCorrect && currentIdx + 1 >= gameQs.length) {
-            // Last question answered correctly → won!
-            onEnd({
-              result: 'won',
-              amount: ladder[ladder.length - 1].amount,
-              correctCount: newCorrect,
-              total: gameQs.length,
-            });
-          } else if (isCorrect) {
-            setCorrect(newCorrect);
-            setCurrentIdx(i => i + 1);
-            setReveal(null);
-            setIsRevealing(false);
-          } else {
-            onEnd({
-              result: 'wrong',
-              amount: getGuaranteedAmount(ladder, currentIdx),
-              correctAnswer: currentQuestion.answer,
-              chosenAnswer: chosen,
-              correctCount,
-              total: gameQs.length,
-              level: currentIdx + 1,
-            });
-          }
+          const q = currentQuestion;
+          const hasComment = q.explanation || q.feedback?.[chosen] || q.feedback?.[q.answer];
+          if (hasComment) setHost({ chosen, isCorrect: chosen === q.answer });
+          else proceed(chosen);
         }, 1800);
-      }, [isRevealing, currentIdx, correctCount, currentQuestion, gameQs, ladder, onEnd]);
+      }, [isRevealing, currentQuestion, proceed]);
 
       const handleQuit = () => {
         if (isRevealing) return;
@@ -842,6 +990,17 @@
                 revealAnswer={revealAnswer}
                 disabled={isRevealing}
               />
+              {host && (
+                <div className="mt-4">
+                  <HostComment
+                    question={currentQuestion}
+                    chosen={host.chosen}
+                    isCorrect={host.isCorrect}
+                    isLast={currentIdx + 1 >= gameQs.length}
+                    onContinue={() => proceed(host.chosen)}
+                  />
+                </div>
+              )}
             </div>
 
             {/* Grade ladder sidebar */}
@@ -983,7 +1142,7 @@
             if (!resp.ok)
               throw new Error(`HTTP ${resp.status}: не може да се зареди файл „${cat.file}".`);
             const txt = await resp.text();
-            all.push(...parseAiken(txt));
+            all.push(...parseQuizFile(txt, cat.file));
           }
           setQuestions(all);
           setScreen('game');

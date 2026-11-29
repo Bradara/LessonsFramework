@@ -1,0 +1,182 @@
+{
+ "category": "ASP.NET Advanced/A06 – Сигурност на уеб приложенията",
+ "prefix": "A06",
+ "groups": [
+  {
+   "category": "XSS",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какво е Cross-Site Scripting (XSS)?",
+     "answers": [
+      "Атака, при която нападателят вмъква клиентски скрипт в страница, която виждат други потребители",
+      "Атака, която вмъква SQL код в заявка към базата",
+      "Изпращане на форма от името на потребителя без негово знание",
+      "Претоварване на сървъра със заявки"
+     ],
+     "correct": 0,
+     "generalfeedback": "Пример: коментар &lt;script&gt;alert(1)&lt;/script&gt; се записва в базата и се показва на всички. Нападателят може да открадне cookies/storage и да действа от името на жертвата.",
+     "name": "Какво е Cross-Site Scripting (XSS)?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Как Razor защитава от XSS по подразбиране?",
+     "answers": [
+      "HTML-кодира всичко, изведено с @ (напр. &lt; става &amp;lt;)",
+      "Изтрива всички &lt;script&gt; тагове от базата",
+      "Блокира JavaScript в браузъра",
+      "Не защитава – трябва ръчно кодиране навсякъде"
+     ],
+     "correct": 0,
+     "generalfeedback": "Защитата се губи с @Html.Raw(...) – ползвай го само с проверено съдържание. За JS и URL контекст има JavaScriptEncoder и UrlEncoder (@inject), както и WebUtility.HtmlEncode/UrlEncode.",
+     "name": "Как Razor защитава от XSS по подразбиране?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кога е подходящ HtmlSanitizer?",
+     "answers": [
+      "Когато трябва да се позволи HTML от потребителя (напр. форматиран коментар), но да се премахнат опасните части",
+      "За шифриране на пароли",
+      "За защита от SQL injection",
+      "За CORS настройки"
+     ],
+     "correct": 0,
+     "generalfeedback": "HtmlSanitizer премахва &lt;script&gt;, on* атрибутите и javascript: URL-и, като оставя безопасния HTML.",
+     "name": "Кога е подходящ HtmlSanitizer?"
+    }
+   ]
+  },
+  {
+   "category": "SQL Injection",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Защо кодът \"SELECT * FROM user WHERE name = '\" + username + \"' AND pass='\" + password + \"'\" е опасен?",
+     "answers": [
+      "Парола ' OR '1'='1 прави условието винаги вярно и позволява вход без парола",
+      "Защото е бавен",
+      "Защото SELECT * не е позволен",
+      "Не е опасен, ако базата е SQL Server"
+     ],
+     "correct": 0,
+     "generalfeedback": "Това е SQL injection – входът става част от SQL кода. Може и да добави нови команди: '; INSERT INTO ... --",
+     "name": "Защо кодът \"SELECT * FROM user WHERE name = '\" + username + "
+    },
+    {
+     "type": "multichoice",
+     "text": "Кое е правилната защита от SQL injection?",
+     "answers": [
+      "Параметризирани заявки или LINQ/EF Core, вместо конкатенация на низове",
+      "Скриване на формата за вход",
+      "Използване на HTTPS",
+      "Проверка на дължината на паролата"
+     ],
+     "correct": 0,
+     "generalfeedback": "Също: акаунт към базата без админ права, без тайни в чист текст, минимална информация в съобщенията за грешка. EF: .Any(u =&gt; u.Username == name) вместо FromSqlRaw с конкатенация.",
+     "name": "Кое е правилната защита от SQL injection?"
+    }
+   ]
+  },
+  {
+   "category": "CSRF и Parameter tampering",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какво е Cross-Site Request Forgery (CSRF)?",
+     "answers": [
+      "Злонамерен сайт кара браузъра на влезлия потребител да изпрати заявка към друг сайт, използвайки неговите cookies",
+      "Вмъкване на скрипт в страницата",
+      "Промяна на id в URL-а за достъп до чужди данни",
+      "Подслушване на мрежата"
+     ],
+     "correct": 0,
+     "generalfeedback": "Пример: скрита форма „Вземи наградата!“, която прави POST към банката. Потребителят има права – нападателят ги използва без негово знание.",
+     "name": "Какво е Cross-Site Request Forgery (CSRF)?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Как ASP.NET Core защитава от CSRF?",
+     "answers": [
+      "Anti-forgery token: &lt;form&gt; tag helper-ът добавя скрито поле, а [ValidateAntiForgeryToken]/[AutoValidateAntiforgeryToken] го проверява",
+      "С @Html.Raw",
+      "С [AllowAnonymous]",
+      "Като забранява GET заявките"
+     ],
+     "correct": 0,
+     "generalfeedback": "Атрибутът може да е на action, контролер или глобално (options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute())). Допълнително: SameSite=Strict cookies, повторна автентикация за чувствителни действия.",
+     "name": "Как ASP.NET Core защитава от CSRF?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Потребител сменя /Examinations/Details/15 на /Examinations/Details/16 и вижда чужд преглед. Каква е уязвимостта?",
+     "answers": [
+      "Parameter tampering (липсва проверка за права до ресурса)",
+      "XSS",
+      "SQL injection",
+      "CORS грешка"
+     ],
+     "correct": 0,
+     "generalfeedback": "Защита: на сървъра провери, че ресурсът принадлежи на текущия потребител (this.User), валидирай всички параметри, не разчитай на скрити полета, шифрирай session cookies.",
+     "name": "Потребител сменя /Examinations/Details/15 на /Examinations/D"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кое НЕ е пример за parameter tampering?",
+     "answers": [
+      "Вмъкване на &lt;script&gt; в коментар",
+      "Промяна на цена в скрито поле на формата",
+      "Промяна на query string параметър",
+      "Промяна на стойност в cookie"
+     ],
+     "correct": 0,
+     "generalfeedback": "Вмъкването на скрипт е XSS. Tampering = промяна на параметрите между клиента и сървъра (query, тяло, cookies, заглавки).",
+     "name": "Кое НЕ е пример за parameter tampering?"
+    }
+   ]
+  },
+  {
+   "category": "CORS и общи",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Кои два URL-а са от един и същ origin?",
+     "answers": [
+      "https://example.com/foo.html и https://example.com/bar.html",
+      "https://example.com и http://example.com",
+      "https://example.com и https://www.example.com",
+      "https://example.com и https://example.com:9000"
+     ],
+     "correct": 0,
+     "generalfeedback": "Origin = схема + хост + порт. Различен протокол, поддомейн или порт → различен origin.",
+     "name": "Кои два URL-а са от един и същ origin?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво прави CORS?",
+     "answers": [
+      "Позволява на сървъра изрично да разреши определени cross-origin заявки, смекчавайки Same-Origin Policy",
+      "Блокира всички заявки от други домейни",
+      "Шифрира заявките",
+      "Защитава от SQL injection"
+     ],
+     "correct": 0,
+     "generalfeedback": "Браузърът праща preflight OPTIONS заявка; сървърът отговаря с Access-Control-Allow-Origin и др. В ASP.NET Core: builder.Services.AddCors(); app.UseCors(p =&gt; p.WithOrigins(\"http://example.com\")); или [EnableCors(\"Policy\")]/[DisableCors].",
+     "name": "Какво прави CORS?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Защо съобщенията за грешки в продукция трябва да съдържат минимална информация?",
+     "answers": [
+      "Подробните грешки (stack trace, SQL, пароли) дават на нападателя информация за системата",
+      "За да се зареждат по-бързо",
+      "Защото браузърът не показва дълги съобщения",
+      "Няма значение"
+     ],
+     "correct": 0,
+     "generalfeedback": "Други заплахи: Man-in-the-Middle (винаги HTTPS), DoS/brute force, недостатъчен контрол на достъпа, уязвимости в чужд софтуер (обновявай). Справка: OWASP Top 10.",
+     "name": "Защо съобщенията за грешки в продукция трябва да съдържат ми"
+    }
+   ]
+  }
+ ]
+}

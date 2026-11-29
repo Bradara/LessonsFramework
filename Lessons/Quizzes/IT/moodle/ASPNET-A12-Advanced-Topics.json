@@ -1,0 +1,182 @@
+{
+ "category": "ASP.NET Advanced/A12 – Допълнителни теми",
+ "prefix": "A12",
+ "groups": [
+  {
+   "category": "Host и логване",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какво прави WebApplication.CreateBuilder(args)?",
+     "answers": [
+      "Настройва Kestrel сървъра, конфигурацията, логването и content root – връща WebApplicationBuilder",
+      "Стартира браузъра",
+      "Създава базата данни",
+      "Компилира изгледите"
+     ],
+     "correct": 0,
+     "generalfeedback": "От .NET 6 host-ът и приложението се настройват заедно в Program.cs. builder.Build() връща WebApplication (абстракция над host-а), а app.Run() го стартира.",
+     "name": "Какво прави WebApplication.CreateBuilder(args)?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кои са трите основни компонента на логването в ASP.NET Core?",
+     "answers": [
+      "ILogger (пише съобщения), ILoggerFactory (създава logger-и), ILoggerProvider (определя къде отиват – конзола, файл…)",
+      "Console, File, Database",
+      "ILog, ILogWriter, ILogReader",
+      "Trace, Debug, Release"
+     ],
+     "correct": 0,
+     "generalfeedback": "В класа се инжектира ILogger&lt;HomeController&gt; и се вика logger.LogInformation(...), LogError(...). Минималното ниво се задава в appsettings.json: \"Logging\": { \"LogLevel\": { \"Default\": \"Warning\" } }.",
+     "name": "Кои са трите основни компонента на логването в ASP.NET Core?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кой е правилният ред на нивата на логване – от най-подробно до най-сериозно?",
+     "answers": [
+      "Trace → Debug → Information → Warning → Error → Critical",
+      "Debug → Trace → Warning → Information → Critical → Error",
+      "Information → Debug → Trace → Error → Warning → Critical",
+      "Critical → Error → Warning → Information → Debug → Trace"
+     ],
+     "correct": 0,
+     "generalfeedback": "Warning – необичайни събития; Error – грешки, които не могат да се обработят; Critical – сривове, изискващи незабавна намеса. При ниво Warning се записват само Warning, Error и Critical.",
+     "name": "Кой е правилният ред на нивата на логване – от най-подробно "
+    }
+   ]
+  },
+  {
+   "category": "Кеширане",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "За какви данни кешът е най-полезен?",
+     "answers": [
+      "За данни, които се четат често, а се променят рядко",
+      "За данни, които се променят при всяка заявка",
+      "За пароли",
+      "За данни, които никога не се четат"
+     ],
+     "correct": 0,
+     "generalfeedback": "Кешът пази копие, което се взима много по-бързо от оригиналния източник (базата).",
+     "name": "За какви данни кешът е най-полезен?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Каква е разликата между IMemoryCache и IDistributedCache?",
+     "answers": [
+      "IMemoryCache е в паметта на един сървър; IDistributedCache се споделя между няколко сървъра (SQL Server, Redis)",
+      "IDistributedCache е по-бърз, защото е локален",
+      "IMemoryCache може да пази само string",
+      "Няма разлика"
+     ],
+     "correct": 0,
+     "generalfeedback": "builder.Services.AddMemoryCache(); после cache.TryGetValue(key, out v) / cache.Set(key, v, options). SlidingExpiration – срокът се подновява при всеки достъп.",
+     "name": "Каква е разликата между IMemoryCache и IDistributedCache?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво прави &lt;cache expires-after=\"TimeSpan.FromSeconds(120)\"&gt;...&lt;/cache&gt; в Razor?",
+     "answers": [
+      "Кешира рендираното съдържание вътре в тага за 120 секунди",
+      "Изтрива кеша след 120 секунди от стартирането",
+      "Забранява кеширането на страницата",
+      "Кешира цялата база"
+     ],
+     "correct": 0,
+     "generalfeedback": "Cache Tag Helper поддържа expires-on, expires-after, expires-sliding, enabled. HTTP response caching е друго: AddResponseCaching() + UseResponseCaching() и [ResponseCache(Duration = 30)] (заглавка Cache-Control).",
+     "name": "Какво прави <cache expires-after=\"TimeSpan.FromSeconds(120)\""
+    }
+   ]
+  },
+  {
+   "category": "Session и TempData",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Кое е вярно за Session в ASP.NET Core?",
+     "answers": [
+      "Всеки клиент има уникален Session ID, данните се пазят в кеш и са временни – приложението трябва да работи и без тях",
+      "Сесията се пази завинаги в базата",
+      "Сесията е включена по подразбиране без конфигурация",
+      "В сесията могат да се пазят директно обекти без сериализация"
+     ],
+     "correct": 0,
+     "generalfeedback": "Конфигурация: AddDistributedMemoryCache() + AddSession(o =&gt; { o.IdleTimeout = ...; o.Cookie.HttpOnly = true; }) и app.UseSession() (преди MVC). Стойностите са byte[]/string – сложните обекти се сериализират (напр. JSON с extension методи Set&lt;T&gt;/Get&lt;T&gt;).",
+     "name": "Кое е вярно за Session в ASP.NET Core?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво правят TempData.Keep() и TempData.Peek()?",
+     "answers": [
+      "Позволяват да се прочете стойността, без тя да се изтрие след заявката",
+      "Изтриват стойността веднага",
+      "Шифрират TempData",
+      "Пренасочват към друга страница"
+     ],
+     "correct": 0,
+     "generalfeedback": "TempData пази данни, докато не бъдат прочетени – идеален за PRG. Провайдърът по подразбиране е базиран на cookies; може да се смени на session с AddSessionStateTempDataProvider().",
+     "name": "Какво правят TempData.Keep() и TempData.Peek()?"
+    }
+   ]
+  },
+  {
+   "category": "Производителност, SEO, GDPR",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Кой е първият съвет за подобряване на производителността?",
+     "answers": [
+      "Измерване (Application Insights, профайлър), откриване на най-бавния компонент и започване от него",
+      "Пренаписване на цялото приложение",
+      "Добавяне на повече JavaScript",
+      "Изключване на HTTPS"
+     ],
+     "correct": 0,
+     "generalfeedback": "Други: компресия на отговорите (AddResponseCompression/UseResponseCompression), по-малко HTTP заявки (спрайтове), HTTP/2, минифициране, CSS в &lt;head&gt;, JS накрая, кеширане, CDN.",
+     "name": "Кой е първият съвет за подобряване на производителността?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Къде е препоръчително да се зареждат CSS и JavaScript файловете?",
+     "answers": [
+      "CSS в &lt;head&gt; (първо), JavaScript в края на &lt;body&gt; (последно)",
+      "И двете в края на &lt;body&gt;",
+      "JavaScript в &lt;head&gt;, CSS накрая",
+      "Няма значение"
+     ],
+     "correct": 0,
+     "generalfeedback": "Страницата трябва да се рендира възможно най-бързо: стиловете са нужни веднага, а JS обикновено не е нужен за първото рендиране.",
+     "name": "Къде е препоръчително да се зареждат CSS и JavaScript файлов"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кое помага за SEO?",
+     "answers": [
+      "Уникално съдържание, смислени URL-и, уникални title и description с ключови думи, бърз и обходим (crawlable) сайт",
+      "Еднакъв title на всички страници",
+      "Повече query параметри в URL-а",
+      "Скриване на съдържанието с JavaScript"
+     ],
+     "correct": 0,
+     "generalfeedback": "Външни връзки от надеждни сайтове също повишават позицията.",
+     "name": "Кое помага за SEO?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кое право според GDPR позволява на потребителя да поиска изтриване на личните му данни?",
+     "answers": [
+      "Правото на изтриване (right to erasure)",
+      "Правото на преносимост",
+      "Правото на достъп",
+      "Правото на информираност"
+     ],
+     "correct": 0,
+     "generalfeedback": "GDPR (регламент на ЕС): право на информираност, достъп, корекция, изтриване, ограничаване на обработването, преносимост, възражение и права при автоматизирани решения/профилиране. ASP.NET Core има API за част от изискванията (напр. cookie consent).",
+     "name": "Кое право според GDPR позволява на потребителя да поиска изт"
+    }
+   ]
+  }
+ ]
+}

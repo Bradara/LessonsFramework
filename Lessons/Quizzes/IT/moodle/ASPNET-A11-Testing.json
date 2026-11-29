@@ -1,0 +1,195 @@
+{
+ "category": "ASP.NET Advanced/A11 – Тестване",
+ "prefix": "A11",
+ "groups": [
+  {
+   "category": "Нива и подходи",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Каква е разликата между unit и integration тест?",
+     "answers": [
+      "Unit тестът проверява един компонент изолирано; integration тестът – взаимодействието между няколко компонента",
+      "Unit тестовете се пишат от клиента",
+      "Integration тестът проверява само UI-а",
+      "Няма разлика"
+     ],
+     "correct": 0,
+     "generalfeedback": "Нива: unit → component → integration → system/end-to-end. Други: regression (поправен бъг да не се върне), acceptance (отговаря ли на изискванията на клиента), load/stress, security.",
+     "name": "Каква е разликата между unit и integration тест?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво е regression тестване?",
+     "answers": [
+      "Проверка, че поправен бъг или работеща функционалност не се е счупила отново след промени",
+      "Тестване под голямо натоварване",
+      "Тестване от клиента преди приемане",
+      "Тестване на сигурността"
+     ],
+     "correct": 0,
+     "generalfeedback": "Load/stress тестовете проверяват границите на системата; acceptance тестовете се правят от QA/клиента.",
+     "name": "Какво е regression тестване?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кое е вярно за Test-Driven Development (test-first)?",
+     "answers": [
+      "Тестовете се пишат преди кода – по-добро покритие на граничните случаи, но начално забавяне",
+      "Тестовете се пишат след като кодът е пуснат в продукция",
+      "Не изисква тестове",
+      "Винаги е по-бърз от code-first"
+     ],
+     "correct": 0,
+     "generalfeedback": "Code-first е гъвкав и бърз, но тестовете се пишат „по кода“ и пропускат случаи.",
+     "name": "Кое е вярно за Test-Driven Development (test-first)?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво означава шаблонът AAA в тестовете?",
+     "answers": [
+      "Arrange (подготви) → Act (изпълни) → Assert (провери)",
+      "Add → Assign → Accept",
+      "Authorize → Authenticate → Audit",
+      "Async → Await → Assert"
+     ],
+     "correct": 0,
+     "generalfeedback": "Пример: Arrange: var nums = new[] {3, 5}; Act: var sum = Sum(nums); Assert: Assert.AreEqual(8, sum);",
+     "name": "Какво означава шаблонът AAA в тестовете?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Трябва ли да тестваме вградената логика на ASP.NET Core (напр. routing-а)?",
+     "answers": [
+      "Не – тя вече е тествана от екипа на framework-а; тестваме собствената си функционалност",
+      "Да, винаги първо framework-а",
+      "Само ако използваме Linux",
+      "Да, защото framework-ът няма тестове"
+     ],
+     "correct": 0,
+     "generalfeedback": "Тестват се контролерите, услугите и собствените компоненти – не вграденото поведение.",
+     "name": "Трябва ли да тестваме вградената логика на ASP.NET Core (нап"
+    }
+   ]
+  },
+  {
+   "category": "NUnit",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Кои атрибути маркират тестов клас и тестов метод в NUnit?",
+     "answers": [
+      "[TestFixture] за класа и [Test] за метода",
+      "[TestClass] и [TestMethod]",
+      "[Fact] и [Theory]",
+      "[Controller] и [Action]"
+     ],
+     "correct": 0,
+     "generalfeedback": "[TestClass]/[TestMethod] са от MSTest, [Fact]/[Theory] – от xUnit. В NUnit [TestFixture] е по избор.",
+     "name": "Кои атрибути маркират тестов клас и тестов метод в NUnit?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кога се изпълнява метод с атрибут [SetUp]?",
+     "answers": [
+      "Преди всеки тест в класа",
+      "Веднъж преди всички тестове",
+      "След всеки тест",
+      "Само при грешка"
+     ],
+     "correct": 0,
+     "generalfeedback": "[OneTimeSetUp] – веднъж преди всички; [TearDown] – след всеки тест; [OneTimeTearDown] – веднъж след всички.",
+     "name": "Кога се изпълнява метод с атрибут [SetUp]?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво прави Assert.That(number, Is.InRange(80, 100))?",
+     "answers": [
+      "Проверява, че числото е между 80 и 100 (включително)",
+      "Задава стойност на number",
+      "Генерира случайно число",
+      "Връща true/false, без да проваля теста"
+     ],
+     "correct": 0,
+     "generalfeedback": "Други: Assert.AreEqual(expected, actual), Assert.That(s, Does.Contain(\"x\")), Assert.IsEmpty(...). Последният параметър може да е съобщение, което помага при диагностиката.",
+     "name": "Какво прави Assert.That(number, Is.InRange(80, 100))?"
+    }
+   ]
+  },
+  {
+   "category": "Mocking и In-memory база",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Защо се използва mocking в unit тестовете?",
+     "answers": [
+      "За да се замени външна зависимост (база, услуга) с фалшив обект и тестваният компонент да е изолиран",
+      "За да се ускори продукционният код",
+      "За да се тества UI-ът в браузъра",
+      "За да се генерират данни в истинската база"
+     ],
+     "correct": 0,
+     "generalfeedback": "Mock-овете обикновено имплементират интерфейс – затова DI и интерфейсите правят кода тестируем.",
+     "name": "Защо се използва mocking в unit тестовете?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво прави кодът mock.Setup(p =&gt; p.GetDecision(100)).Returns(\"Declined\") с библиотеката Moq?",
+     "answers": [
+      "Настройва фалшивата услуга да върне \"Declined\" при извикване с 100",
+      "Извиква истинската услуга",
+      "Проверява дали методът е извикан",
+      "Хвърля изключение"
+     ],
+     "correct": 0,
+     "generalfeedback": "new Mock&lt;ICreditDecisionService&gt;() създава mock; .Object е фалшивият обект, който се подава на тествания клас; mock.VerifyAll() проверява, че настроените извиквания са станали.",
+     "name": "Какво прави кодът mock.Setup(p => p.GetDecision(100)).Return"
+    },
+    {
+     "type": "multichoice",
+     "text": "Защо при тестване на услуги с база се използва In-Memory Database?",
+     "answers": [
+      "За да не се натоварва и замърсява истинската база – тестовата база се създава и унищожава при всяко пускане",
+      "Защото е по-бърза в продукция",
+      "Защото не изисква DbContext",
+      "За да се споделят данни между потребителите"
+     ],
+     "correct": 0,
+     "generalfeedback": "Пакет Microsoft.EntityFrameworkCore.InMemory: new DbContextOptionsBuilder&lt;AppDbContext&gt;().UseInMemoryDatabase(\"TestDb\").Options. Данните се добавят в [SetUp].",
+     "name": "Защо при тестване на услуги с база се използва In-Memory Dat"
+    }
+   ]
+  },
+  {
+   "category": "Integration, Selenium",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какво предоставя ASP.NET Core за integration тестове?",
+     "answers": [
+      "Вграден web host и in-memory тестов сървър, към който тестът праща HTTP заявки",
+      "Само mock на DbContext",
+      "Автоматично генериране на UI",
+      "Нищо – трябва реален сървър в интернет"
+     ],
+     "correct": 0,
+     "generalfeedback": "Последователност: конфигурира се хостът → създава се клиент → [Arrange] заявка → [Act] клиентът я изпраща → [Assert] проверка на отговора (напр. статус 200).",
+     "name": "Какво предоставя ASP.NET Core за integration тестове?"
+    },
+    {
+     "type": "multichoice",
+     "text": "За какво служи Selenium?",
+     "answers": [
+      "Автоматизира браузър за тестове на уеб приложения (напр. SPA, end-to-end)",
+      "За unit тестове на услуги",
+      "За mocking",
+      "За миграции на базата"
+     ],
+     "correct": 0,
+     "generalfeedback": "Selenium WebDriver „кара“ браузъра. В .NET: пакетите Selenium.WebDriver и Selenium.Support, плюс драйвер за браузъра (напр. ChromeDriver). MyTested.AspNetCore.Mvc е fluent библиотека за тестване на контролери, маршрути и др.",
+     "name": "За какво служи Selenium?"
+    }
+   ]
+  }
+ ]
+}

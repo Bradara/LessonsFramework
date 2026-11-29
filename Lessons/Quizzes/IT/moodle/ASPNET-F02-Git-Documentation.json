@@ -1,0 +1,190 @@
+{
+ "category": "ASP.NET Fundamentals/F02 – Git и документация",
+ "prefix": "F02",
+ "groups": [
+  {
+   "category": "Git основи",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Каква е разликата между Git и GitHub?",
+     "answers": [
+      "Git е система за контрол на версиите; GitHub е платформа за хостване на Git хранилища",
+      "Това са две имена на едно и също нещо",
+      "GitHub е локален инструмент, а Git – уеб сайт",
+      "Git работи само в екип, GitHub – само за един човек"
+     ],
+     "correct": 0,
+     "generalfeedback": "Git работи локално и следи промените в кода. GitHub пази отдалечено (remote) копие и добавя екипна работа, Pull Request-и и портфолио.",
+     "name": "Каква е разликата между Git и GitHub?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Къде Git пази цялата история на хранилището?",
+     "answers": [
+      "В скритата папка .git в корена на проекта",
+      "В файла .gitignore",
+      "В README.md",
+      "Само в GitHub"
+     ],
+     "correct": 0,
+     "generalfeedback": "Хранилището е обикновена папка със скрита .git вътре – „мозъкът“ с обектната база (историята). Работната директория е файловете, които виждаш и редактираш.",
+     "name": "Къде Git пази цялата история на хранилището?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кой е правилният ред на работния процес в Git?",
+     "answers": [
+      "Working Directory → Staging Area (git add) → Local Repo (git commit) → Remote (git push)",
+      "Staging Area → Working Directory → Remote → Local Repo",
+      "Local Repo → Working Directory → Staging Area → Remote",
+      "Working Directory → Remote (git push) → Staging Area → Local Repo"
+     ],
+     "correct": 0,
+     "generalfeedback": "Промени файла → git add го слага в „чакалнята“ (index) → git commit записва снимка в локалната история → git push я качва в GitHub.",
+     "name": "Кой е правилният ред на работния процес в Git?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво представлява commit в Git?",
+     "answers": [
+      "Снимка (snapshot) на целия проект с автор, време, съобщение, SHA-1 хеш и връзка към предишния commit",
+      "Само списък с променените редове, без метаданни",
+      "Копие на проекта, качено в GitHub",
+      "Временен файл, който се трие след push"
+     ],
+     "correct": 0,
+     "generalfeedback": "Commit-ът пази състоянието на проекта. Има уникален 40-символен SHA-1 идентификатор и parent референция, която образува веригата на историята (git log).",
+     "name": "Какво представлява commit в Git?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кое съобщение на commit е най-добро?",
+     "answers": [
+      "\"Fix validation in Create action\"",
+      "\"fix bug\"",
+      "\"update\"",
+      "\"stuff and changes\""
+     ],
+     "correct": 0,
+     "generalfeedback": "Добрите съобщения казват какво и защо е променено, така че историята да е търсима. \"update\", \"fix bug\", \"stuff\" не казват нищо.",
+     "name": "Кое съобщение на commit е най-добро?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво е „атомарен“ commit?",
+     "answers": [
+      "Commit, който съдържа една логическа промяна или функционалност",
+      "Commit, който съдържа цялата работа за деня",
+      "Commit без съобщение",
+      "Commit, направен директно в GitHub"
+     ],
+     "correct": 0,
+     "generalfeedback": "Тестът с „и“: ако в съобщението има „и“ („Fix header CSS and update database schema“), значи трябва да са два commit-а.",
+     "name": "Какво е „атомарен“ commit?"
+    }
+   ]
+  },
+  {
+   "category": "GitHub и .gitignore",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Кое НЕ трябва да се качва в хранилището на ASP.NET проект (трябва да е в .gitignore)?",
+     "answers": [
+      "Папките bin/ и obj/ и файловете с тайни (secrets.json)",
+      "Папката Controllers/",
+      "Файлът .sln",
+      "README.md"
+     ],
+     "correct": 0,
+     "generalfeedback": ".gitignore изключва компилирания код (bin, obj), настройките на IDE (.vs, .vscode, .user), пакетите (node_modules) и чувствителните данни (пароли, connection strings с тайни).",
+     "name": "Кое НЕ трябва да се качва в хранилището на ASP.NET проект (т"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво е правилото преди git push?",
+     "answers": [
+      "Първо git pull – изтегли и слей промените на другите, после push",
+      "Винаги се прави git push --force",
+      "Първо се трие локалното хранилище",
+      "Не е нужно нищо – push винаги слива автоматично"
+     ],
+     "correct": 0,
+     "generalfeedback": "„Pull before you push“ намалява конфликтите при сливане. pull = fetch + merge на последните промени от remote; push качва локалните commit-и.",
+     "name": "Какво е правилото преди git push?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Каква е ролята на клона main?",
+     "answers": [
+      "Официалното, стабилно състояние на приложението – кодът там трябва да се компилира и да минава тестовете",
+      "Клон за експерименти, който често е счупен",
+      "Временен клон, който се трие след всеки merge",
+      "Клон, в който се пазят само документите"
+     ],
+     "correct": 0,
+     "generalfeedback": "В екип main обикновено е protected: не се push-ва директно в него, а промените влизат през Pull Request с code review.",
+     "name": "Каква е ролята на клона main?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Защо един-единствен „final commit“ в проект за оценяване е лош знак?",
+     "answers": [
+      "Не показва как е развит проектът и как авторът разбива задачите",
+      "Защото GitHub не приема единични commit-и",
+      "Защото README.md се изтрива",
+      "Защото няма как да се клонира"
+     ],
+     "correct": 0,
+     "generalfeedback": "Историята от commit-и е твоето CV – показва процес, дисциплина и последователност. Проверяващите гледат commit log-а.",
+     "name": "Защо един-единствен „final commit“ в проект за оценяване е л"
+    }
+   ]
+  },
+  {
+   "category": "Документация",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Кой файл е „входната врата“ на хранилището и се показва автоматично в GitHub?",
+     "answers": [
+      "README.md",
+      ".gitignore",
+      "appsettings.json",
+      "Program.cs"
+     ],
+     "correct": 0,
+     "generalfeedback": "README.md се пише на Markdown и отговаря на въпросите: какво прави приложението, как се стартира, какви технологии ползва.",
+     "name": "Кой файл е „входната врата“ на хранилището и се показва авто"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кои команди обикновено са в инструкциите за стартиране на ASP.NET проект в README?",
+     "answers": [
+      "dotnet restore, dotnet ef database update, dotnet run",
+      "git init, git add, git commit",
+      "npm install, npm start",
+      "dotnet new, dotnet pack"
+     ],
+     "correct": 0,
+     "generalfeedback": "Изисквания (.NET SDK версия, база данни) → настройка на connection string в appsettings.json → миграции (dotnet ef database update) → dotnet run. Златното правило: съотборник клонира и стартира за минути.",
+     "name": "Кои команди обикновено са в инструкциите за стартиране на AS"
+    },
+    {
+     "type": "multichoice",
+     "text": "Каква е разликата между коментарите в кода и документацията?",
+     "answers": [
+      "Коментарите обясняват неочевидна логика за програмистите в кода; документацията обяснява защо съществува проектът и как се използва",
+      "Няма разлика",
+      "Документацията се пише само вътре в методите",
+      "Коментарите заменят README.md"
+     ],
+     "correct": 0,
+     "generalfeedback": "Кодът казва „как“, документацията – „защо“ и „как да се ползва“. Коментар се слага при сложен Regex, LINQ заявка и т.н.",
+     "name": "Каква е разликата между коментарите в кода и документацията?"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "category": "ASP.NET Fundamentals/F05 – Razor изгледи и layouts",
+ "prefix": "F05",
+ "groups": [
+  {
+   "category": "Изгледи и Razor",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какво НЕ трябва да съдържа един View в MVC?",
+     "answers": [
+      "Бизнес логика и достъп до базата данни",
+      "HTML разметка",
+      "Извеждане на свойства на модела с @Model",
+      "Условно показване с @if"
+     ],
+     "correct": 0,
+     "generalfeedback": "Изгледът е презентационният слой (.cshtml = C# + HTML, рендира се от Razor view engine). Логиката е в контролерите и услугите.",
+     "name": "Какво НЕ трябва да съдържа един View в MVC?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво прави директивата @model ProductViewModel в началото на изгледа?",
+     "answers": [
+      "Прави изгледа strongly-typed – @Model е от тип ProductViewModel (IntelliSense и проверка при компилация)",
+      "Създава нов обект ProductViewModel",
+      "Зарежда модела от базата",
+      "Задава layout-а на страницата"
+     ],
+     "correct": 0,
+     "generalfeedback": "@model (малко m) декларира типа; @Model (голямо M) е самият обект, подаден от контролера.",
+     "name": "Какво прави директивата @model ProductViewModel в началото н"
+    },
+    {
+     "type": "multichoice",
+     "text": "Къде търси MVC изгледа при return View() от action Details на ProductsController?",
+     "answers": [
+      "Views/Products/Details.cshtml, после Views/Shared/Details.cshtml",
+      "wwwroot/Details.html",
+      "Views/Details/Products.cshtml",
+      "Само в Views/Shared"
+     ],
+     "correct": 0,
+     "generalfeedback": "Convention over configuration: Views/[Controller]/[Action].cshtml, след това Views/Shared/[Action].cshtml.",
+     "name": "Къде търси MVC изгледа при return View() от action Details н"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кой Razor код показва изображение само ако има адрес?",
+     "answers": [
+      "@if (!string.IsNullOrEmpty(Model.ImageUrl)) { &lt;img src=\"@Model.ImageUrl\" /&gt; }",
+      "&lt;img src=\"Model.ImageUrl\" /&gt;",
+      "@{ return Model.ImageUrl; }",
+      "&lt;if test=\"Model.ImageUrl\"&gt;&lt;img /&gt;&lt;/if&gt;"
+     ],
+     "correct": 0,
+     "generalfeedback": "@ превключва от HTML към C#. Условното рендиране предпазва от счупени изображения – изгледът решава какво да покаже.",
+     "name": "Кой Razor код показва изображение само ако има адрес?"
+    }
+   ]
+  },
+  {
+   "category": "Layouts и секции",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какво прави @RenderBody() в _Layout.cshtml?",
+     "answers": [
+      "Маркира мястото, където се вмъква съдържанието на конкретния изглед",
+      "Рендира всички partial изгледи",
+      "Зарежда JavaScript файловете",
+      "Изпраща тялото на HTTP заявката"
+     ],
+     "correct": 0,
+     "generalfeedback": "Layout-ът е общата „обвивка“ (html, head, навигация, скриптове). @RenderBody() е задължителният placeholder за страницата.",
+     "name": "Какво прави @RenderBody() в _Layout.cshtml?"
+    },
+    {
+     "type": "multichoice",
+     "text": "За какво служи _ViewStart.cshtml?",
+     "answers": [
+      "Изпълнява се преди всеки изглед и обикновено задава layout-а по подразбиране",
+      "Стартира приложението вместо Program.cs",
+      "Съдържа стиловете на сайта",
+      "Използва се само за грешките"
+     ],
+     "correct": 0,
+     "generalfeedback": "Благодарение на него не повтаряш Layout = \"_Layout\"; във всеки изглед. Partial изгледите не изпълняват _ViewStart.",
+     "name": "За какво служи _ViewStart.cshtml?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Как изгледът добавя скрипт само за себе си в секцията Scripts на layout-а?",
+     "answers": [
+      "@section Scripts { &lt;script src=\"...\"&gt;&lt;/script&gt; }",
+      "@RenderSection(\"Scripts\") в изгледа",
+      "&lt;partial name=\"Scripts\" /&gt;",
+      "@Scripts.Render() в контролера"
+     ],
+     "correct": 0,
+     "generalfeedback": "В layout-а е @RenderSection(\"Scripts\", required: false), а в изгледа – @section Scripts { ... }.",
+     "name": "Как изгледът добавя скрипт само за себе си в секцията Script"
+    },
+    {
+     "type": "multichoice",
+     "text": "Какво се случва, ако layout-ът има @RenderSection(\"Footer\", required: true), а изгледът не дефинира секцията?",
+     "answers": [
+      "Хвърля се грешка при рендиране",
+      "Секцията просто не се показва",
+      "Показва се празен footer",
+      "Използва се footer-ът от друг изглед"
+     ],
+     "correct": 0,
+     "generalfeedback": "Секциите са задължителни по подразбиране. За специфичен за страницата JavaScript се ползва required: false.",
+     "name": "Какво се случва, ако layout-ът има @RenderSection(\"Footer\", "
+    }
+   ]
+  },
+  {
+   "category": "Partial изгледи и добри практики",
+   "questions": [
+    {
+     "type": "multichoice",
+     "text": "Какво е partial изглед?",
+     "answers": [
+      "Изглед, рендиран вътре в друг изглед – за многократно използваеми UI компоненти",
+      "Изглед, който показва само част от модела",
+      "Изглед без HTML",
+      "Изглед, който винаги наследява layout-а"
+     ],
+     "correct": 0,
+     "generalfeedback": "Partial изгледите обикновено започват с _ (напр. _ProductCard.cshtml), не изпълняват _ViewStart и нямат layout. Примери: навигация, login статус, карта на продукт в списък.",
+     "name": "Какво е partial изглед?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кой е препоръчителният синтаксис за вмъкване на partial изглед?",
+     "answers": [
+      "&lt;partial name=\"_ProductCard\" model=\"productItem\" /&gt;",
+      "@RenderBody(\"_ProductCard\")",
+      "@section _ProductCard { }",
+      "@include \"_ProductCard.cshtml\""
+     ],
+     "correct": 0,
+     "generalfeedback": "Partial Tag Helper-ът е предпочитаният начин. Алтернатива е HTML helper-ът @await Html.PartialAsync(\"_ProductCard\", productItem).",
+     "name": "Кой е препоръчителният синтаксис за вмъкване на partial изгл"
+    },
+    {
+     "type": "multichoice",
+     "text": "Кое е добра практика за изгледите?",
+     "answers": [
+      "Strongly-typed изгледи с ViewModel и разбиване на сложните изгледи на partial-и",
+      "Широко използване на ViewBag вместо модел",
+      "Заявки към базата директно от изгледа",
+      "Един огромен изглед за всички страници"
+     ],
+     "correct": 0,
+     "generalfeedback": "Добре: @model ViewModel, само презентация, partial-и. Лошо: бизнес логика, заявки към базата, прекален ViewBag/ViewData, монолитни изгледи.",
+     "name": "Кое е добра практика за изгледите?"
+    },
+    {
+     "type": "multichoice",
+     "text": "Къде се слага partial изглед, ползван от много контролери?",
+     "answers": [
+      "Във Views/Shared",
+      "Във wwwroot",
+      "В папката на един от контролерите",
+      "В Program.cs"
+     ],
+     "correct": 0,
+     "generalfeedback": "Views/Shared е за глобални partial-и, layouts и страници за грешки. Partial, ползван само от един контролер, стои в неговата папка. Имената са описателни (_CommentForm, не _Form).",
+     "name": "Къде се слага partial изглед, ползван от много контролери?"
+    }
+   ]
+  }
+ ]
+}
