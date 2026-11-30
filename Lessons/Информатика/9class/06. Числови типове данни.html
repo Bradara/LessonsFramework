@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Числови типове данни - Образователен Портал</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="../../../libs/font-awesome/all.min.css">
+
+    <!-- markmap-embed (интерактивна мисловна карта, вградена по-долу в <script type="text/markdown" id="mindmap-src"> - пан/зуум + клик за разширяване на клонове) -->
+    <link rel="stylesheet" href="../../../libs/markmap-embed.css">
+
+    <style>
+        :root {
+            --bg: #F6F7FB;
+            --surface: #FFFFFF;
+            --ink: #1B2230;
+            --muted: #55627A;
+            --line: #DAE0EA;
+            --cell: #E9EEF5;
+            --accent: #764ba2;
+            --accent-soft: #EFE9F8;
+            --teal: #1D8073;
+            --teal-soft: #D6EFEB;
+            --red: #C23B4B;
+            --red-soft: #F8DDE0;
+            --code-bg: #1B2230;
+            --code-fg: #E4E9F2;
+            --code-kw: #F0B254;
+            --code-str: #9FD68A;
+            --code-num: #F5A877;
+            --code-com: #8C98AC;
+            --on-fill: #1B2230;
+            --b1: #F0B254; --b2: #5CC2B3; --b3: #9DB9EC; --b4: #F08F99;
+            --b5: #A9D691; --b6: #C3AEEA; --b7: #F5A877; --b8: #B7C2D2;
+            --f-code: "Cascadia Mono", Consolas, "Fira Code", "Courier New", monospace;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 2rem;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            overflow: clip;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .header-content { position: relative; z-index: 1; }
+        .header h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); line-height: 1.2; }
+        .header p { font-size: 1.1rem; font-weight: 300; opacity: 0.95; }
+        .hero-types { margin-top: 1.6rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+        .hero-types span { display: grid; justify-items: center; padding: 6px 12px; border-radius: 10px; background: rgba(255,255,255,.16); font-family: var(--f-code); font-size: 17px; font-weight: 600; line-height: 1.25; }
+        .hero-types span i { font-style: normal; font-size: 11px; font-weight: 400; opacity: .85; }
+        .hero-types span.real { background: rgba(255,255,255,.92); color: #4c3a8f; }
+
+        .content { padding: 3rem 2.5rem; }
+
+        /* Меню за превключване между активностите */
+        .activity-menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 2.5rem; }
+        .menu-btn {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            padding: 0.9rem 1.8rem;
+            border: 2px solid #e2e8f0; border-radius: 12px;
+            background: white; color: #555;
+            font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 600;
+            cursor: pointer; transition: all 0.25s ease;
+        }
+        .menu-btn:hover { border-color: #764ba2; color: #764ba2; }
+        .menu-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: transparent; color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; animation: slideIn 0.4s ease-out; }
+
+        .footer { background: #f8f9fa; padding: 2rem; text-align: center; color: #777; font-size: 0.9rem; }
+
+        /* ---------- Съдържание на урока ---------- */
+        h2, h3 { margin: 0; line-height: 1.25; }
+        h2 { font-size: 1.5rem; font-weight: 700; color: #4c3a8f; }
+        h3 { font-size: 1.15rem; font-weight: 600; }
+        code, .mono { font-family: var(--f-code); }
+        button { font: inherit; color: inherit; }
+        :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+        .sec-head { display: grid; gap: 8px; margin-bottom: 26px; max-width: 760px; }
+        .sec-head p { color: var(--muted); }
+
+        /* map */
+        .map-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+        .map { position: relative; }
+        .map svg.links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+        .map-grid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 18px; }
+        .node { position: relative; display: grid; gap: 4px; align-content: center; min-height: 108px; padding: 14px 16px; border-radius: 16px; border: 2px solid transparent; background: var(--surface); box-shadow: 0 2px 10px rgba(27,34,48,.12); text-align: left; cursor: pointer; transition: transform .15s, border-color .15s; }
+        .node:hover { transform: translateY(-2px); }
+        .node .dot { width: 14px; height: 14px; border-radius: 50%; }
+        .node strong { font-weight: 600; font-size: 16px; line-height: 1.25; }
+        .node small { font-size: 13px; color: var(--muted); line-height: 1.3; }
+        .node[aria-pressed="true"] { border-color: var(--accent); }
+        .center { display: grid; place-items: center; text-align: center; min-height: 108px; border-radius: 50%; aspect-ratio: 1; max-width: 170px; width: 100%; justify-self: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; padding: 16px; }
+        .center strong { font-size: 18px; line-height: 1.15; }
+        .center span { font-family: var(--f-code); font-size: 12px; opacity: .85; }
+        .detail { position: sticky; top: 16px; display: grid; gap: 16px; padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 4px 18px rgba(0,0,0,.08); min-width: 0; }
+        .detail .chip { justify-self: start; padding: 4px 12px; border-radius: 999px; color: var(--on-fill); font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+        .detail ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+        .detail li::marker { color: var(--accent); }
+        .detail code, .why code, .note code { background: #eef0fb; color: #4c3a8f; padding: .05rem .35rem; border-radius: 5px; font-size: .9em; }
+        pre.code { margin: 0; padding: 16px 18px; border-radius: 12px; background: var(--code-bg); color: var(--code-fg); font-family: var(--f-code); font-size: 14px; line-height: 1.6; overflow-x: auto; }
+        .k { color: var(--code-kw); } .s { color: var(--code-str); } .c { color: var(--code-com); } .n { color: var(--code-num); }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; border: 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; font-weight: 600; font-size: .95rem; cursor: pointer; justify-self: start; transition: transform .15s, box-shadow .15s; }
+        .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(102,126,234,.4); }
+        .mindmap-wrapper { border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.15); padding: 1rem; background: #fafafa; }
+        .mindmap-hint { margin: 0 0 .75rem; font-size: .85rem; color: #666; }
+        .mindmap-hint i { color: #764ba2; }
+
+        /* таблица с диапазоните */
+        .rtable { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .rtable th, .rtable td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+        .rtable th { font-size: 12px; color: var(--muted); font-weight: 700; }
+        .rtable td:first-child { font-family: var(--f-code); font-weight: 700; color: #4c3a8f; }
+        .rtable td.num { font-family: var(--f-code); font-variant-numeric: tabular-nums; word-break: break-all; }
+        .table-scroll { overflow-x: auto; }
+        .note { padding: 10px 14px; border-radius: 10px; background: #fffbea; border-left: 4px solid #E8A33D; font-size: .92rem; }
+
+        /* lab */
+        .lab { display: grid; gap: 20px; padding: 24px; border-radius: 20px; background: #fafafa; box-shadow: 0 4px 18px rgba(0,0,0,.1); }
+        .lab-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+        .field { display: grid; gap: 6px; }
+        .field label, .lbl { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .03em; }
+        input[type="text"], input[type="number"], select { width: 100%; padding: 10px 14px; border-radius: 10px; border: 2px solid var(--line); background: #fff; color: var(--ink); font-family: var(--f-code); font-size: 17px; }
+        input:focus, select:focus { border-color: var(--accent); outline: none; }
+        .ops { display: flex; flex-wrap: wrap; gap: 8px; }
+        .ops button { padding: 8px 14px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s; }
+        .ops button:hover { border-color: var(--accent); }
+        .ops button[aria-pressed="true"] { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; border-color: transparent; }
+        .ops.small button { padding: 5px 11px; font-size: 13px; font-family: var(--f-code); font-weight: 400; }
+        .params { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: end; }
+        .params .wide { grid-column: 1 / -1; }
+        .out { display: grid; gap: 14px; align-content: start; padding: 20px; border-radius: 16px; background: #fff; border: 2px solid #e5e1f7; min-width: 0; }
+        .out .expr { margin: 0; font-family: var(--f-code); font-size: 14px; padding: 10px 14px; border-radius: 10px; background: var(--code-bg); color: var(--code-fg); overflow-x: auto; white-space: pre; line-height: 1.55; }
+        .out .val { font-family: var(--f-code); font-size: 24px; font-weight: 600; word-break: break-all; line-height: 1.3; }
+        .out .val.err { font-size: 18px; color: var(--red); }
+        .out .why { color: var(--muted); font-size: .95rem; }
+        .console { margin: 0; padding: 12px 16px; border-radius: 10px; background: #0c0c0c; color: #CCCCCC; font-family: var(--f-code); font-size: 15px; line-height: 1.55; overflow-x: auto; white-space: pre; }
+        .console .hot { color: #F5A877; font-weight: 700; }
+        .console .bad { color: #F08F99; font-weight: 700; }
+        .console .in { color: #9FD68A; }
+        .kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; align-items: baseline; }
+        .kv dt { font-size: 13px; font-weight: 700; color: var(--muted); }
+        .kv dd { font-family: var(--f-code); font-size: 15px; word-break: break-all; }
+        .kv dd.big { font-size: 20px; font-weight: 600; }
+        .kv dd.bad { color: var(--red); font-weight: 600; }
+        .kv dd.ok { color: var(--teal); font-weight: 600; }
+        .bits { display: flex; flex-wrap: wrap; gap: 3px; }
+        .bits b { display: grid; place-items: center; width: 22px; height: 28px; border-radius: 5px; background: var(--cell); font-family: var(--f-code); font-size: 14px; }
+        .bits b.one { background: var(--accent); color: #fff; }
+        .bits b.sign { box-shadow: inset 0 0 0 2px var(--red); }
+        .bits b.gap { width: 6px; background: transparent; }
+        .hint { font-size: 14px; color: var(--muted); }
+
+        /* quiz */
+        .score { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 18px; margin-bottom: 20px; border-radius: 14px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; box-shadow: 0 4px 15px rgba(102,126,234,.35); }
+        .score .bar { flex: 1 1 200px; height: 10px; border-radius: 999px; background: rgba(255,255,255,.25); overflow: hidden; }
+        .score .bar span { display: block; height: 100%; width: 0; background: #fff; transition: width .3s; }
+        .score strong { font-family: var(--f-code); font-variant-numeric: tabular-nums; }
+        .score .btn { background: #fff; color: #4c3a8f; padding: 8px 14px; }
+        .qs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+        .q { display: grid; gap: 12px; align-content: start; padding: 20px; border-radius: 16px; background: #fafafa; border: 2px solid #e5e1f7; min-width: 0; }
+        .q .qn { font-family: var(--f-code); font-size: 13px; font-weight: 600; color: var(--accent); }
+        .q .prompt { font-weight: 700; font-size: 1.05rem; line-height: 1.4; }
+        .q pre.code { font-size: 13.5px; }
+        .opts { display: grid; gap: 8px; }
+        .opt { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; text-align: left; cursor: pointer; transition: all .2s; }
+        .opt:hover:not(:disabled) { border-color: var(--accent); background: #faf8ff; }
+        .opt:disabled { cursor: default; }
+        .opt .l { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--cell); font-weight: 700; font-size: 14px; }
+        .opt .t { font-family: var(--f-code); font-size: 14px; word-break: break-word; }
+        .opt.right { border-color: var(--teal); background: var(--teal-soft); }
+        .opt.right .l { background: var(--teal); color: #FFFFFF; }
+        .opt.wrong { border-color: var(--red); background: var(--red-soft); }
+        .opt.wrong .l { background: var(--red); color: #FFFFFF; }
+        .fb { display: grid; gap: 8px; padding: 12px 14px; border-radius: 10px; font-size: 15px; }
+        .fb.ok { background: var(--teal-soft); }
+        .fb.no { background: var(--red-soft); }
+        .fb .btn { padding: 7px 12px; font-size: 13px; }
+        .final { margin-top: 20px; padding: 20px 24px; border-radius: 16px; background: #fffbea; border-left: 5px solid #E8A33D; font-weight: 600; font-size: 1.05rem; }
+
+        @media (max-width: 900px) {
+            .map-layout, .lab-row, .qs { grid-template-columns: minmax(0, 1fr); }
+            .detail { position: static; }
+        }
+        @media (max-width: 768px) {
+            body { padding: 1rem; }
+            .header h1 { font-size: 2rem; }
+            .header p { font-size: 1rem; }
+            .content { padding: 2rem 1.2rem; }
+            .menu-btn { padding: 0.75rem 1.1rem; font-size: 0.9rem; }
+        }
+        @media (max-width: 640px) {
+            .map svg.links { display: none; }
+            .map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .center { grid-column: 1 / -1; order: -1; max-width: 140px; }
+            .node { min-height: 92px; }
+            .lab, .detail { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-calculator"></i> Числови типове данни</h1>
+                <p>Информатика - 9 клас</p>
+                <div class="hero-types" aria-hidden="true">
+                    <span>byte<i>1 байт</i></span>
+                    <span>short<i>2 байта</i></span>
+                    <span>int<i>4 байта</i></span>
+                    <span>long<i>8 байта</i></span>
+                    <span class="real">float<i>4 байта</i></span>
+                    <span class="real">double<i>8 байта</i></span>
+                    <span class="real">decimal<i>16 байта</i></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <div class="activity-menu">
+                <button class="menu-btn active" data-tab="lesson" onclick="showTab('lesson')">
+                    <i class="fas fa-book-open"></i> Урок
+                </button>
+                <button class="menu-btn" data-tab="mindmap" onclick="showTab('mindmap')">
+                    <i class="fas fa-diagram-project"></i> Мисловна карта
+                </button>
+                <button class="menu-btn" data-tab="lab" onclick="showTab('lab')">
+                    <i class="fas fa-flask"></i> Лаборатория
+                </button>
+                <button class="menu-btn" data-tab="quiz" onclick="showTab('quiz')">
+                    <i class="fas fa-circle-question"></i> Тест
+                </button>
+            </div>
+
+            <!-- Урок -->
+            <div id="panel-lesson" class="tab-panel active">
+                <div class="sec-head">
+                    <h2>Урок: цели и дробни числа в C#</h2>
+                    <p>Избери тема от картата, за да видиш правилата и пример с код. Бутонът под примера отваря същия случай в лабораторията.</p>
+                </div>
+                <div class="map-layout">
+                    <div class="map" id="map">
+                        <svg class="links" id="links" aria-hidden="true"></svg>
+                        <div class="map-grid" id="mapGrid"></div>
+                    </div>
+                    <aside class="detail" id="detail" aria-live="polite"></aside>
+                </div>
+            </div>
+
+            <!-- Мисловна карта (интерактивна; изходният mermaid mindmap е в <script id="mindmap-src"> по-долу, рендира се чрез markmap-embed) -->
+            <div id="panel-mindmap" class="tab-panel">
+                <div class="mindmap-wrapper">
+                    <p class="mindmap-hint"><i class="fas fa-circle-info"></i> Кликни върху възел, за да разгънеш/свиеш клона му. Плъзгай за преместване, скрол/бутоните долу вдясно за мащаб.</p>
+                    <div class="markmap-host">
+                        <svg id="mindmap-svg"></svg>
+                        <div class="markmap-toolbar-host"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Лаборатория -->
+            <div id="panel-lab" class="tab-panel">
+                <div class="sec-head">
+                    <h2>Лаборатория</h2>
+                    <p>Избери опит, промени стойностите и виж какво би направил C#. Резултатите се изчисляват по правилата на съвременния .NET.</p>
+                </div>
+                <div class="lab">
+                    <div class="ops" id="ops" role="group" aria-label="Опит"></div>
+                    <div class="lab-row">
+                        <div class="field" style="gap:14px">
+                            <p class="lbl" id="opTitle"></p>
+                            <div class="params" id="params"></div>
+                            <p class="hint" id="opHint"></p>
+                        </div>
+                        <div class="out" id="out" aria-live="polite"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Тест -->
+            <div id="panel-quiz" class="tab-panel">
+                <div class="sec-head">
+                    <h2>Тест: провери се</h2>
+                    <p><span id="qCount">16</span> въпроса. Щракни върху отговор, за да видиш дали е верен и защо. Някои въпроси имат бутон, който отваря примера в лабораторията.</p>
+                </div>
+                <div class="score" id="score">
+                    <span>Отговорени <strong id="answered">0</strong> от <strong id="total">16</strong></span>
+                    <span>Верни <strong id="correct">0</strong></span>
+                    <div class="bar" aria-hidden="true"><span id="barFill"></span></div>
+                    <button class="btn" type="button" id="resetQuiz">Започни отначало</button>
+                </div>
+                <div class="qs" id="qs"></div>
+                <p class="final" id="final" hidden></p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2026 Образователен Портал | Създадено с ❤️ за ученето</p>
+            <p style="margin-top:.4rem;font-size:.85rem">По презентацията „Числови типове данни – работа с цели и дробни числа“.</p>
+        </div>
+    </div>
+
+    <!-- Изходен код на мисловната карта (mermaid mindmap) - вграден, за да е урокът в един файл -->
+    <script type="text/markdown" id="mindmap-src">
+```mermaid
+mindmap
+  root((Числови типове данни))
+    Целочислени типове
+      Със знак
+        sbyte – 8 бита, -128 … 127
+        short – 16 бита, -32 768 … 32 767
+        int – 32 бита, около ±2,1 милиарда
+        long – 64 бита, около ±9,2·10^18
+      Без знак
+        byte – 8 бита, 0 … 255
+        ushort – 16 бита, 0 … 65 535
+        uint – 32 бита, 0 … 4 294 967 295
+        ulong – 64 бита, 0 … 2^64 - 1
+      Избор на тип според мерната единица
+    Деклариране и инициализация
+      byte age;
+      int a, b, c;
+      От литерал – age = 25;
+      От друга променлива – a = b;
+      От клавиатурата – int.Parse
+    Препълване
+      Всеки тип има минимум и максимум
+      byte 255 + 1 става 0
+      Няма съобщение за грешка
+      Решение – по-голям тип, например long
+    Литерали
+      Шестнадесетични – 0xFE е 254
+      Наставка U – uint или ulong
+      Наставка L – long
+      Реалните литерали са double
+      Наставка f – float
+      Наставка m – decimal
+      Експоненциален запис – 1e+34, 20e-3
+    Операции
+      + - * / %
+      Приоритет – * / % преди + -
+      Целочислено деление – 31 / 7 е 4
+      Остатък – 31 % 7 е 3
+      Деление с плаваща запетая – 10 / 4.0 е 2.5
+      10 / 0.0 е безкрайност, 0 / 0.0 е NaN
+      Цяло число / 0 – DivideByZeroException
+    Низ и число
+      int.Parse – от низ към число
+      ToString – от число към низ
+      Грешен формат – FormatException
+    Реални типове
+      С плаваща запетая
+        float – 32 бита, 7-8 цифри
+        double – 64 бита, 15-16 цифри
+      С фиксирана запетая
+        decimal – 128 бита, 28-29 цифри
+        За финансови изчисления
+    Закръгляне
+      Math.Round – към най-близкото цяло
+      Math.Round с брой знаци
+      Math.Ceiling – нагоре
+      Math.Floor – надолу
+      Форматиране – {0:f2}
+    Аномалии
+      0.1 + 0.2 не е точно 0.3
+      Загуба на точност при големи числа
+      Не сравнявай реални числа с ==
+      decimal почти няма грешки
+```
+    </script>
+
+    <script>
+        // Случаен фон на страницата от папка backgrounds/
+        (function () {
+            const backgrounds = [
+                '../../../backgrounds/IT.jpg',
+                '../../../backgrounds/Informatics.jpg',
+                '../../../backgrounds/Lessons.jpg',
+                '../../../backgrounds/Malta.jpg',
+                '../../../backgrounds/Modul1.jpg',
+                '../../../backgrounds/Modul2.jpg',
+                '../../../backgrounds/Modul2.png',
+                '../../../backgrounds/Modul3.jpg',
+                '../../../backgrounds/Modul4.jpg',
+                '../../../backgrounds/Other.jpg',
+                '../../../backgrounds/Start.jpg'
+            ];
+            const pick = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+            document.body.style.backgroundImage =
+                `linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.45)), url('${pick}')`;
+        })();
+
+        // Превключване между табовете. Връзките на картата в "Урок" се прерисуват
+        // автоматично (ResizeObserver), когато панелът стане видим.
+        const mindmapInitialized = { mindmap: false };
+
+        function showTab(name) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('panel-' + name).classList.add('active');
+            document.querySelector(`.menu-btn[data-tab="${name}"]`).classList.add('active');
+
+            // markmap измерва размера при инициализация, затова панелът първо става
+            // видим (класът "active"), и чак тогава се рисува; веднъж не се пресъздава.
+            if (name === 'mindmap' && !mindmapInitialized.mindmap) {
+                mindmapInitialized.mindmap = true;
+                // markmap-embed.js чете .md чрез fetch() - подаваме вградения текст като data: URL
+                const mindmapSource = document.getElementById('mindmap-src').textContent;
+                renderMermaidMindmap('mindmap-svg', 'data:text/markdown;charset=utf-8,' + encodeURIComponent(mindmapSource));
+            }
+            window.dispatchEvent(new Event('resize'));
+        }
+    </script>
+    <script src="../../../libs/markmap-embed.js"></script>
+
+    <script>
+(function () {
+  "use strict";
+
+  /* ---------- helpers ---------- */
+  const $ = (id) => document.getElementById(id);
+  const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const KW = /^(sbyte|byte|short|ushort|int|uint|long|ulong|float|double|decimal|char|bool|string|const|new|var|for|true|false)$/;
+
+  function highlight(code) {
+    const re = /(\/\/[^\n]*)|("(?:\\.|[^"\\\n])*")|(0[xX][0-9A-Fa-f]+[uUlL]{0,2}|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?[fFdDmMuUlL]{0,2})|([A-Za-z_]\w*)/g;
+    let out = "", last = 0, m;
+    while ((m = re.exec(code)) !== null) {
+      out += esc(code.slice(last, m.index));
+      if (m[1]) out += '<span class="c">' + esc(m[1]) + "</span>";
+      else if (m[2]) out += '<span class="s">' + esc(m[2]) + "</span>";
+      else if (m[3]) out += '<span class="n">' + esc(m[3]) + "</span>";
+      else out += KW.test(m[4]) ? '<span class="k">' + esc(m[4]) + "</span>" : esc(m[4]);
+      last = re.lastIndex;
+    }
+    return out + esc(code.slice(last));
+  }
+  const groupDigits = (s) => s.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
+  /* ---------- числови правила на C# (pure) ---------- */
+  const INT_TYPES = {
+    sbyte:  { bits: 8,  signed: true },
+    byte:   { bits: 8,  signed: false },
+    short:  { bits: 16, signed: true },
+    ushort: { bits: 16, signed: false },
+    int:    { bits: 32, signed: true },
+    uint:   { bits: 32, signed: false },
+    long:   { bits: 64, signed: true },
+    ulong:  { bits: 64, signed: false }
+  };
+  Object.keys(INT_TYPES).forEach((k) => {
+    const t = INT_TYPES[k], B = BigInt(t.bits);
+    t.name = k;
+    t.min = t.signed ? -(1n << (B - 1n)) : 0n;
+    t.max = t.signed ? (1n << (B - 1n)) - 1n : (1n << B) - 1n;
+    t.bytes = t.bits / 8;
+  });
+
+  // стойността, която остава след препълване (последните N бита)
+  function wrap(v, t) {
+    const m = 1n << BigInt(t.bits);
+    let r = ((v % m) + m) % m;
+    if (t.signed && r > t.max) r -= m;
+    return r;
+  }
+  const fits = (v, t) => v >= t.min && v <= t.max;
+
+  // Как Console.WriteLine печата double/float в .NET Core 3.0+ (най-краткият запис,
+  // от който числото се възстановява; експоненциален при степен >= 15 (double) / 7 (float) или < -4, т.е. 0.0001 → 0.0001, 0.00001 → 1E-05)
+  function fmtReal(x, isFloat) {
+    if (Number.isNaN(x)) return "NaN";
+    if (x === Infinity) return "∞";
+    if (x === -Infinity) return "-∞";
+    if (x === 0) return Object.is(x, -0) ? "-0" : "0";
+    let e;
+    if (isFloat) {
+      let p = 1;
+      while (p < 9 && Math.fround(Number(x.toPrecision(p))) !== x) p++;
+      e = x.toExponential(p - 1);
+    } else {
+      e = x.toExponential();
+    }
+    const m = e.match(/^(-?)(\d)(?:\.(\d+))?e([+-]\d+)$/);
+    const sign = m[1], digits = m[2] + (m[3] || ""), exp = Number(m[4]);
+    const limit = isFloat ? 7 : 15;
+    if (exp >= limit || exp < -4) {
+      const mant = digits[0] + (digits.length > 1 ? "." + digits.slice(1) : "");
+      return sign + mant + "E" + (exp < 0 ? "-" : "+") + String(Math.abs(exp)).padStart(2, "0");
+    }
+    let s;
+    if (exp >= 0) {
+      const intPart = digits.slice(0, exp + 1).padEnd(exp + 1, "0");
+      const frac = digits.slice(exp + 1);
+      s = intPart + (frac ? "." + frac : "");
+    } else {
+      s = "0." + "0".repeat(-exp - 1) + digits;
+    }
+    return sign + s;
+  }
+  const fmtD = (x) => fmtReal(x, false);
+  const fmtF = (x) => fmtReal(Math.fround(x), true);
+
+  // точната стойност, която реално стои в паметта (до 40 значещи цифри)
+  function exactish(x) {
+    if (!Number.isFinite(x) || x === 0) return fmtD(x);
+    const s = x.toPrecision(40);
+    if (/e/.test(s)) return s.replace(/\.?0+e/, "e");
+    return s.indexOf(".") >= 0 ? s.replace(/0+$/, "").replace(/\.$/, "") : s;
+  }
+
+  // Math.Round по подразбиране: „банково“ закръгляне – при точно .5 към четното
+  function roundEven(x) {
+    if (!Number.isFinite(x)) return x;
+    const f = Math.floor(x), d = x - f;
+    if (d > 0.5) return f + 1;
+    if (d < 0.5) return f;
+    return f % 2 === 0 ? f : f + 1;
+  }
+  function roundAway(x) {
+    if (!Number.isFinite(x)) return x;
+    const t = Math.trunc(x), frac = x - t;
+    return Math.abs(frac) >= 0.5 ? t + Math.sign(frac) : t;
+  }
+  function roundDigits(x, n) {
+    if (!Number.isFinite(x)) return x;
+    if (Math.abs(x) >= 1e16) return x;
+    const p = Math.pow(10, n);
+    return roundEven(x * p) / p;
+  }
+
+  // разчита реално число, написано с точка или запетая
+  function readReal(text) {
+    const t = String(text).trim().replace(",", ".");
+    if (!/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(t)) return { err: true };
+    return { v: Number(t), txt: t };
+  }
+  function readInt(text) {
+    const t = String(text).trim();
+    if (!/^[+-]?\d+$/.test(t)) return { err: true };
+    return { v: BigInt(t) };
+  }
+
+  // какъв тип и каква стойност има един литерал в C#
+  function literal(textIn) {
+    const text = String(textIn).trim();
+    let m = text.match(/^(0[xX][0-9A-Fa-f]+|\d+)([uU][lL]?|[lL][uU]?)?$/);
+    if (m) {
+      const v = BigInt(m[1].toLowerCase().startsWith("0x") ? "0x" + m[1].slice(2) : m[1]);
+      const suf = (m[2] || "").toLowerCase();
+      let cands = ["int", "uint", "long", "ulong"];
+      if (suf === "u") cands = ["uint", "ulong"];
+      else if (suf === "l") cands = ["long", "ulong"];
+      else if (suf) cands = ["ulong"];
+      const type = cands.find((n) => fits(v, INT_TYPES[n]));
+      if (!type) return { err: "Грешка при компилация CS1021: целочислената константа е твърде голяма – не се побира дори в ulong." };
+      return { kind: "int", type, v, hex: m[1].toLowerCase().startsWith("0x"), suf, lowerL: /l/.test(m[2] || "") };
+    }
+    m = text.match(/^(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?([fFdDmM])?$/);
+    if (m && (m[1].indexOf(".") >= 0 || m[2] || m[3])) {
+      const suf = (m[3] || "").toLowerCase();
+      const num = Number(m[1] + (m[2] || ""));
+      if (m[1].endsWith(".")) return { err: "Грешка при компилация: след десетичната точка трябва да има цифра (пиши 12.0, а не 12.)." };
+      if (suf === "f") {
+        const f = Math.fround(num);
+        if (!Number.isFinite(f)) return { err: "Грешка при компилация CS0594: стойността е извън обхвата на float (до ±3.4·10^38)." };
+        return { kind: "real", type: "float", v: f };
+      }
+      if (suf === "m") {
+        if (Math.abs(num) > 7.9228162514264337593543950335e28) return { err: "Грешка при компилация CS0594: стойността е извън обхвата на decimal (до ±7.9·10^28)." };
+        return { kind: "real", type: "decimal", v: num, txt: decText(m[1], m[2]) };
+      }
+      if (!Number.isFinite(num)) return { err: "Грешка при компилация CS0594: стойността е извън обхвата на double (до ±1.7·10^308)." };
+      return { kind: "real", type: "double", v: num };
+    }
+    return { err: "Това не е числов литерал. Примери: 254, 0xFE, 12345678U, 9876543L, 12.563, 12.563f, 12.563m, 1e+34, 20e-3." };
+  }
+  // как decimal се отпечатва (decimal пази и нулите в края: 12.50m → 12.50)
+  function decText(mant, expPart) {
+    let [ip, fp = ""] = mant.split(".");
+    let exp = expPart ? Number(expPart.slice(1)) : 0;
+    while (exp > 0) { ip += fp[0] || "0"; fp = fp.slice(1); exp--; }
+    while (exp < 0) { fp = (ip.slice(-1) || "0") + fp; ip = ip.slice(0, -1); exp++; }
+    ip = ip.replace(/^0+(?=\d)/, "") || "0";
+    if (fp.length > 28) fp = fp.slice(0, 28);
+    return ip + (fp ? "." + fp : "");
+  }
+
+  // точен сбор step × n за decimal (с цели числа BigInt)
+  function decTimes(stepTxt, n) {
+    const [ip, fp = ""] = stepTxt.replace(/^\+/, "").split(".");
+    const neg = ip.startsWith("-");
+    const scaled = BigInt((neg ? ip.slice(1) : ip) + fp) * BigInt(n);
+    let s = scaled.toString().padStart(fp.length + 1, "0");
+    let r = fp.length ? s.slice(0, s.length - fp.length) + "." + s.slice(s.length - fp.length) : s;
+    return (neg && scaled !== 0n ? "-" : "") + r;
+  }
+
+  window.__NUM = { wrap, fmtD, fmtF, roundEven, roundAway, roundDigits, literal, decTimes, INT_TYPES };
+
+  /* ---------- карта на урока ---------- */
+  const rangeTable = '<div class="table-scroll"><table class="rtable"><thead><tr><th>Тип</th><th>Бита</th><th>Минимум</th><th>Максимум</th></tr></thead><tbody>' +
+    Object.values(INT_TYPES).map((t) => "<tr><td>" + t.name + "</td><td>" + t.bits + (t.signed ? " ±" : "") + '</td><td class="num">' + groupDigits(t.min.toString()) + '</td><td class="num">' + groupDigits(t.max.toString()) + "</td></tr>").join("") +
+    "</tbody></table></div>";
+
+  const BR = [
+    { id: "int", t: "Целочислени типове", sub: "8 типа: със и без знак", col: "--b1",
+      pts: ["Пазят <b>цели числа</b> и имат точно определен <b>диапазон</b> (минимум и максимум).", "Типовете <b>със знак</b> (<code>sbyte</code>, <code>short</code>, <code>int</code>, <code>long</code>) пазят и отрицателни числа: от −2<sup>n−1</sup> до 2<sup>n−1</sup>−1.", "Типовете <b>без знак</b> (<code>byte</code>, <code>ushort</code>, <code>uint</code>, <code>ulong</code>) пазят само 0 и положителни: от 0 до 2<sup>n</sup>−1.", "Най-често се използва <code>int</code>. Избираме тип според това колко голямо може да стане числото."],
+      extra: rangeTable,
+      code: String.raw`byte centuries = 20;        // малко число (до 255)
+ushort years = 2000;        // до 65 535
+uint days = 730484;         // до около 4,3 милиарда
+ulong hours = 17531616;     // до около 18,4·10^18
+Console.WriteLine("{0} centuries = {1} years = {2} days = {3} hours.",
+    centuries, years, days, hours);`,
+      lab: { op: "overflow", type: "byte", v: "200", k: 0 } },
+    { id: "decl", t: "Деклариране и Parse", sub: "стойност от литерал, променлива, клавиатура", col: "--b2",
+      pts: ["Декларирането заделя място с размера на типа: <code>byte age;</code>", "Могат да се декларират няколко променливи наведнъж: <code>int a, b, c;</code>", "Стойност се дава от <b>литерал</b>, от <b>друга променлива</b> или от <b>клавиатурата</b> чрез <code>int.Parse(Console.ReadLine())</code>.", "<code>int.Parse(\"123\")</code> превръща низ в число, а <code>number.ToString()</code> – число в низ.", "Ако низът не е число (например <code>\"123a\"</code>), програмата спира с <code>FormatException</code>. Ако е твърде голямо за типа (<code>byte.Parse(\"300\")</code>) – с <code>OverflowException</code>."],
+      code: String.raw`byte age;
+int firstNum, secNum, thirdNum;
+age = 25;                                  // от литерал
+secNum = 7;
+firstNum = secNum;                         // от друга променлива
+thirdNum = int.Parse(Console.ReadLine());  // от клавиатурата
+
+string text = "123";
+int textToNumber = int.Parse(text);
+textToNumber++;                            // 124
+string numberToText = 15385.ToString();
+Console.WriteLine(numberToText.Length);    // 5`,
+      lab: { op: "literal", lit: "25" } },
+    { id: "over", t: "Препълване", sub: "255 + 1 = 0 при byte", col: "--b4",
+      pts: ["Когато стойността надхвърли максимума на типа, тя <b>„превърта“</b> от другия край на диапазона.", "Програмата <b>не спира</b> и не дава съобщение – просто продължава с грешна стойност.", "При <code>byte</code>: 255 + 1 = 0. При <code>int</code>: 2 147 483 647 + 1 = −2 147 483 648.", "Пазят се само последните N бита на резултата – останалите „падат“ извън клетката.", "Решение: избери по-голям тип (например <code>long</code> вместо <code>int</code>)."],
+      code: String.raw`byte counter = 253;
+Console.WriteLine(counter);   // 253
+counter++;                    // увеличаваме с 1
+Console.WriteLine(counter);   // 254
+counter++;
+Console.WriteLine(counter);   // 255
+counter++;
+Console.WriteLine(counter);   // 0  ← препълване!`,
+      lab: { op: "overflow", type: "byte", v: "253", k: 3 } },
+    { id: "lit", t: "Литерали", sub: "0xFE, 12U, 9L, 2.5f, 2.5m, 1e+34", col: "--b5",
+      pts: ["<b>Литерал</b> е стойност, записана направо в кода.", "Цял литерал без наставка е <code>int</code> (ако не се побира – <code>uint</code>, <code>long</code>, <code>ulong</code>).", "<code>0x</code> / <code>0X</code> – шестнадесетичен запис: <code>0xFE</code> е 254.", "Наставка <code>U</code> – <code>uint</code>/<code>ulong</code>; наставка <code>L</code> – <code>long</code> (пиши главно L, малкото l прилича на 1).", "Дробен литерал без наставка е <code>double</code>. За <code>float</code> е нужно <code>f</code>, за <code>decimal</code> – <code>m</code>.", "<b>Експоненциален запис</b>: <code>1e+34</code> = 10<sup>34</sup>, <code>20e-3</code> = 0.02."],
+      code: String.raw`int counter = 0xFE;          // 254
+uint big = 12345678U;
+long huge = 9876543L;
+float a = 12.563f;           // без f – грешка при компилация
+double b = 12.563;           // реалните литерали са double
+decimal c = 12.563m;
+double d = 1e+34;
+Console.WriteLine(d);        // 1E+34
+Console.WriteLine(20e-3);    // 0.02`,
+      lab: { op: "literal", lit: "0xFE" } },
+    { id: "ops", t: "Операции и деление", sub: "+ − * / %, 10 / 4 = 2", col: "--b3",
+      pts: ["Аритметични операции: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>. Приоритет: първо <code>* / %</code>, после <code>+ -</code>.", "Ако двете страни са цели числа, <code>/</code> е <b>целочислено деление</b> – дробната част се отрязва: <code>31 / 7</code> е 4.", "<code>%</code> дава остатъка: <code>31 % 7</code> е 3, защото 31 = 4·7 + 3.", "Ако поне едната страна е реално число, делението е реално: <code>10 / 4.0</code> е 2.5.", "Цяло число / 0 → <code>DivideByZeroException</code>. Реално число / 0.0 → безкрайност (∞), а <code>0 / 0.0</code> → <code>NaN</code> (не е число)."],
+      code: String.raw`int a = 31, b = 7;           // 31 = 4*7 + 3
+Console.WriteLine(a / b);     // 4
+Console.WriteLine(a % b);     // 3
+Console.WriteLine(10 / 4);    // 2   (целочислено)
+Console.WriteLine(10 / 4.0);  // 2.5 (реално)
+Console.WriteLine(10 / 0.0);  // ∞
+Console.WriteLine(0 / 0.0);   // NaN
+Console.WriteLine(8 % 2.5);   // 0.5 (3*2.5 + 0.5 = 8)
+int d = 0;
+Console.WriteLine(10 / d);    // DivideByZeroException`,
+      lab: { op: "div", a: "10", ta: "int", b: "4", tb: "int", o: "/" } },
+    { id: "real", t: "Реални типове", sub: "float, double, decimal", col: "--b6",
+      pts: ["<b>С плаваща запетая</b> (стандарт IEEE 754): <code>float</code> – 32 бита, точност 7–8 цифри; <code>double</code> – 64 бита, точност 15–16 цифри.", "<b>С фиксирана запетая</b>: <code>decimal</code> – 128 бита, точност 28–29 цифри. Използва се за <b>пари</b> и финансови изчисления.", "Диапазони: <code>float</code> до ±3.4·10<sup>38</sup>, <code>double</code> до ±1.7·10<sup>308</sup>, <code>decimal</code> до ±7.9·10<sup>28</sup>.", "Стойности по подразбиране: <code>0.0F</code>, <code>0.0D</code>, <code>0.0M</code>.", "<code>(int)</code> превръща реално число в цяло, като <b>отрязва</b> дробната част: <code>(int)36524.22</code> е 36524."],
+      code: String.raw`float floatPI = 3.141592653589793238f;
+double doublePI = 3.141592653589793238;
+decimal money = 1234566.4567m;
+Console.WriteLine(floatPI);   // 3.1415927
+Console.WriteLine(doublePI);  // 3.141592653589793
+
+double r = double.Parse(Console.ReadLine());
+int days = (int)(100 * 365.2422);   // 36524`,
+      note: "В по-старите версии (.NET Framework) се отпечатват до 15 цифри, затова там ще видиш 3.141593 и 3.14159265358979. На компютър с български настройки десетичният знак е <b>запетая</b>: Console.WriteLine(2.5) печата 2,5, а double.Parse очаква \"2,5\".",
+      lab: { op: "precision", x: "3.141592653589793238" } },
+    { id: "round", t: "Закръгляне", sub: "Round, Ceiling, Floor, {0:f2}", col: "--b7",
+      pts: ["<code>Math.Round(x)</code> – към най-близкото цяло число.", "<code>Math.Round(x, 3)</code> – до 3 знака след десетичната точка.", "<code>Math.Ceiling(x)</code> – <b>нагоре</b>; <code>Math.Floor(x)</code> – <b>надолу</b> (внимавай с отрицателните: <code>Math.Floor(-2.5)</code> е −3).", "Внимание: при точно <b>.5</b> C# закръглява <b>към четното</b> („банково“ закръгляне): <code>Math.Round(2.5)</code> е 2, а <code>Math.Round(3.5)</code> е 4. За училищното правило: <code>Math.Round(2.5, MidpointRounding.AwayFromZero)</code> е 3.", "За отпечатване с точно N знака: <code>Console.WriteLine(\"{0:f12}\", x)</code>."],
+      code: String.raw`double a = 2.3455;
+Console.WriteLine(Math.Round(a));      // 2
+Console.WriteLine(Math.Round(a, 3));   // 2.346
+Console.WriteLine(Math.Ceiling(a));    // 3
+Console.WriteLine(Math.Floor(a));      // 2
+Console.WriteLine(Math.Round(2.5));    // 2  (към четното!)
+
+double r = double.Parse(Console.ReadLine());
+Console.WriteLine("{0:f12}", Math.PI * r * r);   // 2.5 → 19.634954084936`,
+      lab: { op: "round", x: "2.3455", n: 3 } },
+    { id: "anom", t: "Аномалии", sub: "0.1 + 0.2 ≠ 0.3", col: "--b8",
+      pts: ["Числата с плаваща запетая се пазят в <b>двоична</b> система. Много десетични дроби (0.1, 0.33) там нямат точен запис и се пазят <b>приблизително</b>.", "Затова сборове „почти“ съвпадат: <code>0.1 + 0.2 == 0.3</code> е <code>false</code>.", "При много големи числа малките събираеми се губят: <code>1e16 + 1</code> е пак <code>1E+16</code>.", "Грешката се <b>натрупва</b> при много операции: 10 000 × 0.0001 не дава точно 1.", "Реални числа не се сравняват с <code>==</code>, а с допуск: <code>Math.Abs(a - b) &lt; 0.000001</code>. Където е нужна точност – <code>decimal</code>."],
+      code: String.raw`Console.WriteLine(1e16 + 1);           // 1E+16 (загуба на точност)
+double a = 1.0f, b = 0.33f, sum = 1.33;
+Console.WriteLine(a + b == sum);       // False
+Console.WriteLine(a + b);              // 1.3300000131130219
+
+double one = 0;
+for (int i = 0; i < 10000; i++) one += 0.0001;
+Console.WriteLine(one);                // 0.9999999999999062
+
+decimal exact = 0;
+for (int i = 0; i < 10000; i++) exact += 0.0001m;
+Console.WriteLine(exact);              // 1.0000`,
+      lab: { op: "accum", step: "0.0001", n: 10000 } }
+  ];
+
+  const grid = $("mapGrid");
+  // 3×3 слота: 0 1 2 / 3 [център] 5 / 6 7 8
+  const slots = [0, 1, 2, 3, 5, 6, 7, 8];
+  const cells = new Array(9);
+  BR.forEach((b, k) => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "node"; btn.id = "node-" + b.id;
+    btn.setAttribute("aria-pressed", "false");
+    btn.innerHTML = '<span class="dot" style="background:var(' + b.col + ')"></span><strong>' + esc(b.t) + "</strong><small>" + esc(b.sub) + "</small>";
+    btn.addEventListener("click", () => select(k));
+    cells[slots[k]] = btn;
+  });
+  const center = document.createElement("div");
+  center.className = "center"; center.innerHTML = "<div><strong>Числови типове</strong><br><span>цели и дробни</span></div>";
+  cells[4] = center;
+  cells.forEach((el) => grid.appendChild(el));
+
+  function drawLinks() {
+    const svg = $("links"), map = $("map");
+    const r = map.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + r.width + " " + r.height);
+    const cr = center.getBoundingClientRect();
+    const cx = cr.left - r.left + cr.width / 2, cy = cr.top - r.top + cr.height / 2;
+    svg.innerHTML = BR.map((b) => {
+      const nr = document.getElementById("node-" + b.id).getBoundingClientRect();
+      const x = nr.left - r.left + nr.width / 2, y = nr.top - r.top + nr.height / 2;
+      return '<line x1="' + cx + '" y1="' + cy + '" x2="' + x + '" y2="' + y + '" stroke="var(' + b.col + ')" stroke-width="5" stroke-linecap="round"/>';
+    }).join("");
+  }
+
+  function select(k) {
+    const b = BR[k];
+    BR.forEach((x, j) => document.getElementById("node-" + x.id).setAttribute("aria-pressed", j === k ? "true" : "false"));
+    $("detail").innerHTML =
+      '<span class="chip" style="background:var(' + b.col + ')">' + (k + 1) + " от " + BR.length + "</span>" +
+      "<h3>" + esc(b.t) + "</h3>" +
+      "<ul>" + b.pts.map((p) => "<li>" + p + "</li>").join("") + "</ul>" +
+      (b.extra || "") +
+      '<pre class="code">' + highlight(b.code) + "</pre>" +
+      (b.note ? '<p class="note">' + b.note + "</p>" : "") +
+      '<button class="btn" type="button" id="tryBranch"><i class="fas fa-flask"></i> Пробвай в лабораторията</button>';
+    $("tryBranch").addEventListener("click", () => loadLab(b.lab));
+  }
+  select(0);
+  drawLinks();
+  if ("ResizeObserver" in window) new ResizeObserver(drawLinks).observe($("map"));
+  else window.addEventListener("resize", drawLinks);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawLinks);
+
+  /* ---------- лаборатория ---------- */
+  const OPS = [
+    { id: "overflow", label: "Диапазон и препълване", hint: "Избери тип и начална стойност. Програмата прави counter++ толкова пъти, колкото е зададено. Опитай byte и 253, или int и 2147483646." },
+    { id: "literal", label: "Литерали", hint: "Напиши литерал, както би го написал в кода. Пробвай с наставки и шестнадесетичен запис." },
+    { id: "div", label: "Деление", hint: "Ако и двете числа са int, делението е целочислено. Направи едното double и сравни. Пробвай и деление на 0." },
+    { id: "round", label: "Закръгляне", hint: "Пробвай 2.5, 3.5, -2.5 и 2.3455. Сравни Math.Round с училищното закръгляне (AwayFromZero)." },
+    { id: "precision", label: "float / double / decimal", hint: "Въведи дробно число и виж как се пази в трите типа. Пробвай 0.1, 1.33 и 3.141592653589793238." },
+    { id: "accum", label: "Натрупване на грешка", hint: "Програмата прибавя една и съща стъпка много пъти. В математиката 10 000 × 0.0001 = 1 – а в компютъра?" },
+    { id: "centuries", label: "Задача: векове → минути", hint: "Въведи брой векове. От 41 века нагоре минутите вече не се побират в int – сравни с long." },
+    { id: "circle", label: "Задача: лице на кръг", hint: "Въведи радиус r. Програмата печата лицето π·r² с избрания брой знаци след десетичната точка." }
+  ];
+  const st = { op: "overflow", type: "byte", v: "253", k: 3, lit: "0xFE", a: "10", ta: "int", b: "4", tb: "int", o: "/", x: "2.3455", n: 3, px: "0.1", step: "0.0001", cnt: 10000, cent: 1, ctype: "int", r: "2.5", d: 12 };
+
+  const opsEl = $("ops");
+  OPS.forEach((o) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = o.label; b.dataset.op = o.id;
+    b.addEventListener("click", () => { st.op = o.id; buildParams(); run(); });
+    opsEl.appendChild(b);
+  });
+
+  function field(id, label, val, type, extra) {
+    return '<div class="field' + (extra && extra.wide ? " wide" : "") + '"><label for="' + id + '">' + label + '</label><input type="' + (type || "text") + '" id="' + id + '" value="' + esc(val) + '"' + (type === "number" ? ' step="1"' : ' autocomplete="off" spellcheck="false"') + (extra && extra.min !== undefined ? ' min="' + extra.min + '"' : "") + (extra && extra.max !== undefined ? ' max="' + extra.max + '"' : "") + "></div>";
+  }
+  function selectField(id, label, val, options) {
+    return '<div class="field"><label for="' + id + '">' + label + '</label><select id="' + id + '">' + options.map((o) => '<option value="' + o + '"' + (o === val ? " selected" : "") + ">" + o + "</option>").join("") + "</select></div>";
+  }
+  function presets(key, values) {
+    return '<div class="field wide"><p class="lbl">Бързи примери</p><div class="ops small" data-preset="' + key + '">' + values.map((v) => '<button type="button" data-v="' + esc(v) + '">' + esc(v) + "</button>").join("") + "</div></div>";
+  }
+
+  function buildParams() {
+    opsEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.op === st.op ? "true" : "false"));
+    const op = OPS.find((o) => o.id === st.op);
+    $("opTitle").textContent = op.label;
+    $("opHint").textContent = op.hint;
+    let h = "";
+    switch (st.op) {
+      case "overflow":
+        h = selectField("pType", "Тип", st.type, Object.keys(INT_TYPES)) +
+          field("pV", "Начална стойност", st.v) +
+          field("pK", "Колко пъти counter++ (0–20)", st.k, "number", { min: 0, max: 20 }) +
+          presets("tv", ["byte 253", "sbyte 126", "short 32766", "ushort 65534", "int 2147483646", "byte 300"]);
+        break;
+      case "literal":
+        h = field("pLit", "Литерал", st.lit, "text", { wide: true }) +
+          presets("lit", ["0xFE", "0xFFFFFFFF", "3000000000", "12345678U", "9876543L", "12.563", "12.563f", "12.50m", "1e+34", "20e-3", "99999999999999999999"]);
+        break;
+      case "div":
+        h = field("pA", "Делимо a", st.a) + selectField("pTa", "Тип на a", st.ta, ["int", "double"]) +
+          selectField("pO", "Операция", st.o, ["/", "%"]) +
+          field("pB", "Делител b", st.b) + selectField("pTb", "Тип на b", st.tb, ["int", "double"]);
+        break;
+      case "round":
+        h = field("pX", "Число x", st.x) + field("pN", "Знаци след точката (0–15)", st.n, "number", { min: 0, max: 15 }) +
+          presets("x", ["2.5", "3.5", "-2.5", "3.45", "2.3455", "-2.1"]);
+        break;
+      case "precision":
+        h = field("pPx", "Дробно число", st.px, "text", { wide: true }) +
+          presets("px", ["0.1", "0.3", "1.33", "3.141592653589793238", "123456789.123456789"]);
+        break;
+      case "accum":
+        h = field("pStep", "Стъпка", st.step) + field("pCnt", "Брой събирания (1–1 000 000)", st.cnt, "number", { min: 1, max: 1000000 }) +
+          presets("step", ["0.0001", "0.1", "0.01", "0.5"]);
+        break;
+      case "centuries":
+        h = field("pCent", "Векове (0–10 000)", st.cent, "number", { min: 0, max: 10000 }) + selectField("pCt", "Тип на променливите", st.ctype, ["int", "long"]) +
+          presets("cent", ["1", "5", "40", "41", "100"]);
+        break;
+      case "circle":
+        h = field("pR", "Радиус r", st.r) + field("pD", "Знаци след точката (0–15)", st.d, "number", { min: 0, max: 15 }) +
+          presets("r", ["2.5", "1.2", "1", "10"]);
+        break;
+    }
+    $("params").innerHTML = h;
+
+    const bind = (id, key, kind) => {
+      const el = $(id); if (!el) return;
+      el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => {
+        st[key] = kind === "num" ? (el.value === "" ? 0 : Math.trunc(Number(el.value))) : el.value;
+        run();
+      });
+    };
+    bind("pType", "type"); bind("pV", "v"); bind("pK", "k", "num");
+    bind("pLit", "lit");
+    bind("pA", "a"); bind("pTa", "ta"); bind("pO", "o"); bind("pB", "b"); bind("pTb", "tb");
+    bind("pX", "x"); bind("pN", "n", "num");
+    bind("pPx", "px");
+    bind("pStep", "step"); bind("pCnt", "cnt", "num");
+    bind("pCent", "cent", "num"); bind("pCt", "ctype");
+    bind("pR", "r"); bind("pD", "d", "num");
+    const presetMap = { v: "pV", lit: "pLit", x: "pX", px: "pPx", step: "pStep", cent: "pCent", r: "pR" };
+    $("params").querySelectorAll("[data-preset]").forEach((g) => {
+      g.addEventListener("click", (e) => {
+        const b = e.target.closest("button"); if (!b) return;
+        const key = g.dataset.preset;
+        if (key === "tv") {   // „тип стойност“ – сменя и типа, и началната стойност
+          const [tp, val] = b.dataset.v.split(" ");
+          st.type = tp; st.v = val; if (st.k < 3) st.k = 3;
+          buildParams(); run(); return;
+        }
+        st[key] = key === "cent" ? Number(b.dataset.v) : b.dataset.v;
+        $(presetMap[key]).value = b.dataset.v;
+        run();
+      });
+    });
+  }
+
+  const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+  function bitsHtml(v, t) {
+    if (t.bits > 16) return "";
+    const m = 1n << BigInt(t.bits);
+    const u = ((v % m) + m) % m;
+    const s = u.toString(2).padStart(t.bits, "0");
+    let h = '<div class="bits" aria-label="Двоичен запис">';
+    for (let i = 0; i < s.length; i++) {
+      if (i && i % 4 === 0) h += '<b class="gap"></b>';
+      h += '<b class="' + (s[i] === "1" ? "one" : "") + (i === 0 && t.signed ? " sign" : "") + '">' + s[i] + "</b>";
+    }
+    return h + "</div>";
+  }
+
+  function run() {
+    let h = "";
+    const expr = (code) => '<p class="lbl">Код</p><pre class="expr">' + highlight(code) + "</pre>";
+    const con = (lines) => '<p class="lbl">Конзола</p><pre class="console">' + lines.join("\n") + "</pre>";
+    const why = (t) => '<p class="why">' + t + "</p>";
+
+    switch (st.op) {
+      case "overflow": {
+        const t = INT_TYPES[st.type], k = clamp(st.k, 0, 20), r = readInt(st.v);
+        const info = '<dl class="kv"><dt>Размер</dt><dd>' + t.bits + " бита (" + t.bytes + (t.bytes === 1 ? " байт" : " байта") + "), " + (t.signed ? "със знак" : "без знак") + "</dd><dt>Минимум</dt><dd>" + groupDigits(t.min.toString()) + "</dd><dt>Максимум</dt><dd>" + groupDigits(t.max.toString()) + "</dd></dl>";
+        if (r.err) { h = info + '<p class="val err">Въведи цяло число.</p>'; break; }
+        let code = t.name + " counter = " + r.v + ";\nConsole.WriteLine(counter);";
+        for (let i = 0; i < k; i++) code += "\ncounter++;\nConsole.WriteLine(counter);";
+        if (!fits(r.v, t)) {
+          h = info + expr(t.name + " counter = " + r.v + ";") +
+            '<p class="val err">Грешка при компилация CS0031</p>' +
+            why("Константата " + groupDigits(r.v.toString()) + " не може да се преобразува в " + t.name + ", защото е извън диапазона " + groupDigits(t.min.toString()) + " … " + groupDigits(t.max.toString()) + ". Компилаторът хваща препълването, когато числото е написано директно в кода.");
+          break;
+        }
+        let v = r.v, wrapped = false;
+        const lines = [esc(v.toString())];
+        for (let i = 0; i < k; i++) {
+          const nv = wrap(v + 1n, t);
+          if (nv !== v + 1n) { wrapped = true; lines.push('<span class="hot">' + nv + "</span>"); }
+          else lines.push(String(nv));
+          v = nv;
+        }
+        h = info + expr(code) + con(lines) +
+          (t.bits <= 16 ? '<p class="lbl">Последната стойност в паметта (двоично' + (t.signed ? ", червената рамка е битът за знак" : "") + ")</p>" + bitsHtml(v, t) : "") +
+          why(wrapped ? "Препълване! След " + groupDigits(t.max.toString()) + " (максимумът на " + t.name + ") следва " + groupDigits(t.min.toString()) + " (минимумът). Пазят се само последните " + t.bits + " бита на резултата, а програмата не дава грешка." :
+            k === 0 ? "Стойността се побира в " + t.name + ". Увеличи броя на counter++, за да стигнеш максимума." : "Всички стойности се побират в " + t.name + ". До максимума остават " + groupDigits((t.max - v).toString()) + ".");
+        break;
+      }
+      case "literal": {
+        const L = literal(st.lit);
+        if (L.err) { h = expr("var x = " + (st.lit || "?") + ";") + '<p class="val err">' + esc(L.err) + "</p>"; break; }
+        if (L.kind === "int") {
+          h = expr("var x = " + st.lit.trim() + ";\nConsole.WriteLine(x);") +
+            '<dl class="kv"><dt>Тип</dt><dd class="big">' + L.type + "</dd><dt>Стойност</dt><dd class=\"big\">" + groupDigits(L.v.toString()) + "</dd><dt>Шестнадесетично</dt><dd>0x" + L.v.toString(16).toUpperCase() + "</dd></dl>" +
+            con([esc(L.v.toString())]);
+          let w = L.hex ? "0x означава шестнадесетичен запис: " + st.lit.trim().slice(2).toUpperCase() + " (16) = " + L.v + " (10). " : "";
+          w += L.suf === "" ? (L.type === "int" ? "Цял литерал без наставка е int." : "Литералът е без наставка, но не се побира в int, затова е " + L.type + ".") :
+            "Наставката " + st.lit.trim().match(/[uUlL]+$/)[0] + " определя типа: " + L.type + ".";
+          if (L.type !== "int" && fits(L.v, INT_TYPES.long) && L.suf === "") w += " Затова int x = " + st.lit.trim() + "; е грешка при компилация – стойността е по-голяма от int.MaxValue (2 147 483 647).";
+          if (L.lowerL) w += " Малкото l работи, но компилаторът предупреждава (CS0078) – лесно се бърка с цифрата 1. Пиши L.";
+          h += why(esc(w));
+        } else {
+          const out = L.type === "float" ? fmtF(L.v) : L.type === "double" ? fmtD(L.v) : L.txt;
+          h = expr("var x = " + st.lit.trim() + ";\nConsole.WriteLine(x);") +
+            '<dl class="kv"><dt>Тип</dt><dd class="big">' + L.type + "</dd><dt>Отпечатва</dt><dd class=\"big\">" + esc(out) + "</dd></dl>" + con([esc(out)]);
+          const w = {
+            double: "Дробен литерал без наставка (или с d) е double." + (/[eE]/.test(st.lit) ? " Записът с e е експоненциален: числото преди e се умножава по 10 на степента след e." : "") + (/E/.test(out) ? " При степен 15 и повече Console.WriteLine също печата в експоненциален вид." : ""),
+            float: "Наставката f прави литерала float. Пази се с точност около 7 цифри – затова 3.141592653589793238f се печата като 3.1415927. Без f литералът е double и float x = 12.563; дава грешка CS0664.",
+            decimal: "Наставката m прави литерала decimal. decimal пази числото точно в десетична система – дори нулите в края (12.50m се печата 12.50). Без m: decimal c = 12.563; дава грешка CS0664."
+          }[L.type];
+          h += why(esc(w));
+        }
+        break;
+      }
+      case "div": {
+        const isInt = st.ta === "int" && st.tb === "int";
+        const ra = isInt ? readInt(st.a) : (st.ta === "int" ? readInt(st.a) : readReal(st.a));
+        const rb = isInt ? readInt(st.b) : (st.tb === "int" ? readInt(st.b) : readReal(st.b));
+        if (ra.err || rb.err) { h = '<p class="val err">' + ((ra.err && st.ta === "int") || (rb.err && st.tb === "int") ? "Числата от тип int трябва да са цели (без точка)." : "Въведи число.") + "</p>"; break; }
+        const litOf = (r, t) => t === "int" ? r.v.toString() : (/[.eE]/.test(r.txt) ? r.txt : r.txt + ".0");
+        const la = litOf(ra, st.ta), lb = litOf(rb, st.tb);
+        const code = st.ta + " a = " + la + ";\n" + st.tb + " b = " + lb + ";\nConsole.WriteLine(a " + st.o + " b);";
+        if (isInt) {
+          const I = INT_TYPES.int;
+          if (!fits(ra.v, I) || !fits(rb.v, I)) { h = expr(code) + '<p class="val err">Грешка при компилация</p>' + why("Числото не се побира в int (от −2 147 483 648 до 2 147 483 647)."); break; }
+          if (rb.v === 0n) {
+            h = expr(code) + '<p class="lbl">Резултат</p><p class="val err">DivideByZeroException</p>' + con(['<span class="bad">Unhandled exception. System.DivideByZeroException: Attempted to divide by zero.</span>']) +
+              why("При цели числа деление (и остатък) на 0 е невъзможно – програмата спира с изключение. При реални числа резултатът би бил ∞ или NaN – смени типа на double и сравни.");
+            break;
+          }
+          let res = st.o === "/" ? ra.v / rb.v : ra.v % rb.v;   // BigInt: / отрязва към 0, % взима знака на делимото – като в C#
+          res = wrap(res, I);
+          const q = ra.v / rb.v, rem0 = ra.v % rb.v;
+          const rem = rem0 < 0n ? "(" + rem0 + ")" : rem0;
+          const pr = (v) => v < 0n ? "(" + v + ")" : String(v);
+          h = expr(code) + '<p class="lbl">Резултат (int)</p><p class="val">' + res + "</p>" + con([String(res)]) +
+            why(st.o === "/" ? "И двете числа са int, затова делението е <b>целочислено</b>: дробната част се отрязва (към нулата). " + ra.v + " = " + pr(q) + "·" + pr(rb.v) + " + " + rem + "." + (rem0 !== 0n ? " Ако искаш " + fmtD(Number(ra.v) / Number(rb.v)) + ", направи едното число double." : "") :
+              "% дава остатъка от целочисленото деление: " + ra.v + " = " + pr(q) + "·" + pr(rb.v) + " + " + rem + ". Знакът на остатъка е като на делимото.");
+        } else {
+          const a = Number(st.ta === "int" ? ra.v : ra.v), b = Number(st.tb === "int" ? rb.v : rb.v);
+          const res = st.o === "/" ? a / b : a % b;
+          const out = fmtD(res);
+          let w = "Поне едното число е double, затова операцията е <b>реална</b> и резултатът е double.";
+          if (b === 0 && st.o === "/") w += a === 0 ? " 0 / 0.0 няма смисъл като число – резултатът е NaN (Not a Number). Програмата не спира." : " Реално деление на 0 дава " + (a > 0 ? "+" : "−") + "безкрайност (∞). Програмата не спира. В по-старите версии се отпечатва Infinity.";
+          else if (b === 0) w += " Остатък при деление на 0 е NaN.";
+          else if (st.o === "%") w += " % работи и с реални числа: " + fmtD(a) + " = " + fmtD(Math.trunc(a / b)) + "·" + fmtD(b) + " + " + out + ".";
+          h = expr(code) + '<p class="lbl">Резултат (double)</p><p class="val">' + esc(out) + "</p>" + con([esc(out)]) + why(w);
+        }
+        break;
+      }
+      case "round": {
+        const r = readReal(st.x), n = clamp(st.n, 0, 15);
+        if (r.err) { h = '<p class="val err">Въведи число, например 2.3455</p>'; break; }
+        const x = r.v, X = fmtD(x);
+        const rows = [
+          ["Math.Round(" + X + ")", fmtD(roundEven(x))],
+          ["Math.Round(" + X + ", " + n + ")", fmtD(roundDigits(x, n))],
+          ["Math.Round(" + X + ", MidpointRounding.AwayFromZero)", fmtD(roundAway(x))],
+          ["Math.Ceiling(" + X + ")", fmtD(Math.ceil(x) === 0 ? 0 * Math.sign(x) : Math.ceil(x))],
+          ["Math.Floor(" + X + ")", fmtD(Math.floor(x))],
+          ["(int)" + X, Math.abs(x) < 2147483648 ? String(Math.trunc(x)) : "извън int"],
+          ['string.Format("{0:f' + n + '}", ' + X + ")", x.toFixed(n)]
+        ];
+        h = '<p class="lbl">Изрази и резултати</p><dl class="kv">' + rows.map((rw) => "<dt><code>" + esc(rw[0]) + '</code></dt><dd class="big">' + esc(rw[1]) + "</dd>").join("") + "</dl>";
+        const frac = Math.abs(x - Math.trunc(x));
+        let w = "Ceiling закръглява нагоре (към +∞), Floor – надолу (към −∞), а (int) просто отрязва дробната част.";
+        if (frac === 0.5) w = "<b>Точно по средата!</b> Math.Round закръглява към <b>четното</b> число (" + fmtD(roundEven(x)) + "), а училищното правило (AwayFromZero) дава " + fmtD(roundAway(x)) + ". Така при много закръгляния грешките не се натрупват в една посока. " + w;
+        if (x < 0) w += " При отрицателни числа Floor дава по-малкото число: Math.Floor(" + X + ") = " + fmtD(Math.floor(x)) + ".";
+        h += why(w);
+        break;
+      }
+      case "precision": {
+        const r = readReal(st.px);
+        if (r.err) { h = '<p class="val err">Въведи дробно число, например 0.1</p>'; break; }
+        const f = Math.fround(r.v), d = r.v;
+        const mant = r.txt.replace(/^[+]/, "").split(/[eE]/);
+        const dec = Math.abs(d) > 7.9228162514264337593543950335e28 ? "извън обхвата" : decText(mant[0].replace(/^-/, ""), mant[1] ? "e" + mant[1] : "");
+        const decOut = (d < 0 && dec !== "извън обхвата" ? "-" : "") + dec;
+        h = expr("float f = " + r.txt + "f;\ndouble d = " + r.txt + ";\ndecimal m = " + r.txt + "m;") +
+          '<dl class="kv">' +
+          "<dt>float печата</dt><dd class=\"big\">" + esc(fmtF(f)) + "</dd><dt>в паметта</dt><dd>" + esc(exactish(f)) + "</dd>" +
+          "<dt>double печата</dt><dd class=\"big\">" + esc(fmtD(d)) + "</dd><dt>в паметта</dt><dd>" + esc(exactish(d)) + "</dd>" +
+          "<dt>decimal печата</dt><dd class=\"big\">" + esc(decOut) + "</dd><dt>в паметта</dt><dd>точно " + esc(decOut) + "</dd></dl>";
+        const exactD = exactish(d) === fmtD(d);
+        h += why(exactD ? "Това число има точен двоичен запис (например степени на 2 като 0.5 и 0.25), затова float и double го пазят точно." :
+          "float и double пазят числото в <b>двоична</b> система, където " + esc(r.txt) + " няма краен запис – пази се най-близкото възможно число (ред „в паметта“). Console.WriteLine показва най-краткия запис, който води до същото число. float има около 7 верни цифри, double – около 15–16, а decimal пази десетичните цифри точно.");
+        break;
+      }
+      case "accum": {
+        const r = readReal(st.step), n = clamp(st.cnt, 1, 1000000);
+        if (r.err) { h = '<p class="val err">Въведи стъпка, например 0.0001</p>'; break; }
+        if (/[eE]/.test(r.txt)) { h = '<p class="val err">Въведи стъпката без експоненциален запис (например 0.0001).</p>'; break; }
+        let sd = 0, sf = 0;
+        const step = r.v, stepF = Math.fround(step);
+        for (let i = 0; i < n; i++) { sd += step; sf = Math.fround(sf + stepF); }
+        const decSum = decTimes(r.txt, n);
+        h = expr("double one = 0;\nfor (int i = 0; i < " + n + "; i++) one += " + r.txt + ";\nConsole.WriteLine(one);") +
+          '<dl class="kv"><dt>float</dt><dd class="big">' + esc(fmtF(sf)) + '</dd><dt>double</dt><dd class="big">' + esc(fmtD(sd)) + '</dd><dt>decimal</dt><dd class="big">' + esc(decSum) + "</dd>" +
+          "<dt>double == " + esc(fmtD(Number(decSum))) + "</dt><dd class=\"" + (sd === Number(decSum) ? "ok" : "bad") + "\">" + (sd === Number(decSum) ? "True" : "False") + "</dd></dl>";
+        h += why(sd === Number(decSum) ? "Този път double е улучил точния резултат – стъпката или броят са „удобни“. Пробвай 0.1 или 0.0001." :
+          "Всяко събиране добавя малка грешка, защото " + esc(r.txt) + " се пази приблизително. След " + groupDigits(String(n)) + " събирания грешките се натрупват. float (7 цифри) се отклонява много повече от double. decimal пази стъпката точно и сборът е верен (нулите в края показват точността).");
+        break;
+      }
+      case "centuries": {
+        const c = clamp(st.cent, 0, 10000), L = st.ctype === "long";
+        const I = INT_TYPES.int;
+        const w32 = (v) => L ? v : wrap(v, I);
+        const years = w32(BigInt(c) * 100n);
+        const days = BigInt(Math.trunc(Number(years) * 365.2422));
+        const hours = w32(24n * days);
+        const minutes = w32(60n * hours);
+        const trueMin = 60n * 24n * days;
+        const t = st.ctype;
+        const code = 'Console.Write("Centuries = ");\n' + t + " centuries = " + t + ".Parse(Console.ReadLine());\n" +
+          t + " years = centuries * 100;\n" + t + " days = (" + t + ")(years * 365.2422);\n" + t + " hours = 24 * days;\n" + t + " minutes = 60 * hours;\n" +
+          'Console.WriteLine("{0} centuries = {1} years = {2} days = {3} hours = {4} minutes",\n    centuries, years, days, hours, minutes);';
+        const bad = (v, real) => v !== real ? '<span class="hot">' + v + "</span>" : String(v);
+        const line = c + " centuries = " + years + " years = " + days + " days = " + bad(hours, 24n * days) + " hours = " + bad(minutes, trueMin) + " minutes";
+        h = expr(code) + con(['Centuries = <span class="in">' + c + "</span>", line]);
+        if (minutes !== trueMin) h += why("<b>Препълване!</b> Минутите трябва да са " + groupDigits(trueMin.toString()) + ", но това е повече от int.MaxValue (2 147 483 647). Пазят се само последните 32 бита и излиза грешно (дори отрицателно) число. Смени типа на long.");
+        else h += why("Тропическата година има 365.2422 дни. (" + t + ") отрязва дробната част на дните. " + (L ? "long стига до около 9,2·10^18, така че тук няма препълване." : "Опитай 41 века – минутите вече няма да се поберат в int."));
+        break;
+      }
+      case "circle": {
+        const r = readReal(st.r), d = clamp(st.d, 0, 15);
+        if (r.err) { h = '<p class="val err">Въведи радиус, например 2.5</p>'; break; }
+        const area = Math.PI * r.v * r.v;
+        h = expr("double r = double.Parse(Console.ReadLine());\nConsole.WriteLine(\"{0:f" + d + "}\", Math.PI * r * r);") +
+          con(['<span class="in">' + esc(r.txt) + "</span>", esc(area.toFixed(d))]) +
+          '<dl class="kv"><dt>Без формат</dt><dd>' + esc(fmtD(area)) + "</dd></dl>" +
+          why("Math.PI е константа от тип double (3.141592653589793). Форматът {0:f" + d + "} отпечатва точно " + d + " знака след десетичната точка, като закръглява последния. Без формат се печата най-краткият точен запис на double.");
+        break;
+      }
+    }
+    $("out").innerHTML = h;
+  }
+
+  function loadLab(p) {
+    // ключовете в p са по опит; някои се пазят под друго име в st
+    const rename = { precision: { x: "px" }, accum: { n: "cnt" }, centuries: { c: "cent" } }[p.op] || {};
+    Object.keys(p).forEach((k) => { if (k !== "op") st[rename[k] || k] = p[k]; });
+    st.op = p.op;
+    buildParams(); run();
+    if (window.showTab) showTab("lab");
+    $("panel-lab").scrollIntoView({ block: "start" });
+  }
+
+  buildParams(); run();
+
+  /* ---------- тест ---------- */
+  const Q = [
+    { p: "Колко байта заема в паметта една променлива от тип int?", code: "",
+      o: ["4 байта", "2 байта", "8 байта", "1 байт"],
+      e: "int е 32-битов тип: 32 бита = 4 байта. short е 2 байта, long – 8, byte – 1." },
+    { p: "Какъв е диапазонът на типа byte?", code: "",
+      o: ["0 … 255", "-128 … 127", "0 … 65 535", "-255 … 255"],
+      e: "byte е 8-битов тип без знак: от 0 до 2^8 − 1 = 255. От −128 до 127 е sbyte.",
+      lab: { op: "overflow", type: "byte", v: "255", k: 0 } },
+    { p: "Кой тип е 16-битов и без знак?", code: "",
+      o: ["ushort", "short", "uint", "sbyte"],
+      e: "u (unsigned) означава без знак. ushort е 16 бита: от 0 до 65 535. uint е 32-битов." },
+    { p: "Какво ще отпечата кодът?", code: String.raw`byte counter = 255;
+counter++;
+Console.WriteLine(counter);`,
+      o: ["0", "256", "255", "OverflowException"],
+      e: "Препълване: 256 не се побира в byte. Пазят се само последните 8 бита и стойността „превърта“ до 0. Програмата не дава грешка.",
+      lab: { op: "overflow", type: "byte", v: "255", k: 1 } },
+    { p: "Какво ще отпечата кодът?", code: String.raw`int a = 31, b = 7;
+Console.WriteLine(a / b);
+Console.WriteLine(a % b);`,
+      o: ["4 и 3", "4.428… и 3", "3 и 4", "4 и 0"],
+      e: "И двете числа са int – делението е целочислено: 31 / 7 = 4, а остатъкът 31 % 7 = 3 (31 = 4·7 + 3).",
+      lab: { op: "div", a: "31", ta: "int", b: "7", tb: "int", o: "/" } },
+    { p: "Какво ще отпечата Console.WriteLine(10 / 4.0)?", code: "",
+      o: ["2.5", "2", "3", "Грешка при компилация"],
+      e: "4.0 е double, затова делението е реално: 2.5. При 10 / 4 (два int) резултатът би бил 2.",
+      lab: { op: "div", a: "10", ta: "int", b: "4.0", tb: "double", o: "/" } },
+    { p: "Какво ще се случи?", code: String.raw`int d = 0;
+Console.WriteLine(10 / d);`,
+      o: ["DivideByZeroException", "Отпечатва ∞ (Infinity)", "Отпечатва 0", "Отпечатва NaN"],
+      e: "Целочислено деление на 0 е невъзможно – програмата спира с DivideByZeroException.",
+      lab: { op: "div", a: "10", ta: "int", b: "0", tb: "int", o: "/" } },
+    { p: "Какво ще отпечата Console.WriteLine(10 / 0.0)?", code: "",
+      o: ["∞ (безкрайност, Infinity)", "DivideByZeroException", "0", "NaN"],
+      e: "При реално деление на 0 резултатът е безкрайност и програмата продължава. 0 / 0.0 би дало NaN.",
+      lab: { op: "div", a: "10", ta: "int", b: "0.0", tb: "double", o: "/" } },
+    { p: "От какъв тип е литералът 12.563?", code: "",
+      o: ["double", "float", "decimal", "int"],
+      e: "Дробните литерали без наставка са double. За float е нужно f (12.563f), а за decimal – m (12.563m).",
+      lab: { op: "literal", lit: "12.563" } },
+    { p: "Кой ред дава грешка при компилация?", code: "",
+      o: ["float a = 12.5;", "float a = 12.5f;", "double b = 12.5;", "decimal c = 12.5m;"],
+      e: "12.5 е double и не може неявно да стане float (грешка CS0664). Трябва наставка f: 12.5f.",
+      lab: { op: "literal", lit: "12.5f" } },
+    { p: "Каква стойност има литералът 0xFE?", code: "",
+      o: ["254", "255", "0", "15"],
+      e: "0x означава шестнадесетичен запис: F = 15, E = 14, значи 15·16 + 14 = 254.",
+      lab: { op: "literal", lit: "0xFE" } },
+    { p: "Какво връща Math.Round(2.5) в C#?", code: "",
+      o: ["2", "3", "2.5", "Грешка"],
+      e: "При точно .5 C# закръглява към четното число („банково“ закръгляне): 2.5 → 2, а 3.5 → 4. За 3 използвай Math.Round(2.5, MidpointRounding.AwayFromZero).",
+      lab: { op: "round", x: "2.5", n: 0 } },
+    { p: "Какво връща Math.Floor(-2.5)?", code: "",
+      o: ["-3", "-2", "-2.5", "2"],
+      e: "Floor закръглява надолу – към по-малкото число. За отрицателни числа това е −3, а не −2.",
+      lab: { op: "round", x: "-2.5", n: 0 } },
+    { p: "Кой тип е най-подходящ за парични (финансови) изчисления?", code: "",
+      o: ["decimal", "double", "float", "long"],
+      e: "decimal пази числата в десетична система с 28–29 цифри и почти няма грешки при закръгляне." },
+    { p: "Какво ще стане, ако text = \"123a\"?", code: String.raw`int number = int.Parse(text);`,
+      o: ["FormatException – низът не е число", "number ще е 123", "number ще е 0", "number ще е null"],
+      e: "int.Parse приема само низ, който е цяло число. \"123a\" не е – програмата спира с FormatException." },
+    { p: "Какъв е резултатът от сравнението?", code: String.raw`Console.WriteLine(0.1 + 0.2 == 0.3);`,
+      o: ["False", "True", "Грешка при компилация", "NaN"],
+      e: "0.1 и 0.2 нямат точен двоичен запис. Сборът им е 0.30000000000000004, а не точно 0.3. Реални числа се сравняват с допуск, а не с ==.",
+      lab: { op: "precision", x: "0.1" } }
+  ];
+
+  const LET = ["а", "б", "в", "г"];
+  let answered = 0, correct = 0;
+  $("total").textContent = Q.length;
+  $("qCount").textContent = Q.length;
+
+  function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+
+  function renderQuiz() {
+    answered = 0; correct = 0; updateScore();
+    $("final").hidden = true;
+    $("qs").innerHTML = "";
+    Q.forEach((q, qi) => {
+      const card = document.createElement("article");
+      card.className = "q";
+      const order = shuffle(q.o.map((t, k) => ({ t, ok: k === 0 })));
+      card.innerHTML = '<p class="qn">Въпрос ' + (qi + 1) + "</p>" +
+        '<p class="prompt">' + esc(q.p) + "</p>" +
+        (q.code ? '<pre class="code">' + highlight(q.code) + "</pre>" : "") +
+        '<div class="opts">' + order.map((o, k) => '<button type="button" class="opt" data-ok="' + (o.ok ? 1 : 0) + '"><span class="l">' + LET[k] + '</span><span class="t">' + esc(o.t) + "</span></button>").join("") + "</div>" +
+        '<div class="fb-slot"></div>';
+      card.querySelectorAll(".opt").forEach((btn) => btn.addEventListener("click", () => answer(card, btn, q)));
+      $("qs").appendChild(card);
+    });
+  }
+
+  function answer(card, btn, q) {
+    const ok = btn.dataset.ok === "1";
+    card.querySelectorAll(".opt").forEach((b) => {
+      b.disabled = true;
+      if (b.dataset.ok === "1") b.classList.add("right");
+    });
+    if (!ok) btn.classList.add("wrong");
+    answered++; if (ok) correct++;
+    const fb = document.createElement("div");
+    fb.className = "fb " + (ok ? "ok" : "no");
+    fb.innerHTML = "<p><strong>" + (ok ? "Вярно." : "Не точно.") + "</strong> " + esc(q.e) + "</p>";
+    if (q.lab) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn"; b.textContent = "Виж в лабораторията";
+      b.addEventListener("click", () => loadLab(q.lab));
+      fb.appendChild(b);
+    }
+    card.querySelector(".fb-slot").appendChild(fb);
+    updateScore();
+  }
+
+  function updateScore() {
+    $("answered").textContent = answered;
+    $("correct").textContent = correct;
+    $("barFill").style.width = (answered / Q.length * 100) + "%";
+    if (answered === Q.length) {
+      const pct = correct / Q.length;
+      $("final").hidden = false;
+      $("final").textContent = "Резултат: " + correct + " от " + Q.length + ". " +
+        (pct >= 0.87 ? "Отлично! Владееш числовите типове." : pct >= 0.6 ? "Добре! Прегледай обясненията при грешните отговори и ги пробвай в лабораторията." : "Върни се на урока и пробвай примерите в лабораторията, после опитай пак.");
+    }
+  }
+  $("resetQuiz").addEventListener("click", () => { renderQuiz(); $("panel-quiz").scrollIntoView({ block: "start" }); });
+  renderQuiz();
+})();
+    </script>
+<!-- fullscreen-toggle: мини бутон горе вдясно за цял екран (виж README). В Moodle iframe-ът трябва да има allowfullscreen, иначе бутонът се скрива сам. -->
+<style>
+#fs-toggle{position:fixed;top:10px;right:10px;z-index:2147483000;width:34px;height:34px;padding:0;border:0;border-radius:8px;background:rgba(15,23,42,.55);color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;opacity:.75;transition:opacity .2s,background .2s}
+#fs-toggle:hover,#fs-toggle:focus-visible{opacity:1;background:rgba(15,23,42,.9)}
+#fs-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<button id="fs-toggle" type="button" title="Цял екран" aria-label="Цял екран"></button>
+<script>
+(function () {
+    var btn = document.getElementById('fs-toggle');
+    var root = document.documentElement;
+    var enter = root.requestFullscreen || root.webkitRequestFullscreen;
+    var exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (!btn || !enter || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) return;
+    var IN = '<svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>';
+    var OUT = '<svg viewBox="0 0 24 24"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></svg>';
+    function active() { return document.fullscreenElement || document.webkitFullscreenElement; }
+    function sync() {
+        btn.innerHTML = active() ? OUT : IN;
+        var t = active() ? 'Изход от цял екран' : 'Цял екран';
+        btn.title = t; btn.setAttribute('aria-label', t);
+    }
+    btn.addEventListener('click', function () {
+        try { active() ? exit.call(document) : enter.call(root); } catch (e) {}
+    });
+    document.addEventListener('fullscreenchange', sync);
+    document.addEventListener('webkitfullscreenchange', sync);
+    sync();
+    btn.style.display = 'inline-flex';
+})();
+</script>
+</body>
+</html>

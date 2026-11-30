@@ -1,0 +1,477 @@
+{
+  "category": "Информатика 9 клас/Урок 6 – Числови типове данни",
+  "prefix": "ИНФ9-У6",
+  "groups": [
+    {
+      "category": "1. Целочислени типове",
+      "questions": [
+        {
+          "type": "multichoice",
+          "name": "Размер на int",
+          "text": "Колко байта заема в паметта една променлива от тип <code>int</code>?",
+          "answers": ["4 байта", "2 байта", "8 байта", "1 байт"],
+          "correct": 0,
+          "generalfeedback": "int е 32-битов тип: 32 бита = 4 байта. short е 2 байта, long – 8, byte – 1."
+        },
+        {
+          "type": "multichoice",
+          "name": "Диапазон на byte",
+          "text": "Какъв е диапазонът на типа <code>byte</code>?",
+          "answers": ["0 … 255", "-128 … 127", "0 … 65 535", "-255 … 255"],
+          "correct": 0,
+          "generalfeedback": "byte е 8-битов тип без знак: от 0 до 2^8 − 1 = 255. От −128 до 127 е sbyte."
+        },
+        {
+          "type": "multichoice",
+          "name": "16-битов тип без знак",
+          "text": "Кой тип е 16-битов и <b>без знак</b>?",
+          "answers": ["ushort", "short", "uint", "sbyte"],
+          "correct": 0,
+          "generalfeedback": "u (unsigned) означава без знак. ushort е 16 бита: от 0 до 65 535. uint е 32-битов."
+        },
+        {
+          "type": "matching",
+          "name": "Тип и диапазон",
+          "text": "Свържете всеки целочислен тип с неговия диапазон.",
+          "pairs": [
+            ["sbyte", "-128 … 127"],
+            ["byte", "0 … 255"],
+            ["short", "-32 768 … 32 767"],
+            ["ushort", "0 … 65 535"],
+            ["int", "-2 147 483 648 … 2 147 483 647"],
+            ["uint", "0 … 4 294 967 295"]
+          ],
+          "generalfeedback": "Типовете със знак са от −2^(n−1) до 2^(n−1)−1, а без знак – от 0 до 2^n−1, където n е броят битове.",
+          "grade": 3
+        },
+        {
+          "type": "matching",
+          "name": "Тип и брой битове",
+          "text": "Свържете всеки тип с броя битове, които заема.",
+          "pairs": [
+            ["byte", "8 бита"],
+            ["short", "16 бита"],
+            ["int", "32 бита"],
+            ["long", "64 бита"]
+          ],
+          "generalfeedback": "byte/sbyte – 8, short/ushort – 16, int/uint – 32, long/ulong – 64 бита.",
+          "grade": 2
+        },
+        {
+          "type": "multichoice",
+          "name": "Подходящ тип за броя години",
+          "text": "Кой е <b>най-малкият</b> целочислен тип без знак, в който се побира броят години 2000?",
+          "answers": ["ushort", "byte", "uint", "ulong"],
+          "correct": 0,
+          "generalfeedback": "byte стига само до 255. ushort стига до 65 535, така че 2000 се побира."
+        }
+      ]
+    },
+    {
+      "category": "2. Препълване",
+      "questions": [
+        {
+          "type": "numerical",
+          "name": "byte 255++",
+          "text": "<p>Какво ще отпечата кодът?</p><pre>byte counter = 255;\ncounter++;\nConsole.WriteLine(counter);</pre>",
+          "answer": "0",
+          "tolerance": 0,
+          "generalfeedback": "Препълване: 256 не се побира в byte. Пазят се само последните 8 бита и стойността „превърта“ до 0. Програмата не дава грешка."
+        },
+        {
+          "type": "numerical",
+          "name": "sbyte 127++",
+          "text": "<p>Какво ще отпечата кодът?</p><pre>sbyte counter = 127;\ncounter++;\nConsole.WriteLine(counter);</pre>",
+          "answer": "-128",
+          "tolerance": 0,
+          "generalfeedback": "127 е максимумът на sbyte. След него стойността превърта до минимума: −128."
+        },
+        {
+          "type": "multichoice",
+          "name": "int.MaxValue + 1",
+          "text": "<p>Какво ще отпечата кодът?</p><pre>int x = 2147483647;\nx++;\nConsole.WriteLine(x);</pre>",
+          "answers": ["-2147483648", "2147483648", "0", "OverflowException"],
+          "correct": 0,
+          "generalfeedback": "2 147 483 647 е int.MaxValue. При препълване стойността превърта до int.MinValue = −2 147 483 648, без съобщение за грешка."
+        },
+        {
+          "type": "multichoice",
+          "name": "Константа извън диапазона",
+          "text": "Какво ще се случи при реда <code>byte b = 300;</code>?",
+          "answers": ["Грешка при компилация – 300 не се побира в byte", "b ще е 44", "b ще е 255", "OverflowException при изпълнение"],
+          "correct": 0,
+          "generalfeedback": "Когато числото е написано директно в кода, компилаторът хваща препълването (CS0031)."
+        },
+        {
+          "type": "truefalse",
+          "name": "Препълването спира програмата",
+          "text": "При препълване на целочислена променлива (например <code>counter++</code> на byte със стойност 255) програмата спира със съобщение за грешка.",
+          "answer": false,
+          "feedback": "Програмата не спира – стойността просто „превърта“ (255 + 1 става 0) и изчисленията продължават с грешна стойност."
+        }
+      ]
+    },
+    {
+      "category": "3. Литерали",
+      "questions": [
+        {
+          "type": "numerical",
+          "name": "Стойност на 0xFE",
+          "text": "Каква е десетичната стойност на литерала <code>0xFE</code>?",
+          "answer": "254",
+          "tolerance": 0,
+          "generalfeedback": "0x означава шестнадесетичен запис: F = 15, E = 14, значи 15·16 + 14 = 254."
+        },
+        {
+          "type": "multichoice",
+          "name": "Тип на литерала 12.563",
+          "text": "От какъв тип е литералът <code>12.563</code>?",
+          "answers": ["double", "float", "decimal", "int"],
+          "correct": 0,
+          "generalfeedback": "Дробните литерали без наставка са double. За float е нужно f (12.563f), а за decimal – m (12.563m)."
+        },
+        {
+          "type": "multichoice",
+          "name": "Грешка при float литерал",
+          "text": "Кой ред дава грешка при компилация?",
+          "answers": ["float a = 12.5;", "float a = 12.5f;", "double b = 12.5;", "decimal c = 12.5m;"],
+          "correct": 0,
+          "generalfeedback": "12.5 е double и не може неявно да стане float (грешка CS0664). Трябва наставка f: 12.5f."
+        },
+        {
+          "type": "matching",
+          "name": "Литерал и тип",
+          "text": "Свържете всеки литерал с неговия тип в C#.",
+          "pairs": [
+            ["254", "int"],
+            ["12345678U", "uint"],
+            ["9876543L", "long"],
+            ["12.563", "double"],
+            ["12.563f", "float"],
+            ["12.563m", "decimal"]
+          ],
+          "generalfeedback": "Цял литерал без наставка е int; U – uint; L – long. Дробен без наставка е double; f – float; m – decimal.",
+          "grade": 3
+        },
+        {
+          "type": "gapselect",
+          "name": "Наставки на литералите",
+          "text": "<p>Изберете липсващите наставки, за да няма грешка при компилация:</p><pre>float a = 12.563[[1]];\ndecimal c = 12.563[[2]];\nlong n = 9876543[[3]];\nuint u = 12345678[[4]];</pre>",
+          "options": ["f", "m", "L", "U"],
+          "extra": ["d", "x"],
+          "generalfeedback": "f – float, m – decimal, L – long, U – uint.",
+          "grade": 2
+        },
+        {
+          "type": "numerical",
+          "name": "Експоненциален запис 20e-3",
+          "text": "Каква е стойността на литерала <code>20e-3</code>? (използвайте десетична точка)",
+          "answer": "0.02",
+          "tolerance": 0,
+          "generalfeedback": "20e-3 = 20 · 10^(−3) = 0.02."
+        },
+        {
+          "type": "multichoice",
+          "name": "int x = 3000000000",
+          "text": "Защо <code>int x = 3000000000;</code> дава грешка при компилация?",
+          "answers": ["Числото е по-голямо от максимума на int (2 147 483 647)", "Липсва наставка f", "Числата трябва да се пишат с интервали", "int не може да е положително"],
+          "correct": 0,
+          "generalfeedback": "3 000 000 000 > int.MaxValue. Литералът е от тип uint и не може неявно да стане int. Използвайте long."
+        }
+      ]
+    },
+    {
+      "category": "4. Операции и деление",
+      "questions": [
+        {
+          "type": "numerical",
+          "name": "Целочислено деление 31 / 7",
+          "text": "<p>Какво ще отпечата кодът?</p><pre>int a = 31, b = 7;\nConsole.WriteLine(a / b);</pre>",
+          "answer": "4",
+          "tolerance": 0,
+          "generalfeedback": "И двете числа са int – делението е целочислено: дробната част се отрязва. 31 = 4·7 + 3."
+        },
+        {
+          "type": "numerical",
+          "name": "Остатък 31 % 7",
+          "text": "<p>Какво ще отпечата кодът?</p><pre>int a = 31, b = 7;\nConsole.WriteLine(a % b);</pre>",
+          "answer": "3",
+          "tolerance": 0,
+          "generalfeedback": "% дава остатъка от делението: 31 = 4·7 + 3."
+        },
+        {
+          "type": "numerical",
+          "name": "Приоритет на операциите",
+          "text": "<p>Какво ще отпечата кодът?</p><pre>Console.WriteLine(2 + 3 * 4 % 5);</pre>",
+          "answer": "4",
+          "tolerance": 0,
+          "generalfeedback": "* и % са с по-висок приоритет и се изпълняват отляво надясно: 3 * 4 = 12, 12 % 5 = 2, после 2 + 2 = 4."
+        },
+        {
+          "type": "multichoice",
+          "name": "10 / 4.0",
+          "text": "Какво ще отпечата <code>Console.WriteLine(10 / 4.0);</code>?",
+          "answers": ["2.5", "2", "3", "Грешка при компилация"],
+          "correct": 0,
+          "generalfeedback": "4.0 е double, затова делението е реално: 2.5. При 10 / 4 (два int) резултатът би бил 2."
+        },
+        {
+          "type": "multichoice",
+          "name": "Целочислено деление на 0",
+          "text": "<p>Какво ще се случи?</p><pre>int d = 0;\nConsole.WriteLine(10 / d);</pre>",
+          "answers": ["DivideByZeroException", "Отпечатва ∞ (Infinity)", "Отпечатва 0", "Отпечатва NaN"],
+          "correct": 0,
+          "generalfeedback": "Целочислено деление на 0 е невъзможно – програмата спира с DivideByZeroException."
+        },
+        {
+          "type": "matching",
+          "name": "Деление на нула",
+          "text": "Свържете всеки израз с резултата му.",
+          "pairs": [
+            ["10 / 0.0", "∞ (Infinity)"],
+            ["-10 / 0.0", "-∞ (-Infinity)"],
+            ["0 / 0.0", "NaN"],
+            ["10 / d, където int d = 0", "DivideByZeroException"]
+          ],
+          "generalfeedback": "При реални числа делението на 0 дава безкрайност или NaN и програмата продължава. При цели числа – изключение.",
+          "grade": 2
+        },
+        {
+          "type": "numerical",
+          "name": "Остатък с отрицателно число",
+          "text": "Какво ще отпечата <code>Console.WriteLine(-7 % 2);</code>?",
+          "answer": "-1",
+          "tolerance": 0,
+          "generalfeedback": "В C# остатъкът има знака на делимото: −7 = (−3)·2 + (−1)."
+        }
+      ]
+    },
+    {
+      "category": "5. Низ и число",
+      "questions": [
+        {
+          "type": "multichoice",
+          "name": "int.Parse(\"123a\")",
+          "text": "<p>Какво ще стане, ако <code>text = \"123a\"</code>?</p><pre>int number = int.Parse(text);</pre>",
+          "answers": ["FormatException – низът не е число", "number ще е 123", "number ще е 0", "number ще е null"],
+          "correct": 0,
+          "generalfeedback": "int.Parse приема само низ, който е цяло число. \"123a\" не е – програмата спира с FormatException."
+        },
+        {
+          "type": "numerical",
+          "name": "Parse и ++",
+          "text": "<p>Какво ще отпечата кодът?</p><pre>string text = \"123\";\nint n = int.Parse(text);\nn++;\nConsole.WriteLine(n);</pre>",
+          "answer": "124",
+          "tolerance": 0,
+          "generalfeedback": "int.Parse превръща \"123\" в числото 123, а n++ го увеличава на 124."
+        },
+        {
+          "type": "numerical",
+          "name": "ToString().Length",
+          "text": "<p>Какво ще отпечата кодът?</p><pre>int number = 15385;\nstring s = number.ToString();\nConsole.WriteLine(s.Length);</pre>",
+          "answer": "5",
+          "tolerance": 0,
+          "generalfeedback": "ToString() дава низа \"15385\", който има 5 знака."
+        },
+        {
+          "type": "multichoice",
+          "name": "byte.Parse(\"300\")",
+          "text": "Какво ще стане при <code>byte b = byte.Parse(\"300\");</code>?",
+          "answers": ["OverflowException – 300 не се побира в byte", "FormatException", "b ще е 44", "b ще е 255"],
+          "correct": 0,
+          "generalfeedback": "\"300\" е правилно записано число, но е извън диапазона на byte (0–255), затова се хвърля OverflowException."
+        }
+      ]
+    },
+    {
+      "category": "6. Реални типове",
+      "questions": [
+        {
+          "type": "multichoice",
+          "name": "Тип за пари",
+          "text": "Кой тип е най-подходящ за парични (финансови) изчисления?",
+          "answers": ["decimal", "double", "float", "long"],
+          "correct": 0,
+          "generalfeedback": "decimal пази числата в десетична система с 28–29 цифри и почти няма грешки при закръгляне."
+        },
+        {
+          "type": "matching",
+          "name": "Реален тип и точност",
+          "text": "Свържете всеки реален тип с размера и точността му.",
+          "pairs": [
+            ["float", "32 бита, 7–8 значещи цифри"],
+            ["double", "64 бита, 15–16 значещи цифри"],
+            ["decimal", "128 бита, 28–29 значещи цифри"]
+          ],
+          "generalfeedback": "float и double са с плаваща запетая (IEEE 754), а decimal – с фиксирана запетая и висока точност.",
+          "grade": 2
+        },
+        {
+          "type": "multichoice",
+          "name": "Тип с фиксирана запетая",
+          "text": "Кой от типовете е <b>с фиксирана</b> (а не с плаваща) запетая?",
+          "answers": ["decimal", "float", "double", "long"],
+          "correct": 0,
+          "generalfeedback": "float и double са с плаваща запетая; decimal е с фиксирана запетая."
+        },
+        {
+          "type": "numerical",
+          "name": "Преобразуване (int)",
+          "text": "<p>Каква стойност ще има <code>days</code>?</p><pre>int days = (int)(100 * 365.2422);</pre>",
+          "answer": "36524",
+          "tolerance": 0,
+          "generalfeedback": "100 · 365.2422 = 36524.22. (int) отрязва дробната част и остава 36524."
+        },
+        {
+          "type": "truefalse",
+          "name": "float има повече цифри от double",
+          "text": "Типът <code>float</code> пази повече значещи цифри от <code>double</code>.",
+          "answer": false,
+          "feedback": "Обратно е: float има около 7 значещи цифри, а double – около 15–16."
+        }
+      ]
+    },
+    {
+      "category": "7. Закръгляне",
+      "questions": [
+        {
+          "type": "numerical",
+          "name": "Math.Round(2.5)",
+          "text": "Какво връща <code>Math.Round(2.5)</code> в C#?",
+          "answer": "2",
+          "tolerance": 0,
+          "generalfeedback": "При точно .5 C# закръглява към четното число („банково“ закръгляне): 2.5 → 2, а 3.5 → 4. За 3 използвайте Math.Round(2.5, MidpointRounding.AwayFromZero)."
+        },
+        {
+          "type": "numerical",
+          "name": "Math.Floor(-2.5)",
+          "text": "Какво връща <code>Math.Floor(-2.5)</code>?",
+          "answer": "-3",
+          "tolerance": 0,
+          "generalfeedback": "Floor закръглява надолу – към по-малкото число. За отрицателни числа това е −3, а не −2."
+        },
+        {
+          "type": "numerical",
+          "name": "Math.Ceiling(2.1)",
+          "text": "Какво връща <code>Math.Ceiling(2.1)</code>?",
+          "answer": "3",
+          "tolerance": 0,
+          "generalfeedback": "Ceiling закръглява нагоре до най-близкото цяло число: 3."
+        },
+        {
+          "type": "numerical",
+          "name": "Math.Round(2.3455, 3)",
+          "text": "Какво връща <code>Math.Round(2.3455, 3)</code>? (използвайте десетична точка)",
+          "answer": "2.346",
+          "tolerance": 0,
+          "generalfeedback": "Закръгляне до 3 знака след десетичната точка: 2.3455 → 2.346."
+        },
+        {
+          "type": "matching",
+          "name": "Функции за закръгляне",
+          "text": "Свържете всеки израз с резултата му.",
+          "pairs": [
+            ["Math.Round(3.5)", "4"],
+            ["Math.Ceiling(3.2)", "4"],
+            ["Math.Floor(3.8)", "3"],
+            ["(int)3.9", "3"],
+            ["Math.Round(-3.5)", "-4"],
+            ["Math.Floor(-3.2)", "-4"]
+          ],
+          "distractors": ["3.5", "-3"],
+          "generalfeedback": "Round – към най-близкото (при .5 към четното), Ceiling – нагоре, Floor – надолу, (int) – отрязва дробната част.",
+          "grade": 3
+        },
+        {
+          "type": "gapselect",
+          "name": "Кой метод закръглява как",
+          "text": "<p>[[1]] закръглява нагоре, [[2]] закръглява надолу, а [[3]] закръглява към най-близкото цяло число.</p>",
+          "options": ["Math.Ceiling", "Math.Floor", "Math.Round"],
+          "extra": ["Math.Abs", "Math.Sqrt"],
+          "generalfeedback": "Ceiling – таван (нагоре), Floor – под (надолу), Round – закръгляне.",
+          "grade": 1.5
+        }
+      ]
+    },
+    {
+      "category": "8. Аномалии при плаваща запетая",
+      "questions": [
+        {
+          "type": "multichoice",
+          "name": "0.1 + 0.2 == 0.3",
+          "text": "<p>Какъв е резултатът?</p><pre>Console.WriteLine(0.1 + 0.2 == 0.3);</pre>",
+          "answers": ["False", "True", "Грешка при компилация", "NaN"],
+          "correct": 0,
+          "generalfeedback": "0.1 и 0.2 нямат точен двоичен запис. Сборът им е 0.30000000000000004, а не точно 0.3."
+        },
+        {
+          "type": "multichoice",
+          "name": "Сравняване на реални числа",
+          "text": "Кой е правилният начин да проверим дали две числа <code>a</code> и <code>b</code> от тип double са „равни“?",
+          "answers": ["Math.Abs(a - b) &lt; 0.000001", "a == b", "a.Equals(b)", "(int)a == (int)b"],
+          "correct": 0,
+          "generalfeedback": "Реалните числа се пазят приблизително, затова се сравняват с допуск (малка разлика), а не с ==."
+        },
+        {
+          "type": "truefalse",
+          "name": "Натрупване с double",
+          "text": "<p>След изпълнението на кода <code>one</code> е точно 1.</p><pre>double one = 0;\nfor (int i = 0; i &lt; 10000; i++) one += 0.0001;</pre>",
+          "answer": false,
+          "feedback": "0.0001 се пази приблизително и грешката се натрупва: резултатът е 0.9999999999999062."
+        },
+        {
+          "type": "truefalse",
+          "name": "Натрупване с decimal",
+          "text": "<p>След изпълнението на кода <code>exact</code> е точно 1.</p><pre>decimal exact = 0;\nfor (int i = 0; i &lt; 10000; i++) exact += 0.0001m;</pre>",
+          "answer": true,
+          "feedback": "decimal пази 0.0001 точно в десетична система, затова сборът е точно 1 (отпечатва се 1.0000)."
+        },
+        {
+          "type": "multichoice",
+          "name": "Загуба на точност",
+          "text": "Какво ще отпечата <code>Console.WriteLine(1e16 + 1);</code>?",
+          "answers": ["1E+16", "10000000000000001", "1E+17", "OverflowException"],
+          "correct": 0,
+          "generalfeedback": "double има около 15–16 значещи цифри. При толкова голямо число единицата се губи и резултатът е пак 1E+16."
+        }
+      ]
+    },
+    {
+      "category": "9. Задачи",
+      "questions": [
+        {
+          "type": "numerical",
+          "name": "Векове към минути (1 век)",
+          "text": "<p>Колко минути ще отпечата програмата, ако въведем 1?</p><pre>int centuries = int.Parse(Console.ReadLine());\nint years = centuries * 100;\nint days = (int)(years * 365.2422);\nint hours = 24 * days;\nint minutes = 60 * hours;\nConsole.WriteLine(minutes);</pre>",
+          "answer": "52594560",
+          "tolerance": 0,
+          "generalfeedback": "100 години · 365.2422 = 36524.22 → 36524 дни; · 24 = 876 576 часа; · 60 = 52 594 560 минути."
+        },
+        {
+          "type": "numerical",
+          "name": "Векове към дни (5 века)",
+          "text": "<p>Колко дни ще изчисли програмата за 5 века?</p><pre>int years = 5 * 100;\nint days = (int)(years * 365.2422);</pre>",
+          "answer": "182621",
+          "tolerance": 0,
+          "generalfeedback": "500 · 365.2422 = 182621.1 → (int) отрязва дробната част → 182 621."
+        },
+        {
+          "type": "multichoice",
+          "name": "Векове към минути – препълване",
+          "text": "Програмата „Векове към минути“ пази минутите в <code>int</code>. За 41 века тя отпечатва отрицателен брой минути. Как да се поправи?",
+          "answers": ["Да се използва long вместо int", "Да се използва byte вместо int", "Да се добави (int) пред изчислението", "Да се раздели на 100"],
+          "correct": 0,
+          "generalfeedback": "41 века са 2 156 389 920 минути – повече от int.MaxValue (2 147 483 647). Настъпва препълване. long стига до около 9,2·10^18."
+        },
+        {
+          "type": "numerical",
+          "name": "Лице на кръг с 2 знака",
+          "text": "<p>Какво ще отпечата програмата, ако въведем радиус 1.2? (използвайте десетична точка)</p><pre>double r = double.Parse(Console.ReadLine());\nConsole.WriteLine(\"{0:f2}\", Math.PI * r * r);</pre>",
+          "answer": "4.52",
+          "tolerance": 0,
+          "generalfeedback": "π · 1.2 · 1.2 = 4.523893… Форматът {0:f2} оставя 2 знака след десетичната точка: 4.52."
+        }
+      ]
+    }
+  ]
+}
