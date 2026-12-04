@@ -145,21 +145,22 @@
         .sec-head { display: grid; gap: 8px; margin-bottom: 26px; max-width: 760px; }
         .sec-head p { color: var(--muted); }
 
-        /* map */
-        .map-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; }
-        .map { position: relative; }
-        .map svg.links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-        .map-grid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 18px; }
-        .node { position: relative; display: grid; gap: 4px; align-content: center; min-height: 108px; padding: 14px 16px; border-radius: 16px; border: 2px solid transparent; background: var(--surface); box-shadow: 0 2px 10px rgba(27,34,48,.12); text-align: left; cursor: pointer; transition: transform .15s, border-color .15s; }
-        .node:hover { transform: translateY(-2px); }
-        .node .dot { width: 14px; height: 14px; border-radius: 50%; }
-        .node strong { font-weight: 600; font-size: 16px; line-height: 1.25; }
-        .node small { font-size: 13px; color: var(--muted); line-height: 1.3; }
-        .node[aria-pressed="true"] { border-color: var(--accent); }
-        .center { display: grid; place-items: center; text-align: center; min-height: 108px; border-radius: 50%; aspect-ratio: 1; max-width: 170px; width: 100%; justify-self: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; padding: 16px; }
-        .center strong { font-size: 20px; line-height: 1.15; }
-        .center span { font-family: var(--f-code); font-size: 12px; opacity: .85; }
-        .detail { position: sticky; top: 16px; display: grid; gap: 16px; padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 4px 18px rgba(0,0,0,.08); min-width: 0; }
+        /* навигация по подтеми (хапчета) */
+        .lesson-pills { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; margin-bottom: 22px; background: #f5f3ff; border-radius: 24px; position: sticky; top: 8px; z-index: 5; }
+        .lesson-pills .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 2px solid transparent; background: #fff; color: #4c3a8a; font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.08); transition: all .2s; }
+        .lesson-pills .pill .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--pc); flex: none; }
+        .lesson-pills .pill:hover { border-color: var(--pc); transform: translateY(-1px); }
+        .lesson-pills .pill:focus-visible { outline: 3px solid #a78bfa; outline-offset: 2px; }
+        .lesson-pills .pill.active { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; box-shadow: 0 4px 12px rgba(102,126,234,.4); }
+        .lesson-pills .pill.active .dot { box-shadow: 0 0 0 2px #fff; }
+        .detail .detail-sub { color: var(--muted); margin-top: -8px; }
+        .lesson-pager { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; padding-top: 16px; border-top: 2px solid #f1edfa; }
+        .pager-btn { display: inline-flex; align-items: center; gap: 8px; border: 2px solid #764ba2; background: #fff; color: #764ba2; font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 999px; cursor: pointer; transition: all .2s; }
+        .pager-btn:hover:not(:disabled) { background: #764ba2; color: #fff; }
+        .pager-btn:disabled { opacity: .35; cursor: default; }
+        .pager-pos { font-size: .9rem; color: var(--muted); font-weight: 600; }
+        @media (max-width: 768px) { .lesson-pills { border-radius: 16px; position: static; } .lesson-pills .pill { font-size: .85rem; padding: 6px 12px; } }
+        .detail { display: grid; gap: 16px; padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 4px 18px rgba(0,0,0,.08); min-width: 0; }
         .detail .chip { justify-self: start; padding: 4px 12px; border-radius: 999px; color: var(--on-fill); font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
         .detail ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
         .detail li::marker { color: var(--accent); }
@@ -222,7 +223,7 @@
         .final { margin-top: 20px; padding: 20px 24px; border-radius: 16px; background: #fffbea; border-left: 5px solid #E8A33D; font-weight: 600; font-size: 1.05rem; }
 
         @media (max-width: 900px) {
-            .map-layout, .lab-row, .qs { grid-template-columns: minmax(0, 1fr); }
+            .lab-row, .qs { grid-template-columns: minmax(0, 1fr); }
             .detail { position: static; }
         }
         @media (max-width: 768px) {
@@ -233,10 +234,6 @@
             .menu-btn { padding: 0.75rem 1.1rem; font-size: 0.9rem; }
         }
         @media (max-width: 640px) {
-            .map svg.links { display: none; }
-            .map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .center { grid-column: 1 / -1; order: -1; max-width: 140px; }
-            .node { min-height: 92px; }
             .cell b { width: 34px; height: 40px; font-size: 18px; }
             .strip.big .cell b { width: 40px; height: 46px; font-size: 21px; }
             .lab, .detail { padding: 18px; }
@@ -287,14 +284,14 @@
             <div id="panel-lesson" class="tab-panel active">
                 <div class="sec-head">
                     <h2>Урок: символен тип char</h2>
-                    <p>Избери тема от картата, за да видиш правилата и пример с код.</p>
+                    <p>Избери подтема от лентата отгоре, за да видиш правилата и пример с код.</p>
                 </div>
-                <div class="map-layout">
-                    <div class="map" id="map">
-                        <svg class="links" id="links" aria-hidden="true"></svg>
-                        <div class="map-grid" id="mapGrid"></div>
-                    </div>
-                    <aside class="detail" id="detail" aria-live="polite"></aside>
+                <nav class="lesson-pills" id="lessonPills" aria-label="Подтеми на урока"></nav>
+                <article class="detail" id="detail" aria-live="polite"></article>
+                <div class="lesson-pager">
+                    <button type="button" class="pager-btn" id="secPrev"><i class="fas fa-arrow-left"></i> Предишна</button>
+                    <span class="pager-pos" id="secPos" aria-live="polite"></span>
+                    <button type="button" class="pager-btn" id="secNext">Следваща <i class="fas fa-arrow-right"></i></button>
                 </div>
             </div>
 
@@ -543,52 +540,42 @@ bool isD = char.IsDigit('7');   // true`,
       lab: { c: "a", op: "add", k: 1 } }
   ];
 
-  const grid = $("mapGrid");
-  // 3×3 слота: 0 1 2 / 3 [център] 5 / 6 7 8
-  const slots = [0, 1, 2, 3, 5, 6, 7, 8];
-  const cells = new Array(9);
-  BR.forEach((b, k) => {
+  /* ---------- навигация по подтеми (хапчета) ---------- */
+  const pillsNav = $("lessonPills");
+  const pills = BR.map((b, k) => {
     const btn = document.createElement("button");
-    btn.type = "button"; btn.className = "node"; btn.id = "node-" + b.id;
+    btn.type = "button"; btn.className = "pill"; btn.title = b.sub;
+    btn.style.setProperty("--pc", "var(" + b.col + ")");
     btn.setAttribute("aria-pressed", "false");
-    btn.innerHTML = '<span class="dot" style="background:var(' + b.col + ')"></span><strong>' + esc(b.t) + "</strong><small>" + esc(b.sub) + "</small>";
+    btn.innerHTML = '<span class="dot"></span>' + esc(b.t);
     btn.addEventListener("click", () => select(k));
-    cells[slots[k]] = btn;
+    pillsNav.appendChild(btn);
+    return btn;
   });
-  const center = document.createElement("div");
-  center.className = "center"; center.innerHTML = "<div><strong>char</strong><br><span>символи в C#</span></div>";
-  cells[4] = center;
-  cells.forEach((el) => grid.appendChild(el));
-
-  function drawLinks() {
-    const svg = $("links"), map = $("map");
-    const r = map.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + r.width + " " + r.height);
-    const cr = center.getBoundingClientRect();
-    const cx = cr.left - r.left + cr.width / 2, cy = cr.top - r.top + cr.height / 2;
-    svg.innerHTML = BR.map((b) => {
-      const nr = document.getElementById("node-" + b.id).getBoundingClientRect();
-      const x = nr.left - r.left + nr.width / 2, y = nr.top - r.top + nr.height / 2;
-      return '<line x1="' + cx + '" y1="' + cy + '" x2="' + x + '" y2="' + y + '" stroke="var(' + b.col + ')" stroke-width="5" stroke-linecap="round"/>';
-    }).join("");
+  let current = 0;
+  function setActive(k) {
+    current = k;
+    pills.forEach((p, j) => { p.classList.toggle("active", j === k); p.setAttribute("aria-pressed", String(j === k)); });
+    $("secPrev").disabled = k === 0;
+    $("secNext").disabled = k === BR.length - 1;
+    $("secPos").textContent = (k + 1) + " / " + BR.length;
   }
+  function step(d) { select(current + d); pillsNav.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+  $("secPrev").addEventListener("click", () => step(-1));
+  $("secNext").addEventListener("click", () => step(1));
 
   function select(k) {
     const b = BR[k];
-    BR.forEach((x, j) => document.getElementById("node-" + x.id).setAttribute("aria-pressed", j === k ? "true" : "false"));
+    setActive(k);
     $("detail").innerHTML =
       '<span class="chip" style="background:var(' + b.col + ')">' + (k + 1) + " от " + BR.length + "</span>" +
-      "<h3>" + esc(b.t) + "</h3>" +
+      "<h3>" + esc(b.t) + "</h3>" + '<p class="detail-sub">' + esc(b.sub) + "</p>" +
       "<ul>" + b.pts.map((p) => "<li>" + p + "</li>").join("") + "</ul>" +
       '<pre class="code">' + highlight(b.code) + "</pre>" +
       '<button class="btn" type="button" id="tryBranch">Пробвай в лабораторията</button>';
     $("tryBranch").addEventListener("click", () => loadLab(b.lab));
   }
   select(0);
-  drawLinks();
-  if ("ResizeObserver" in window) new ResizeObserver(drawLinks).observe($("map"));
-  else window.addEventListener("resize", drawLinks);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawLinks);
 
   /* ---------- лаборатория ---------- */
   const OPS = [
