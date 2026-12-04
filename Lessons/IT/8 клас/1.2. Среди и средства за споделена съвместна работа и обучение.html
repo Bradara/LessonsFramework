@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Среди и средства за споделена съвместна работа и обучение - Образователен Портал</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="../../../libs/font-awesome/all.min.css">
+
+    <!-- markmap-embed (интерактивна мисловна карта, вградена по-долу в <script type="text/markdown" id="mindmap-src"> - пан/зуум + клик за разширяване на клонове) -->
+    <link rel="stylesheet" href="../../../libs/markmap-embed.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 2rem;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .header-content { position: relative; z-index: 1; }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p { font-size: 1.1rem; font-weight: 300; opacity: 0.95; }
+
+        .content { padding: 3rem 2.5rem; }
+
+        /* Меню за превключване между активностите */
+        .activity-menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .menu-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.9rem 1.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: white;
+            color: #555;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .menu-btn:hover { border-color: #764ba2; color: #764ba2; }
+
+        .menu-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .tab-panel { display: none; }
+
+        .tab-panel.active {
+            display: block;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        /* ---------- Урок (теория) ---------- */
+        .lesson h2 {
+            font-size: 1.5rem;
+            color: #4c3a8a;
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 3px solid #e9e3f7;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .lesson .lesson-sec > h2:first-child { margin-top: 0; }
+
+        /* Навигация по подтеми (хапчета) */
+        .lesson-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.6rem;
+            margin-bottom: 1.8rem;
+            background: #f5f3ff;
+            border-radius: 24px;
+            position: sticky;
+            top: 0.5rem;
+            z-index: 5;
+        }
+        .lesson-pills .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            border: 2px solid transparent;
+            background: white;
+            color: #4c3a8a;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0,0,0,.08);
+            transition: all .2s ease;
+        }
+        .lesson-pills .pill:hover { border-color: #a78bfa; transform: translateY(-1px); }
+        .lesson-pills .pill:focus-visible { outline: 3px solid #a78bfa; outline-offset: 2px; }
+        .lesson-pills .pill.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .lesson-sec { display: none; }
+        .lesson-sec.active { display: block; animation: slideIn 0.35s ease-out; }
+
+        .lesson-pager {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 2px solid #f1edfa;
+        }
+        .pager-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 2px solid #764ba2;
+            background: white;
+            color: #764ba2;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            padding: 0.5rem 1.1rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+        .pager-btn:hover:not(:disabled) { background: #764ba2; color: white; }
+        .pager-btn:disabled { opacity: .35; cursor: default; }
+        .pager-pos { font-size: 0.9rem; color: #777; font-weight: 600; }
+
+        @media (max-width: 768px) {
+            .lesson-pills { border-radius: 16px; position: static; }
+            .lesson-pills .pill { font-size: 0.85rem; padding: 0.4rem 0.8rem; }
+        }
+        .lesson h2 i { color: #764ba2; }
+        .lesson p { margin-bottom: 1rem; }
+        .lesson .lead { font-size: 1.05rem; }
+
+        .net-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0 1.5rem;
+        }
+        .net-card {
+            border: 2px solid #e2e8f0;
+            border-left: 6px solid var(--brand);
+            border-radius: 14px;
+            padding: 1rem 1.2rem;
+            background: #fff;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .net-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+        .net-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.15rem;
+            margin-bottom: 0.4rem;
+        }
+        .net-card h3 i { color: var(--brand); font-size: 1.6rem; }
+        .net-card .year {
+            margin-left: auto;
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: #f1edfa;
+            color: #4c3a8a;
+            border-radius: 999px;
+            padding: 2px 10px;
+        }
+        .net-card p { margin: 0; font-size: 0.95rem; }
+        .net-card .note { margin-top: 0.5rem; font-size: 0.85rem; color: #666; }
+
+        .highlight-box {
+            background: #f5f3ff;
+            border-left: 5px solid #764ba2;
+            border-radius: 10px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0 1.5rem;
+        }
+
+        .rules {
+            list-style: none;
+            display: grid;
+            gap: 0.6rem;
+            margin: 0.5rem 0 1.5rem;
+        }
+        .rules li {
+            display: flex;
+            gap: 0.8rem;
+            align-items: flex-start;
+            background: #fafafa;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 0.7rem 1rem;
+        }
+        .rules li i { color: #1F7A70; margin-top: 0.3rem; width: 1.2em; text-align: center; }
+        .rules.dont li i { color: #B4501A; }
+
+        .dict-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.5rem 0 1.5rem;
+            font-size: 0.95rem;
+        }
+        .dict-table th, .dict-table td {
+            text-align: left;
+            padding: 0.55rem 0.8rem;
+            border-bottom: 1px solid #eee;
+        }
+        .dict-table th { background: #f1edfa; color: #4c3a8a; }
+        .dict-table td:first-child { font-weight: 700; font-family: ui-monospace, Consolas, "Courier New", monospace; }
+
+        .tasks { padding-left: 1.4rem; }
+        .tasks li { margin-bottom: 0.4rem; }
+
+        /* ---------- Мисловна карта ---------- */
+        .mindmap-wrapper {
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            padding: 1rem;
+            background: #fafafa;
+        }
+        .mindmap-hint { margin: 0 0 0.75rem; font-size: 0.85rem; color: #666; }
+        .mindmap-hint i { color: #764ba2; }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 2rem;
+            text-align: center;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 1rem; }
+            .header h1 { font-size: 2rem; }
+            .header p { font-size: 1rem; }
+            .content { padding: 2rem 1.5rem; }
+            .menu-btn { padding: 0.75rem 1.3rem; font-size: 0.9rem; }
+        }
+
+        /* ---------- Упражнения (всичко е под .ex-app, за да не се бие с обвивката) ---------- */
+        .ex-app{
+          --navy:#4c3a8a; --navy2:#5b3d99; --cream:#F7F5EF; --paper:#FFFDF8; --line:#E4DFD3;
+          --orange:#a78bfa; --orange-d:#B4501A; --teal:#1F7A70; --teal-l:#EAF3F1; --teal-b:#B9D8D1;
+          --text2:#3D4A5C; --muted:#5A6475; --ok-bg:#E3F1EE; --bad-bg:#FCE6D6; --yellow:#FFF1CC;
+        }
+        .ex-app [hidden]{display:none !important}
+        .ex-app .total{background:var(--orange);color:var(--navy);font-weight:800;border-radius:999px;padding:8px 16px;white-space:nowrap}
+        .ex-app .ex-nav{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 0;border-bottom:2px solid var(--line);max-width:1132px;margin:0 auto}
+        .ex-app .ex-nav button{border:2px solid var(--line);border-bottom:none;background:var(--paper);border-radius:12px 12px 0 0;padding:10px 14px;cursor:pointer;font-weight:700;color:var(--text2);display:flex;gap:8px;align-items:center}
+        .ex-app .ex-nav button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+        .ex-app .ex-nav button:focus-visible,.ex-app .btn:focus-visible,.ex-app .tg:focus-visible,.ex-app .opt:focus-visible,.ex-app select:focus-visible,.ex-app input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+        .ex-app .tscore{font-size:.8rem;background:var(--teal-l);color:var(--teal);border-radius:999px;padding:1px 8px}
+        .ex-app .ex-nav button[aria-selected="true"] .tscore{background:var(--navy2);color:#9FD3C7}
+        .ex-app .ex-main{max-width:1132px;margin:0 auto;padding:20px 16px 28px}
+        .ex-app .ex-panel .ex-title{margin:0 0 4px;font-size:1.5rem}
+        .ex-app .intro{margin:0 0 16px;color:var(--text2)}
+        .ex-app .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+        .ex-app .btn{border:2px solid var(--navy);background:var(--navy);color:var(--cream);border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer}
+        .ex-app .btn.sec{background:transparent;color:var(--navy)}
+        .ex-app .feedback{margin-top:14px;padding:12px 16px;border-radius:12px;font-weight:600}
+        .ex-app .feedback:empty{display:none}
+        .ex-app .feedback.good{background:var(--ok-bg);border-left:6px solid var(--teal)}
+        .ex-app .feedback.try{background:var(--bad-bg);border-left:6px solid var(--orange-d)}
+        .ex-app .feedback.info{background:var(--teal-l);border-left:6px solid var(--navy)}
+        .ex-app select{border:2px solid var(--line);border-radius:8px;padding:6px 8px;background:#FFFEFA;width:100%}
+        .ex-app select.ok{border-color:var(--teal);background:var(--ok-bg)}
+        .ex-app select.bad{border-color:var(--orange-d);background:var(--bad-bg)}
+        .ex-app .mark{font-weight:800;width:1.2em;text-align:center}
+        .ex-app .mark.ok{color:var(--teal)}
+        .ex-app .mark.bad{color:var(--orange-d)}
+        .ex-app .hint{margin:4px 0 0;font-size:.92rem;color:var(--teal);font-weight:600}
+        .ex-app .card{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:14px}
+        .ex-app .card h3{margin:0 0 10px;font-size:1.08rem}
+        .ex-app .two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+
+        /* Съпоставяне с падащо меню (упр. 1, 2, 5) */
+        .ex-app .zq{display:grid;grid-template-columns:1fr 260px auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+        .ex-app .zq:first-child{border-top:none}
+        .ex-app .zq .hint{grid-column:1/-1;margin:0}
+        .ex-app .urow{display:grid;grid-template-columns:150px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+        .ex-app .urow:first-child{border-top:none}
+        .ex-app .code{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.95rem;font-weight:700;word-break:break-word}
+
+        /* Правилно/грешно и сигурна/слаба (упр. 3, 4) */
+        .ex-app .vs{display:flex;flex-direction:column;gap:10px}
+        .ex-app .vrow{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center}
+        .ex-app .vrow .name{font-weight:600}
+        .ex-app .vrow .name.mono{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:1.05rem;background:var(--yellow);padding:2px 8px;border-radius:6px;justify-self:start;word-break:break-all}
+        .ex-app .vrow .hint{grid-column:1/-1;margin:2px 0 0}
+        .ex-app .tg{border:2px solid var(--navy);background:transparent;border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:700;min-width:110px}
+        .ex-app .tg[aria-pressed="true"]{background:var(--navy);color:var(--cream)}
+        .ex-app .tg.ok{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-b)}
+        .ex-app .tg.ok::after{content:" ✓"}
+        .ex-app .tg.bad{border-color:var(--orange-d);background:var(--bad-bg);color:var(--orange-d)}
+        .ex-app .tg.bad::after{content:" ✗"}
+
+        /* Тест (упр. 6) */
+        .ex-app .quiz{display:flex;flex-direction:column;gap:14px}
+        .ex-app .q{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:14px}
+        .ex-app .q h3{margin:0 0 10px;font-size:1.05rem}
+        .ex-app .q h3 .letter{color:var(--teal);font-weight:800;margin-right:6px}
+        .ex-app .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+        .ex-app .opt{text-align:left;border:2px solid var(--line);background:#FFFEFA;border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:600}
+        .ex-app .opt[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:var(--cream)}
+        .ex-app .opt.ok{border-color:var(--teal);background:var(--ok-bg);color:var(--navy)}
+        .ex-app .opt.ok::after{content:" ✓";color:var(--teal)}
+        .ex-app .opt.bad{border-color:var(--orange-d);background:var(--bad-bg);color:var(--orange-d)}
+        .ex-app .opt.bad::after{content:" ✗"}
+        .ex-app .q .hint{margin-top:8px}
+
+        @media (max-width:820px){
+          .ex-app .two,.ex-app .opts{grid-template-columns:1fr}
+          .ex-app .vrow{grid-template-columns:1fr 1fr}
+          .ex-app .vrow .name{grid-column:1/-1}
+          .ex-app .zq{grid-template-columns:1fr auto}
+          .ex-app .zq .zl{grid-column:1/-1}
+          .ex-app .urow{grid-template-columns:1fr auto}
+          .ex-app .urow .code{grid-column:1/-1}
+        }
+        .ex-app{font-family:'Montserrat',sans-serif;font-size:16px;line-height:1.45;color:var(--navy);background:var(--cream);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.15);overflow:hidden}
+        .ex-app *{box-sizing:border-box}
+        .ex-app button,.ex-app select{font:inherit;color:inherit}
+        .ex-app .ex-head{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+        .ex-app .ex-head h2{margin:0;font-size:1.25rem;color:#fff}
+        .ex-app .total{background:#fff;color:#4c3a8a}
+        .ex-app .ex-nav,.ex-app .ex-main{max-width:none}
+        /* Стъпки в урока (номерирани) и елементи от интерфейса */
+        .rules.numbered { counter-reset: st; }
+        .rules.numbered li::before {
+            counter-increment: st;
+            content: counter(st);
+            flex: none;
+            width: 1.8em;
+            height: 1.8em;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: grid;
+            place-items: center;
+            margin-top: 0.15rem;
+        }
+        .lesson .ui {
+            font-family: ui-monospace, Consolas, "Courier New", monospace;
+            font-size: 0.92em;
+            font-weight: 600;
+            background: #FFF1CC;
+            padding: 0 5px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+        .lesson .note-small { font-size: 0.88rem; color: #666; }
+        .lesson .note-small i { color: #764ba2; }
+
+        /* Упражнение „подреди стъпките“ */
+        .ex-app .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+        .ex-app .step{display:grid;grid-template-columns:2.2em 1fr auto auto;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:9px 12px}
+        .ex-app .step .num{font-weight:800;color:var(--teal);text-align:center}
+        .ex-app .step .txt b{font-family:ui-monospace,Consolas,"Courier New",monospace;font-weight:700;background:var(--yellow);padding:0 4px;border-radius:4px}
+        .ex-app .step.ok{background:var(--ok-bg);border-color:var(--teal)}
+        .ex-app .step.bad{background:var(--bad-bg);border-color:var(--orange-d)}
+        .ex-app .step.moved{animation:flash .5s ease}
+        @keyframes flash{from{box-shadow:0 0 0 4px var(--orange)}to{box-shadow:0 0 0 0 transparent}}
+        .ex-app .mv{border:2px solid var(--navy);background:transparent;border-radius:8px;width:36px;height:34px;cursor:pointer;font-weight:900}
+        .ex-app .mv:disabled{opacity:.3;cursor:default}
+        .ex-app .mv:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+        @media (max-width:820px){ .ex-app .step{grid-template-columns:2em 1fr auto auto;font-size:.95rem} }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-people-group"></i> Среди и средства за споделена съвместна работа и обучение</h1>
+                <p>ИТ - 8 клас · Компютърни мрежи и услуги</p>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Меню за активностите -->
+            <div class="activity-menu">
+                <button class="menu-btn active" data-tab="lesson" onclick="showTab('lesson')">
+                    <i class="fas fa-book-open"></i> Урок
+                </button>
+                <button class="menu-btn" data-tab="mindmap" onclick="showTab('mindmap')">
+                    <i class="fas fa-diagram-project"></i> Мисловна карта
+                </button>
+                <button class="menu-btn" data-tab="exercise" onclick="showTab('exercise')">
+                    <i class="fas fa-pen-to-square"></i> Упражнения
+                </button>
+            </div>
+
+            <!-- Урок (по учебника, стр. 6–10) -->
+            <div id="panel-lesson" class="tab-panel active">
+                <div class="lesson">
+                    <!-- Навигация по подтеми (хапчета) -->
+                    <nav class="lesson-pills" aria-label="Подтеми на урока">
+                        <button type="button" class="pill active" data-sec="docs" aria-pressed="true"><i class="fas fa-file-lines"></i> Общи документи</button>
+                        <button type="button" class="pill" data-sec="onedrive" aria-pressed="false"><i class="fas fa-cloud"></i> Работа в OneDrive</button>
+                        <button type="button" class="pill" data-sec="calendar" aria-pressed="false"><i class="fas fa-calendar-days"></i> Онлайн календар</button>
+                        <button type="button" class="pill" data-sec="email" aria-pressed="false"><i class="fas fa-envelope"></i> Групов имейл</button>
+                        <button type="button" class="pill" data-sec="elearning" aria-pressed="false"><i class="fas fa-graduation-cap"></i> Електронно обучение</button>
+                        <button type="button" class="pill" data-sec="systems" aria-pressed="false"><i class="fas fa-server"></i> Среди и системи</button>
+                        <button type="button" class="pill" data-sec="dictionary" aria-pressed="false"><i class="fas fa-language"></i> Речник</button>
+                        <button type="button" class="pill" data-sec="tasks" aria-pressed="false"><i class="fas fa-list-check"></i> Въпроси и задачи</button>
+                    </nav>
+
+                    <section class="lesson-sec active" id="sec-docs">
+                    <h2><i class="fas fa-file-lines"></i> Работа върху общи документи в интернет</h2>
+                    <p class="lead">Световната мрежа позволява на хора, които са на голямо разстояние един от друг, да <strong>работят върху едни и същи документи</strong>. Така всички участници пестят време.</p>
+                    <p>Вместо да си изпращаме документите по електронна поща, можем да използваме услугите на Google и Microsoft. Те не изискват специални знания и умения, нито определен браузър или мощен компютър.</p>
+
+                    <div class="net-grid">
+                        <div class="net-card" style="--brand:#1a73e8">
+                            <h3><i class="fab fa-google"></i> Google Docs, Sheets, Slides</h3>
+                            <p>Безплатни услуги след регистрация за онлайн създаване на <strong>текстови документи</strong> (Docs), <strong>електронни таблици</strong> (Sheets) и <strong>презентации</strong> (Slides). Документите са <strong>съвместими с MS Office</strong>, а прозорецът в браузъра наподобява MS Word.</p>
+                        </div>
+                        <div class="net-card" style="--brand:#0F9D58">
+                            <h3><i class="fab fa-google-drive"></i> Google Drive</h3>
+                            <p>Безплатна услуга, в която се <strong>съхраняват</strong> създадените документи. В нея потребителите могат да качват и други файлове от компютъра си.</p>
+                        </div>
+                        <div class="net-card" style="--brand:#0078D4">
+                            <h3><i class="fas fa-cloud"></i> OneDrive</h3>
+                            <p>Безплатна услуга на Microsoft за <strong>споделяне</strong> и <strong>съвместна работа</strong> върху документи, с дисково пространство до <strong>5 GB</strong>. Когато някой друг редактира документа, се появява съобщение кой е той и къде работи. Windows има вградено приложение OneDrive, което се <strong>синхронизира</strong> с онлайн услугата.</p>
+                        </div>
+                    </div>
+                    </section>
+
+                    <section class="lesson-sec" id="sec-onedrive">
+                    <h2><i class="fas fa-cloud"></i> Работа с общи документи в OneDrive</h2>
+                    <p>След регистрация в <span class="ui">onedrive.live.com</span> отваряме профила си. Файловете се качват с <strong>влачене и пускане</strong> или с бутон <span class="ui">Качване</span>. Ето как създаваме и споделяме общ документ – списък за екскурзия:</p>
+                    <ol class="rules numbered">
+                        <li><span>С бутон <span class="ui">+ Създай</span> избираме <span class="ui">Документ на Word</span>. В нов раздел се зарежда Word Online.</span></li>
+                        <li><span>От <span class="ui">Вмъкване → Таблица</span> създаваме таблица с три колони за имената на учениците.</span></li>
+                        <li><span>Споделяме документа: <span class="ui">Файл → Споделяне → Споделяне с хората</span>.</span></li>
+                        <li><span>В прозореца задаваме <strong>името (имейла)</strong> на потребителя и <strong>правата за достъп</strong> до документа.</span></li>
+                        <li><span>Потребителят получава <strong>известие</strong> и трябва да приеме споделянето.</span></li>
+                        <li><span>Съвместната работа започва с <span class="ui">Редактиране на документ → Редактиране в браузър</span>.</span></li>
+                    </ol>
+                    <div class="highlight-box">
+                        <strong><i class="fas fa-highlighter"></i> Цветен маркер</strong> показва мястото, където редактира друг потребител. Другите виждат подобен маркер за нашата редакция.<br>
+                        <strong><i class="fas fa-floppy-disk"></i> Автоматично съхраняване.</strong> Не съхраняваме документа ръчно – платформата го прави сама и във всеки момент разполагаме с <strong>последната версия</strong>.
+                    </div>
+                    </section>
+
+                    <section class="lesson-sec" id="sec-calendar">
+                    <h2><i class="fas fa-calendar-days"></i> Организиране на събития (онлайн календар)</h2>
+                    <p>Разновидност на общите документи е <strong>споделянето на събития</strong> в онлайн календар.</p>
+                    <ol class="rules numbered">
+                        <li><span>Отваряме услугата от бутона с приложенията <i class="fas fa-table-cells"></i> → <span class="ui">Календар</span>.</span></li>
+                        <li><span>Отбелязваме събитията в календара.</span></li>
+                        <li><span>С бутон <span class="ui">Споделяне</span> споделяме календара и определяме <strong>правата за ползване</strong>.</span></li>
+                        <li><span>Всички, с които сме го споделили, получават <strong>известие</strong> и могат да го <strong>приемат или откажат</strong>.</span></li>
+                    </ol>
+                    </section>
+
+                    <section class="lesson-sec" id="sec-email">
+                    <h2><i class="fas fa-envelope"></i> Използване на групов електронен адрес</h2>
+                    <p class="lead">Документите могат да се изпращат на участниците и по имейл. Удобно е да създадем имейл с адресите на всички участници – <strong>групов имейл</strong>. Така едно съобщение стига <strong>едновременно до всички</strong>, а те отговарят веднага или когато им е удобно.</p>
+                    <p>Ето как става това с пощата Outlook:</p>
+                    <ol class="rules numbered">
+                        <li><span>Отваряме пощата: бутон с приложенията <i class="fas fa-table-cells"></i> → <span class="ui">Поща</span>.</span></li>
+                        <li><span>Отваряме контактите с бутон <span class="ui">Хора</span>.</span></li>
+                        <li><span>Избираме <span class="ui">+ Създай → Списък с контакти</span>.</span></li>
+                        <li><span>Въвеждаме <strong>име на групата</strong> и последователно имейл адресите на участниците, след това <span class="ui">Запиши</span>.</span></li>
+                        <li><span>Връщаме се в пощата и избираме <span class="ui">+ Създай → Имейл съобщение</span>.</span></li>
+                        <li><span>От бутон <span class="ui">До</span> избираме групата и въвеждаме темата и текста.</span></li>
+                        <li><span>Изпращаме с бутон <span class="ui">Изпрати</span>.</span></li>
+                    </ol>
+                    </section>
+
+                    <section class="lesson-sec" id="sec-elearning">
+                    <h2><i class="fas fa-graduation-cap"></i> Електронно обучение</h2>
+                    <p class="lead">Интернет предлага много образователни услуги под формата на <strong>електронно обучение</strong> (E-Learning).</p>
+                    <p><strong>Разновидности:</strong></p>
+                    <div class="net-grid">
+                        <div class="net-card" style="--brand:#667eea"><h3><i class="fas fa-globe"></i> Уеб базирано</h3><p>Обучение чрез уеб сайтове и онлайн платформи.</p></div>
+                        <div class="net-card" style="--brand:#764ba2"><h3><i class="fas fa-chalkboard-user"></i> Виртуална класна стая</h3><p>Жива връзка с обучаващия – можем да задаваме въпроси.</p></div>
+                        <div class="net-card" style="--brand:#1F7A70"><h3><i class="fas fa-laptop"></i> Компютърно базирано</h3><p>Обучение с програми и материали на компютъра.</p></div>
+                    </div>
+                    <p><strong>Предимства пред традиционното обучение:</strong></p>
+                    <ul class="rules">
+                        <li><i class="fas fa-earth-europe"></i><span>голям избор от учебни курсове от цял свят;</span></li>
+                        <li><i class="fas fa-file-pdf"></i><span>достъп до много <strong>електронни учебни материали</strong> (файлове), които могат да се ползват и след обучението;</span></li>
+                        <li><i class="fas fa-clock"></i><span>обучението протича в удобно за обучаемия време и продължителност;</span></li>
+                        <li><i class="fas fa-car-side"></i><span>не е свързано с пътуване или престой в друго населено място;</span></li>
+                        <li><i class="fas fa-language"></i><span>едно обучение (например чуждоезиково) може да донесе и допълнителни компютърни знания и умения;</span></li>
+                        <li><i class="fas fa-comments"></i><span>във виртуалната класна стая има жива връзка с обучаващия;</span></li>
+                        <li><i class="fas fa-clipboard-check"></i><span>изпитът или тестът може да се положи в удобно време.</span></li>
+                    </ul>
+                    </section>
+
+                    <section class="lesson-sec" id="sec-systems">
+                    <h2><i class="fas fa-server"></i> Среди и системи за електронно обучение</h2>
+                    <p class="lead"><strong>Среда за електронно обучение (СЕО)</strong> е софтуер, който позволява доставянето и управлението на електронни учебни материали до големи групи ученици и студенти.</p>
+                    <div class="highlight-box">
+                        <strong><i class="fas fa-lock-open"></i> Свободни (безплатни):</strong> Moodle, Bazaar, ATutor<br>
+                        <strong><i class="fas fa-coins"></i> Комерсиални (срещу заплащане):</strong> WebCT, Nuvvo, eLecta Live
+                    </div>
+                    <p>За реализацията на СЕО се използват различни <strong>системи за електронно обучение</strong>:</p>
+                    <div class="net-grid">
+                        <div class="net-card" style="--brand:#667eea">
+                            <h3><i class="fas fa-boxes-stacked"></i> LMS</h3>
+                            <p><strong>Learning Management System</strong> – софтуерен пакет за доставяне и управление на учебни материали до големи групи обучаеми. Обикновено е <strong>уеб базиран</strong> – достъп „навсякъде и по всяко време“.</p>
+                        </div>
+                        <div class="net-card" style="--brand:#F57D00">
+                            <h3><i class="fas fa-pen-ruler"></i> CMS</h3>
+                            <p><strong>Content Management System</strong> – за лесно публикуване и управление на огромен обем електронни ресурси. Подходяща и за потребители с <strong>малък технически опит</strong>.</p>
+                        </div>
+                        <div class="net-card" style="--brand:#1F7A70">
+                            <h3><i class="fas fa-chart-line"></i> VLE</h3>
+                            <p><strong>Virtual Learning Environments</strong> – помага на преподавателите да управляват курсовете си. Често <strong>следи напредъка</strong> на обучаемите, а данните са достъпни и за двете страни.</p>
+                        </div>
+                    </div>
+                    </section>
+
+                    <section class="lesson-sec" id="sec-dictionary">
+                    <h2><i class="fas fa-language"></i> Речник</h2>
+                    <table class="dict-table">
+                        <thead><tr><th>Дума</th><th>Произношение</th><th>Значение</th></tr></thead>
+                        <tbody>
+                            <tr><td>docs</td><td>докс</td><td>документи (жаргон)</td></tr>
+                            <tr><td>drive</td><td>драйв</td><td>устройство</td></tr>
+                            <tr><td>outlook</td><td>аутлук</td><td>електронна поща</td></tr>
+                            <tr><td>learning</td><td>лърнинг</td><td>изучаване на, познание, наука</td></tr>
+                            <tr><td>content</td><td>кънтент</td><td>съдържание</td></tr>
+                            <tr><td>management</td><td>мениджмънт</td><td>управление</td></tr>
+                            <tr><td>virtual</td><td>въртюъл</td><td>виртуален</td></tr>
+                            <tr><td>environments</td><td>инвайрън­мънтс</td><td>среда</td></tr>
+                            <tr><td>sheets</td><td>шийтс</td><td>листове</td></tr>
+                            <tr><td>slides</td><td>слайдс</td><td>слайдове</td></tr>
+                        </tbody>
+                    </table>
+                    </section>
+
+                    <section class="lesson-sec" id="sec-tasks">
+                    <h2><i class="fas fa-list-check"></i> Въпроси и задачи</h2>
+                    <ol class="tasks">
+                        <li>Обяснете същността на работата върху общи документи.</li>
+                        <li>Потърсете и други варианти за съвместна работа върху документ.</li>
+                        <li>Довършете списъка на учениците за екскурзия, като се разделите на групи за всяка паралелка.</li>
+                        <li>Разделете се на групи и създайте споделен документ – електронна таблица, в която направите списък на училищните отбори по баскетбол, волейбол, футбол и шах.</li>
+                        <li>Отбележете с услугата Календар крайния срок за попълване на списъците за екскурзията и го споделете с другите.</li>
+                        <li>Създайте групов имейл на учениците от групата/класа и им изпратете покана за събитие във връзка с 1 ноември – Деня на народните будители.</li>
+                        <li>Посочете няколко предимства на електронното обучение.</li>
+                        <li>Потърсете в интернет среди за електронно обучение с „отворен код“.</li>
+                    </ol>
+                    </section>
+
+                    <!-- Предишна / следваща подтема -->
+                    <div class="lesson-pager">
+                        <button type="button" class="pager-btn" id="secPrev"><i class="fas fa-arrow-left"></i> Предишна</button>
+                        <span class="pager-pos" id="secPos" aria-live="polite"></span>
+                        <button type="button" class="pager-btn" id="secNext">Следваща <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Мисловна карта (интерактивна; изходният mermaid mindmap е в <script id="mindmap-src"> по-долу, рендира се чрез markmap-embed) -->
+            <div id="panel-mindmap" class="tab-panel">
+                <div class="mindmap-wrapper">
+                    <p class="mindmap-hint"><i class="fas fa-circle-info"></i> Кликни върху възел, за да разгънеш/свиеш клона му. Плъзгай за преместване, скрол/бутоните долу вдясно за мащаб.</p>
+                    <div class="markmap-host">
+                        <svg id="mindmap-svg"></svg>
+                        <div class="markmap-toolbar-host"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Упражнения (интерактивни, с точки) -->
+            <div id="panel-exercise" class="tab-panel">
+                <div class="ex-app">
+                    <div class="ex-head">
+                        <h2><i class="fas fa-pen-to-square"></i> Упражнения</h2>
+                        <div class="total" id="total" aria-live="polite">Общо: 0 / 0 точки</div>
+                    </div>
+<div class="ex-nav" role="tablist" aria-label="Упражнения" id="exNav"></div>
+<div class="ex-main" id="exMain"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2026 Образователен Портал | Създадено с ❤️ за ученето</p>
+        </div>
+    </div>
+
+    <script>
+        // Случаен фон на страницата от папка backgrounds/
+        (function () {
+            const backgrounds = [
+                '../../../backgrounds/IT.jpg',
+                '../../../backgrounds/Informatics.jpg',
+                '../../../backgrounds/Lessons.jpg',
+                '../../../backgrounds/Malta.jpg',
+                '../../../backgrounds/Modul1.jpg',
+                '../../../backgrounds/Modul2.jpg',
+                '../../../backgrounds/Modul2.png',
+                '../../../backgrounds/Modul3.jpg',
+                '../../../backgrounds/Modul4.jpg',
+                '../../../backgrounds/Other.jpg',
+                '../../../backgrounds/Start.jpg'
+            ];
+            const pick = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+            document.body.style.backgroundImage =
+                `linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.45)), url('${pick}')`;
+        })();
+    </script>
+
+    <!-- Изходен код на мисловната карта (mermaid mindmap) - вграден, за да е урокът в един файл -->
+    <script type="text/markdown" id="mindmap-src">
+```mermaid
+mindmap
+  root((Съвместна работа и обучение))
+    Общи документи в интернет
+      Работа от разстояние
+      Пести време
+      Без изисквания към браузъра
+      Google
+        Docs – текстове
+        Sheets – таблици
+        Slides – презентации
+        Google Drive – хранилище
+        Съвместими с MS Office
+      Microsoft OneDrive
+        До 5 GB
+        Приложение в Windows
+    Работа в OneDrive
+      Създай – Документ на Word
+      Вмъкване – Таблица
+      Файл – Споделяне с хората
+      Име и права за достъп
+      Известие за приемане
+      Редактиране в браузър
+      Цветен маркер
+      Автоматично съхраняване
+    Онлайн календар
+      Приложения – Календар
+      Отбелязване на събития
+      Споделяне с права
+      Приемане или отказ
+    Групов имейл
+      Едно писмо до всички
+      Outlook – Хора
+      Списък с контакти
+      Създай – Имейл съобщение
+      До – групата
+    Електронно обучение
+      E-Learning
+      Видове
+        Уеб базирано
+        Виртуална класна стая
+        Компютърно базирано
+      Предимства
+        Курсове от цял свят
+        Електронни учебни материали
+        Удобно време
+        Без пътуване
+        Жива връзка с обучаващия
+        Изпит в удобно време
+    Среди и системи
+      СЕО
+        Свободни – Moodle, Bazaar, ATutor
+        Комерсиални – WebCT, Nuvvo, eLecta Live
+      LMS – доставя и управлява материали
+      CMS – лесно публикуване на ресурси
+      VLE – следи напредъка
+    Речник
+      docs – документи
+      drive – устройство
+      outlook – електронна поща
+      learning – изучаване
+      content – съдържание
+      management – управление
+      virtual – виртуален
+      environments – среда
+      sheets – листове
+      slides – слайдове
+```
+    </script>
+
+    <!-- markmap-embed: рендира вградената мисловна карта (#mindmap-src) като интерактивна (пан/зуум + клик за разгъване/свиване) карта -->
+    <script src="../../../libs/markmap-embed.js"></script>
+    <script>
+        const mindmapInitialized = { mindmap: false };
+
+        // Показва избраната активност и затваря предишната.
+        // markmap измерва контейнера при инициализация - затова "active" (display:block)
+        // се слага ПРЕДИ renderMermaidMindmap(), а веднъж инициализирана карта не се пресъздава.
+        function showTab(name) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+
+            document.getElementById('panel-' + name).classList.add('active');
+            document.querySelector(`.menu-btn[data-tab="${name}"]`).classList.add('active');
+
+            if (name === 'mindmap' && !mindmapInitialized.mindmap) {
+                mindmapInitialized.mindmap = true;
+                // markmap-embed.js чете .md чрез fetch() - подаваме вградения текст като data: URL
+                const mindmapSource = document.getElementById('mindmap-src').textContent;
+                renderMermaidMindmap('mindmap-svg', 'data:text/markdown;charset=utf-8,' + encodeURIComponent(mindmapSource));
+            }
+
+            window.dispatchEvent(new Event('resize'));
+        }
+
+        // Таб „Урок“: хапчета за подтемите + бутони Предишна/Следваща
+        (function () {
+            const pills = Array.from(document.querySelectorAll('.lesson-pills .pill'));
+            const prev = document.getElementById('secPrev');
+            const next = document.getElementById('secNext');
+            const pos = document.getElementById('secPos');
+            let current = 0;
+
+            function showSection(i, scroll) {
+                current = i;
+                pills.forEach((p, j) => {
+                    const on = j === i;
+                    p.classList.toggle('active', on);
+                    p.setAttribute('aria-pressed', String(on));
+                    document.getElementById('sec-' + p.dataset.sec).classList.toggle('active', on);
+                });
+                prev.disabled = i === 0;
+                next.disabled = i === pills.length - 1;
+                pos.textContent = (i + 1) + ' / ' + pills.length;
+                if (scroll) document.querySelector('.lesson-pills').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            pills.forEach((p, i) => p.addEventListener('click', () => showSection(i, false)));
+            prev.addEventListener('click', () => showSection(current - 1, true));
+            next.addEventListener('click', () => showSection(current + 1, true));
+            showSection(0, false);
+        })();
+    </script>
+
+    <script>
+        // Упражнения: генерират се от EXERCISES; проверка, показване на отговорите и точки (само в паметта - без localStorage)
+(function(){
+  "use strict";
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const el = (tag, props, kids) => { const e = document.createElement(tag); Object.assign(e, props || {}); (kids || []).forEach(k => e.append(k)); return e; };
+
+  /* ---------- данни ---------- */
+  // kind: select (описание → избор), order (подреди стъпките), toggle (два бутона),
+  //       match (съпоставяне по групи), quiz (избор от 4 отговора)
+  const EXERCISES = [
+    { kind: "select", tab: "Коя услуга?", title: "Коя услуга?",
+      intro: "За всяко описание изберете услугата, за която се отнася.",
+      opts: ["Google Docs", "Google Sheets", "Google Slides", "Google Drive", "OneDrive", "Календар", "Групов имейл"],
+      items: [
+        ["Онлайн създаване на текстови документи от Google.", "Google Docs", "Docs = документи."],
+        ["Онлайн създаване на електронни таблици от Google.", "Google Sheets", "Sheets = листове (таблици)."],
+        ["Онлайн създаване на презентации от Google.", "Google Slides", "Slides = слайдове."],
+        ["Услуга на Google, в която се съхраняват онлайн документите и други файлове.", "Google Drive", "Документите от Google Docs, Sheets и Slides се пазят в Google Drive."],
+        ["Безплатна услуга на Microsoft за споделяне на документи с до 5 GB място.", "OneDrive", "OneDrive дава до 5 GB дисково пространство."],
+        ["Има вградено приложение в Windows, което се синхронизира с онлайн услугата.", "OneDrive", "Приложението OneDrive в Windows се синхронизира с onedrive.live.com."],
+        ["Отбелязваме събития и ги споделяме с други потребители с определени права.", "Календар", "Споделените събития могат да се приемат или откажат."],
+        ["Едно съобщение стига едновременно до всички участници от списък с контакти.", "Групов имейл", "Груповият имейл съдържа адресите на всички участници."]
+      ],
+      showMsg: "Това са верните отговори с обяснения." },
+
+    { kind: "order", tab: "Общ документ", title: "Съвместна работа в OneDrive",
+      intro: "Стъпките са разбъркани. Подредете ги със стрелките ▲ ▼ в правилния ред.",
+      steps: [
+        "Влизаме в профила си в <b>onedrive.live.com</b>.",
+        "С бутон <b>+ Създай</b> избираме <b>Документ на Word</b>.",
+        "От <b>Вмъкване → Таблица</b> създаваме таблица с три колони.",
+        "Споделяме: <b>Файл → Споделяне → Споделяне с хората</b>.",
+        "Въвеждаме имейла на потребителя и <b>правата за достъп</b>.",
+        "Потребителят получава <b>известие</b> и приема споделянето.",
+        "Избираме <b>Редактиране на документ → Редактиране в браузър</b>.",
+        "<b>Цветен маркер</b> показва къде редактира другият потребител."
+      ],
+      showMsg: "Това е верният ред. Документът се съхранява автоматично – не е нужно да го записваме ръчно." },
+
+    { kind: "order", tab: "Групов имейл", title: "Създаване и изпращане на групов имейл в Outlook",
+      intro: "Подредете стъпките със стрелките ▲ ▼.",
+      steps: [
+        "Отваряме <b>Outlook</b>: бутон с приложенията → <b>Поща</b>.",
+        "Отваряме контактите с бутон <b>Хора</b>.",
+        "Избираме <b>+ Създай → Списък с контакти</b>.",
+        "Въвеждаме <b>име на групата</b> и имейл адресите и натискаме <b>Запиши</b>.",
+        "В пощата избираме <b>+ Създай → Имейл съобщение</b>.",
+        "От бутон <b>До</b> избираме групата и пишем темата и текста.",
+        "Натискаме <b>Изпрати</b>."
+      ],
+      showMsg: "Това е верният ред. Получателите могат да отговорят веднага или когато им е удобно." },
+
+    { kind: "toggle", tab: "Правилно или грешно", title: "Правилно или грешно",
+      intro: "Прочетете всяко твърдение и отбележете дали е правилно, или грешно.",
+      labels: ["Правилно", "Грешно"],
+      items: [
+        ["При работа върху общ документ всеки участник трябва да го съхранява ръчно след всяка промяна.", false, "Платформата съхранява автоматично – винаги имаме последната версия."],
+        ["За да работим с Google Docs, е нужна регистрация.", true, "Услугите са безплатни след регистрация."],
+        ["Документите, създадени с Google Docs, са съвместими с MS Office.", true, "Това е едно от предимствата им."],
+        ["Услугите за общи документи изискват определен браузър и мощен компютър.", false, "Нямат изисквания нито към браузъра, нито към компютъра."],
+        ["Когато споделяме документ, можем да зададем правата за достъп на другия потребител.", true, "В прозореца за споделяне задаваме име на потребителя и права."],
+        ["Споделеното събитие в календара се добавя автоматично и потребителят не може да откаже.", false, "Потребителите получават известие, което могат да приемат или откажат."],
+        ["Получателите на групов имейл могат да отговорят веднага или в удобно за тях време.", true, "Това прави груповия имейл удобен за съвместна работа."],
+        ["Електронното обучение винаги изисква пътуване до друго населено място.", false, "Едно от предимствата му е, че не е свързано с пътуване."],
+        ["Във виртуалната класна стая обучаемият има жива връзка с обучаващия и може да задава въпроси.", true, "Това е предимство на виртуалната класна стая."],
+        ["Moodle е комерсиална среда за електронно обучение, която се ползва срещу заплащане.", false, "Moodle е свободна (безплатна) среда, също като Bazaar и ATutor."]
+      ] },
+
+    { kind: "match", tab: "Е-обучение", title: "Среди и системи за електронно обучение",
+      intro: "Свържете всяко понятие с описанието му и определете вида на всяка среда.",
+      groups: [
+        { title: "Системи за е-обучение", items: [
+          ["СЕО", "софтуер, чрез който учебните материали се доставят до големи групи ученици"],
+          ["LMS", "софтуерен пакет, обикновено уеб базиран – достъп навсякъде и по всяко време"],
+          ["CMS", "лесно публикуване на ресурси дори от хора с малък технически опит"],
+          ["VLE", "помага на преподавателите и следи напредъка на обучаемите"]
+        ] },
+        { title: "Свободна или комерсиална?", items: [
+          ["Moodle", "свободна (безплатна)"],
+          ["Bazaar", "свободна (безплатна)"],
+          ["ATutor", "свободна (безплатна)"],
+          ["WebCT", "комерсиална (платена)"],
+          ["Nuvvo", "комерсиална (платена)"],
+          ["eLecta Live", "комерсиална (платена)"]
+        ] }
+      ],
+      showMsg: "Това са верните отговори." },
+
+    { kind: "match", tab: "Речник", title: "Речник",
+      intro: "Свържете английската дума с нейното значение.",
+      groups: [
+        { title: "Речник (англ. → бълг.)", items: [
+          ["docs", "документи (жаргон)"],
+          ["drive", "устройство"],
+          ["outlook", "електронна поща"],
+          ["learning", "изучаване, познание, наука"],
+          ["content", "съдържание"],
+          ["management", "управление"],
+          ["virtual", "виртуален"],
+          ["environments", "среда"],
+          ["sheets", "листове"],
+          ["slides", "слайдове"]
+        ] }
+      ],
+      showMsg: "Това са верните отговори." },
+
+    { kind: "quiz", tab: "Тест", title: "Тест",
+      intro: "Изберете един верен отговор на всеки въпрос.",
+      items: [
+        ["Какво е основното предимство на работата върху общ документ в интернет?",
+          ["Хора от различни места работят едновременно върху един документ", "Документът не може да се променя", "Работи се само без интернет", "Всеки получава отделно копие по пощата"], 0,
+          "Участниците работят върху един и същ документ и пестят време."],
+        ["Къде се съхраняват документите, създадени с Google Docs?",
+          ["В Google Drive", "В OneDrive", "Само на флаш памет", "В кошчето"], 0,
+          "Google Drive е хранилището на Google."],
+        ["Колко дисково пространство дава OneDrive според учебника?",
+          ["5 GB", "1 GB", "100 MB", "1 TB"], 0,
+          "OneDrive – до 5 GB."],
+        ["С кой бутон започва онлайн създаването на документ в OneDrive?",
+          ["+ Създай", "Качване", "Сортиране", "Изтрий"], 0,
+          "+ Създай → Документ на Word."],
+        ["Как споделяме документ в Word Online?",
+          ["Файл → Споделяне → Споделяне с хората", "Вмъкване → Таблица", "Изглед → Мащаб", "Начало → Шрифт"], 0,
+          "Споделянето е от менюто Файл."],
+        ["Какво показва цветният маркер в общия документ?",
+          ["Мястото, където редактира друг потребител", "Правописна грешка", "Изтрит текст", "Края на документа"], 0,
+          "Маркерът показва редакцията на другия потребител."],
+        ["Какво е групов имейл?",
+          ["Имейл с адресите на всички участници, изпратен едновременно до всички", "Имейл, изпратен само до себе си", "Нежелано (спам) съобщение", "Чат в реално време"], 0,
+          "Груповият имейл стига едновременно до всички."],
+        ["Къде се създава списък с контакти в Outlook?",
+          ["Хора → + Създай → Списък с контакти", "Календар → Ден", "Настройки → Тема", "Кошче → Възстанови"], 0,
+          "Списъкът с контакти се създава от бутон Хора."],
+        ["Кое НЕ е разновидност на електронното обучение?",
+          ["Обучение само с хартиен учебник", "Уеб базирано", "Виртуална класна стая", "Компютърно базирано"], 0,
+          "Разновидностите са уеб базирано, виртуална класна стая и компютърно базирано."],
+        ["Какво представляват електронните учебни материали?",
+          ["Материали във вид на файлове, които могат да се ползват и след обучението", "Само печатни учебници", "Тетрадки и химикалки", "Видеоигри"], 0,
+          "Това е едно от предимствата на е-обучението."],
+        ["Коя от изброените е свободна (безплатна) среда за електронно обучение?",
+          ["Moodle", "WebCT", "Nuvvo", "eLecta Live"], 0,
+          "Свободни среди: Moodle, Bazaar, ATutor."],
+        ["Коя система следи напредъка на обучаемите, като данните са достъпни и за преподавателите, и за учениците?",
+          ["VLE", "CMS", "Google Slides", "Outlook"], 0,
+          "VLE – Virtual Learning Environments."]
+      ] }
+  ];
+  /* ---------- край на данните ---------- */
+
+  /* ---------- точки ---------- */
+  const size = ex => ex.kind === "order" ? ex.steps.length : ex.kind === "match" ? ex.groups.reduce((s, g) => s + g.items.length, 0) : ex.items.length;
+  const maxes = {}, scores = {}, shown = {};
+  EXERCISES.forEach((ex, i) => { const k = i + 1; maxes[k] = size(ex); scores[k] = null; shown[k] = false; });
+  function updateTotal() {
+    let sum = 0, max = 0;
+    for (const key in maxes) { max += maxes[key]; if (scores[key] !== null) sum += scores[key]; }
+    $("#total").textContent = "Общо: " + sum + " / " + max + " точки";
+  }
+  function setScore(k, s) {
+    scores[k] = s;
+    $("#tab" + k + " .tscore").textContent = s + "/" + maxes[k];
+    updateTotal();
+  }
+  function feedback(k, ok, extra) {
+    const f = $("#fb" + k), max = maxes[k], all = ok === max;
+    f.className = "feedback " + (all ? "good" : "try");
+    f.textContent = all ? "Отлично! Всичко е вярно." : "Верни: " + ok + " от " + max + ". " + (extra ? extra + " " : "") + "Поправете грешните и проверете отново.";
+  }
+  function info(k, text) { const f = $("#fb" + k); f.className = "feedback info"; f.textContent = text; }
+  function clearFb(k) { const f = $("#fb" + k); f.className = "feedback"; f.textContent = ""; }
+  function lockedCheck(k) {
+    if (!shown[k]) return false;
+    info(k, "Отговорите вече са показани, затова тази проверка не носи точки. Натиснете „Започни отначало“, за да опитате пак.");
+    return true;
+  }
+
+  /* ---------- раздели (генерират се от EXERCISES) ---------- */
+  const nav = $("#exNav"), main = $("#exMain");
+  function showExTab(k) {
+    $$('#exNav [role="tab"]').forEach(t => t.setAttribute("aria-selected", String(t.dataset.tab === k)));
+    $$("#exMain .ex-panel").forEach(p => { p.hidden = p.id !== "ex" + k; });
+  }
+  EXERCISES.forEach((ex, i) => {
+    const k = i + 1;
+    const tab = el("button", {type: "button", id: "tab" + k}, [k + ". " + ex.tab + " ", el("span", {className: "tscore", textContent: "–"})]);
+    tab.setAttribute("role", "tab");
+    tab.dataset.tab = String(k);
+    tab.setAttribute("aria-selected", String(k === 1));
+    tab.setAttribute("aria-controls", "ex" + k);
+    tab.addEventListener("click", () => showExTab(String(k)));
+    nav.appendChild(tab);
+    const btn = (id, cls, text) => el("button", {type: "button", className: cls, id: id + k, textContent: text});
+    const fb = el("div", {className: "feedback", id: "fb" + k});
+    fb.setAttribute("aria-live", "polite");
+    const sec = el("section", {className: "ex-panel", id: "ex" + k}, [
+      el("h3", {className: "ex-title", textContent: ex.title}),
+      el("p", {className: "intro", textContent: ex.intro}),
+      el("div", {className: "ex-body", id: "body" + k}),
+      el("div", {className: "actions"}, [btn("check", "btn", "Провери"), btn("show", "btn sec", "Покажи отговорите"), btn("reset", "btn sec", "Започни отначало")]),
+      fb
+    ]);
+    sec.setAttribute("role", "tabpanel");
+    sec.setAttribute("aria-labelledby", "tab" + k);
+    sec.hidden = k !== 1;
+    main.appendChild(sec);
+  });
+
+  /* ---------- падащи менюта ---------- */
+  function selectFor(options, label) {
+    const s = el("select");
+    s.setAttribute("aria-label", label);
+    s.appendChild(el("option", {value: "", textContent: "– изберете –"}));
+    options.forEach(o => s.appendChild(el("option", {value: o, textContent: o})));
+    s.addEventListener("change", () => { s.classList.remove("ok", "bad"); const m = s.parentNode.querySelector(".mark"); if (m) m.textContent = ""; const h = s.parentNode.querySelector(".hint"); if (h) h.hidden = true; });
+    return s;
+  }
+  function checkSel(s) {
+    const right = s.value === s.dataset.ans, mark = s.parentNode.querySelector(".mark");
+    s.classList.remove("ok", "bad"); s.classList.add(right ? "ok" : "bad");
+    if (mark) { mark.className = "mark " + (right ? "ok" : "bad"); mark.textContent = right ? "✓" : "✗"; mark.setAttribute("aria-label", right ? "вярно" : "грешно"); }
+    const h = s.parentNode.querySelector(".hint"); if (h) h.hidden = right;
+    return right;
+  }
+  function showSel(s) { s.value = s.dataset.ans; checkSel(s); }
+  const checkSelects = box => { let ok = 0; $$("select", box).forEach(s => { if (checkSel(s)) ok++; }); return [ok, ""]; };
+
+  /* ---------- подреждане ---------- */
+  function renumber(list) {
+    const items = $$(".step", list);
+    items.forEach((li, i) => {
+      $(".num", li).textContent = (i + 1) + ".";
+      $(".up", li).disabled = i === 0;
+      $(".down", li).disabled = i === items.length - 1;
+    });
+  }
+  function move(li, dir) {
+    const list = li.parentNode;
+    if (dir < 0 && li.previousElementSibling) list.insertBefore(li, li.previousElementSibling);
+    else if (dir > 0 && li.nextElementSibling) list.insertBefore(li.nextElementSibling, li);
+    $$(".step", list).forEach(s => s.classList.remove("ok", "bad"));
+    li.classList.remove("moved"); void li.offsetWidth; li.classList.add("moved");
+    renumber(list);
+    const same = dir < 0 ? $(".up", li) : $(".down", li);
+    (same.disabled ? $(".mv:not(:disabled)", li) : same).focus();
+  }
+
+  /* ---------- видове упражнения ---------- */
+  const KINDS = {
+    select: {
+      build(ex, box) {
+        const card = el("div", {className: "card"});
+        shuffle(ex.items).forEach(([text, ans, hint]) => {
+          const s = selectFor(ex.opts, text); s.dataset.ans = ans;
+          const row = el("div", {className: "zq"}, [el("span", {className: "zl", textContent: text}), s, el("span", {className: "mark"})]);
+          if (hint) { const h = el("p", {className: "hint", textContent: hint}); h.hidden = true; row.appendChild(h); }
+          card.appendChild(row);
+        });
+        box.appendChild(card);
+      },
+      check: checkSelects,
+      show(box) { $$("select", box).forEach(showSel); $$(".hint", box).forEach(h => { h.hidden = false; }); }
+    },
+    match: {
+      build(ex, box) {
+        const wrap = el("div", {className: ex.groups.length > 1 ? "two" : ""});
+        ex.groups.forEach(g => {
+          const opts = shuffle(Array.from(new Set(g.items.map(d => d[1]))));
+          const card = el("div", {className: "card"}, [el("h3", {textContent: g.title})]);
+          shuffle(g.items).forEach(([term, ans]) => {
+            const s = selectFor(opts, g.title + ": " + term); s.dataset.ans = ans;
+            card.appendChild(el("div", {className: "urow"}, [el("span", {className: "code", textContent: term}), s, el("span", {className: "mark"})]));
+          });
+          wrap.appendChild(card);
+        });
+        box.appendChild(wrap);
+      },
+      check: checkSelects,
+      show(box) { $$("select", box).forEach(showSel); }
+    },
+    toggle: {
+      build(ex, box) {
+        const list = el("div", {className: "vs"});
+        shuffle(ex.items).forEach(([text, ans, hint]) => {
+          const ty = el("button", {type: "button", className: "tg", textContent: ex.labels[0]});
+          const tn = el("button", {type: "button", className: "tg", textContent: ex.labels[1]});
+          ty.dataset.v = "true"; tn.dataset.v = "false";
+          const row = el("div", {className: "vrow"});
+          row.dataset.ans = String(ans);
+          [ty, tn].forEach(t => {
+            t.setAttribute("aria-pressed", "false");
+            t.setAttribute("aria-label", t.textContent + " – " + text);
+            t.addEventListener("click", () => {
+              [ty, tn].forEach(o => { o.setAttribute("aria-pressed", String(o === t)); o.classList.remove("ok", "bad"); });
+              $(".hint", row).hidden = true;
+            });
+          });
+          const h = el("p", {className: "hint", textContent: hint}); h.hidden = true;
+          row.append(el("span", {className: "name" + (ex.mono ? " mono" : ""), textContent: text}), ty, tn, h);
+          list.appendChild(row);
+        });
+        box.appendChild(list);
+      },
+      check(box) {
+        let ok = 0, left = 0;
+        $$(".vrow", box).forEach(r => {
+          const pick = $('.tg[aria-pressed="true"]', r);
+          $$(".tg", r).forEach(t => t.classList.remove("ok", "bad"));
+          if (!pick) { left++; return; }
+          const right = pick.dataset.v === r.dataset.ans;
+          if (right) ok++;
+          pick.classList.add(right ? "ok" : "bad");
+          $(".hint", r).hidden = right;
+        });
+        return [ok, left ? "Без отговор: " + left + "." : ""];
+      },
+      show(box) {
+        $$(".vrow", box).forEach(r => {
+          $$(".tg", r).forEach(t => { const on = t.dataset.v === r.dataset.ans; t.setAttribute("aria-pressed", String(on)); t.classList.remove("ok", "bad"); if (on) t.classList.add("ok"); });
+          $(".hint", r).hidden = false;
+        });
+      }
+    },
+    order: {
+      build(ex, box) {
+        const list = el("ol", {className: "steps"});
+        let order = shuffle(ex.steps.map((_, i) => i));
+        while (order.every((v, i) => v === i)) order = shuffle(order);
+        order.forEach(i => {
+          const up = el("button", {type: "button", className: "mv up", textContent: "▲"});
+          const down = el("button", {type: "button", className: "mv down", textContent: "▼"});
+          const txt = el("span", {className: "txt"}); txt.innerHTML = ex.steps[i];
+          up.setAttribute("aria-label", "Премести нагоре: " + txt.textContent);
+          down.setAttribute("aria-label", "Премести надолу: " + txt.textContent);
+          const li = el("li", {className: "step"}, [el("span", {className: "num"}), txt, up, down]);
+          li.dataset.idx = i;
+          up.addEventListener("click", () => move(li, -1));
+          down.addEventListener("click", () => move(li, 1));
+          list.appendChild(li);
+        });
+        box.appendChild(list);
+        renumber(list);
+      },
+      check(box) {
+        let ok = 0;
+        $$(".step", box).forEach((li, i) => {
+          const right = Number(li.dataset.idx) === i;
+          if (right) ok++;
+          li.classList.remove("ok", "bad"); li.classList.add(right ? "ok" : "bad");
+        });
+        return [ok, "Зелените стъпки са на мястото си."];
+      },
+      show(box) {
+        const list = $(".steps", box);
+        $$(".step", list).sort((a, b) => a.dataset.idx - b.dataset.idx).forEach(li => { list.appendChild(li); li.classList.remove("bad"); li.classList.add("ok"); });
+        renumber(list);
+      }
+    },
+    quiz: {
+      build(ex, box) {
+        const list = el("div", {className: "quiz"});
+        shuffle(ex.items).forEach(([q, answers, right, hint], n) => {
+          const opts = el("div", {className: "opts"});
+          shuffle(answers.map((a, i) => [a, i === right])).forEach(([a, isRight]) => {
+            const b = el("button", {type: "button", className: "opt", textContent: a});
+            b.dataset.right = String(isRight);
+            b.setAttribute("aria-pressed", "false");
+            b.addEventListener("click", () => {
+              $$(".opt", opts).forEach(o => { o.setAttribute("aria-pressed", String(o === b)); o.classList.remove("ok", "bad"); });
+              $(".hint", opts.parentNode).hidden = true;
+            });
+            opts.appendChild(b);
+          });
+          const h = el("p", {className: "hint", textContent: hint}); h.hidden = true;
+          const title = el("h3", {}, [el("span", {className: "letter", textContent: (n + 1) + "."}), q]);
+          list.appendChild(el("div", {className: "q"}, [title, opts, h]));
+        });
+        box.appendChild(list);
+      },
+      check(box) {
+        let ok = 0, left = 0;
+        $$(".q", box).forEach(q => {
+          const pick = $('.opt[aria-pressed="true"]', q);
+          $$(".opt", q).forEach(o => o.classList.remove("ok", "bad"));
+          if (!pick) { left++; return; }
+          const right = pick.dataset.right === "true";
+          if (right) ok++;
+          pick.classList.add(right ? "ok" : "bad");
+          $(".hint", q).hidden = right;
+        });
+        return [ok, left ? "Без отговор: " + left + "." : ""];
+      },
+      show(box) {
+        $$(".q", box).forEach(q => {
+          $$(".opt", q).forEach(o => { const on = o.dataset.right === "true"; o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); if (on) o.classList.add("ok"); });
+          $(".hint", q).hidden = false;
+        });
+      }
+    }
+  };
+
+  function build(k) {
+    const ex = EXERCISES[k - 1], box = $("#body" + k);
+    shown[k] = false;
+    box.innerHTML = "";
+    KINDS[ex.kind].build(ex, box);
+    clearFb(k);
+  }
+  EXERCISES.forEach((ex, i) => {
+    const k = i + 1, kind = KINDS[ex.kind];
+    $("#check" + k).addEventListener("click", () => {
+      if (lockedCheck(k)) return;
+      const [ok, extra] = kind.check($("#body" + k));
+      setScore(k, ok); feedback(k, ok, extra);
+    });
+    $("#show" + k).addEventListener("click", () => {
+      shown[k] = true;
+      kind.show($("#body" + k));
+      info(k, ex.showMsg || "Това са верните отговори с обяснения.");
+    });
+    $("#reset" + k).addEventListener("click", () => build(k));
+    build(k);
+  });
+  updateTotal();
+})();
+    </script>
+
+<!-- fullscreen-toggle: мини бутон горе вдясно за цял екран (виж README). В Moodle iframe-ът трябва да има allowfullscreen, иначе бутонът се скрива сам. -->
+<style>
+#fs-toggle{position:fixed;top:10px;right:10px;z-index:2147483000;width:34px;height:34px;padding:0;border:0;border-radius:8px;background:rgba(15,23,42,.55);color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;opacity:.75;transition:opacity .2s,background .2s}
+#fs-toggle:hover,#fs-toggle:focus-visible{opacity:1;background:rgba(15,23,42,.9)}
+#fs-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<button id="fs-toggle" type="button" title="Цял екран" aria-label="Цял екран"></button>
+<script>
+(function () {
+    var btn = document.getElementById('fs-toggle');
+    var root = document.documentElement;
+    var enter = root.requestFullscreen || root.webkitRequestFullscreen;
+    var exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (!btn || !enter || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) return;
+    var IN = '<svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>';
+    var OUT = '<svg viewBox="0 0 24 24"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></svg>';
+    function active() { return document.fullscreenElement || document.webkitFullscreenElement; }
+    function sync() {
+        btn.innerHTML = active() ? OUT : IN;
+        var t = active() ? 'Изход от цял екран' : 'Цял екран';
+        btn.title = t; btn.setAttribute('aria-label', t);
+    }
+    btn.addEventListener('click', function () {
+        try { active() ? exit.call(document) : enter.call(root); } catch (e) {}
+    });
+    document.addEventListener('fullscreenchange', sync);
+    document.addEventListener('webkitfullscreenchange', sync);
+    sync();
+    btn.style.display = 'inline-flex';
+})();
+</script>
+</body>
+</html>
