@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инсталиране, деинсталиране и идентифициране на хардуерни и софтуерни проблеми - Образователен Портал</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="../../../libs/font-awesome/all.min.css">
+
+    <!-- markmap-embed (интерактивна мисловна карта, вградена по-долу в <script type="text/markdown" id="mindmap-src"> - пан/зуум + клик за разширяване на клонове) -->
+    <link rel="stylesheet" href="../../../libs/markmap-embed.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 2rem;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .header-content { position: relative; z-index: 1; }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p { font-size: 1.1rem; font-weight: 300; opacity: 0.95; }
+
+        .content { padding: 3rem 2.5rem; }
+
+        /* Меню за превключване между активностите */
+        .activity-menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .menu-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.9rem 1.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: white;
+            color: #555;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .menu-btn:hover { border-color: #764ba2; color: #764ba2; }
+
+        .menu-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .tab-panel { display: none; }
+
+        .tab-panel.active {
+            display: block;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        /* ---------- Урок (теория) ---------- */
+        .lesson h2 {
+            font-size: 1.5rem;
+            color: #4c3a8a;
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 3px solid #e9e3f7;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .lesson .lesson-sec > h2:first-child { margin-top: 0; }
+
+        /* Навигация по подтеми (хапчета) */
+        .lesson-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.6rem;
+            margin-bottom: 1.8rem;
+            background: #f5f3ff;
+            border-radius: 24px;
+            position: sticky;
+            top: 0.5rem;
+            z-index: 5;
+        }
+        .lesson-pills .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            border: 2px solid transparent;
+            background: white;
+            color: #4c3a8a;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0,0,0,.08);
+            transition: all .2s ease;
+        }
+        .lesson-pills .pill:hover { border-color: #a78bfa; transform: translateY(-1px); }
+        .lesson-pills .pill:focus-visible { outline: 3px solid #a78bfa; outline-offset: 2px; }
+        .lesson-pills .pill.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .lesson-sec { display: none; }
+        .lesson-sec.active { display: block; animation: slideIn 0.35s ease-out; }
+
+        .lesson-pager {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 2px solid #f1edfa;
+        }
+        .pager-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 2px solid #764ba2;
+            background: white;
+            color: #764ba2;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            padding: 0.5rem 1.1rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+        .pager-btn:hover:not(:disabled) { background: #764ba2; color: white; }
+        .pager-btn:disabled { opacity: .35; cursor: default; }
+        .pager-pos { font-size: 0.9rem; color: #777; font-weight: 600; }
+
+        @media (max-width: 768px) {
+            .lesson-pills { border-radius: 16px; position: static; }
+            .lesson-pills .pill { font-size: 0.85rem; padding: 0.4rem 0.8rem; }
+        }
+        .lesson h2 i { color: #764ba2; }
+        .lesson p { margin-bottom: 1rem; }
+        .lesson .lead { font-size: 1.05rem; }
+
+        .net-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0 1.5rem;
+        }
+        .net-card {
+            border: 2px solid #e2e8f0;
+            border-left: 6px solid var(--brand);
+            border-radius: 14px;
+            padding: 1rem 1.2rem;
+            background: #fff;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .net-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+        .net-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.15rem;
+            margin-bottom: 0.4rem;
+        }
+        .net-card h3 i { color: var(--brand); font-size: 1.6rem; }
+        .net-card .year {
+            margin-left: auto;
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: #f1edfa;
+            color: #4c3a8a;
+            border-radius: 999px;
+            padding: 2px 10px;
+        }
+        .net-card p { margin: 0; font-size: 0.95rem; }
+        .net-card .note { margin-top: 0.5rem; font-size: 0.85rem; color: #666; }
+
+        .highlight-box {
+            background: #f5f3ff;
+            border-left: 5px solid #764ba2;
+            border-radius: 10px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0 1.5rem;
+        }
+
+        .rules {
+            list-style: none;
+            display: grid;
+            gap: 0.6rem;
+            margin: 0.5rem 0 1.5rem;
+        }
+        .rules li {
+            display: flex;
+            gap: 0.8rem;
+            align-items: flex-start;
+            background: #fafafa;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 0.7rem 1rem;
+        }
+        .rules li i { color: #1F7A70; margin-top: 0.3rem; width: 1.2em; text-align: center; }
+        .rules.dont li i { color: #B4501A; }
+
+        .dict-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.5rem 0 1.5rem;
+            font-size: 0.95rem;
+        }
+        .dict-table th, .dict-table td {
+            text-align: left;
+            padding: 0.55rem 0.8rem;
+            border-bottom: 1px solid #eee;
+        }
+        .dict-table th { background: #f1edfa; color: #4c3a8a; }
+        .dict-table td:first-child { font-weight: 700; font-family: ui-monospace, Consolas, "Courier New", monospace; }
+
+        .tasks { padding-left: 1.4rem; }
+        .tasks li { margin-bottom: 0.4rem; }
+
+        /* ---------- Мисловна карта ---------- */
+        .mindmap-wrapper {
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            padding: 1rem;
+            background: #fafafa;
+        }
+        .mindmap-hint { margin: 0 0 0.75rem; font-size: 0.85rem; color: #666; }
+        .mindmap-hint i { color: #764ba2; }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 2rem;
+            text-align: center;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 1rem; }
+            .header h1 { font-size: 2rem; }
+            .header p { font-size: 1rem; }
+            .content { padding: 2rem 1.5rem; }
+            .menu-btn { padding: 0.75rem 1.3rem; font-size: 0.9rem; }
+        }
+
+        /* ---------- Упражнения (всичко е под .ex-app, за да не се бие с обвивката) ---------- */
+        .ex-app{
+          --navy:#4c3a8a; --navy2:#5b3d99; --cream:#F7F5EF; --paper:#FFFDF8; --line:#E4DFD3;
+          --orange:#a78bfa; --orange-d:#B4501A; --teal:#1F7A70; --teal-l:#EAF3F1; --teal-b:#B9D8D1;
+          --text2:#3D4A5C; --muted:#5A6475; --ok-bg:#E3F1EE; --bad-bg:#FCE6D6; --yellow:#FFF1CC;
+        }
+        .ex-app [hidden]{display:none !important}
+        .ex-app .total{background:var(--orange);color:var(--navy);font-weight:800;border-radius:999px;padding:8px 16px;white-space:nowrap}
+        .ex-app .ex-nav{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 0;border-bottom:2px solid var(--line);max-width:1132px;margin:0 auto}
+        .ex-app .ex-nav button{border:2px solid var(--line);border-bottom:none;background:var(--paper);border-radius:12px 12px 0 0;padding:10px 14px;cursor:pointer;font-weight:700;color:var(--text2);display:flex;gap:8px;align-items:center}
+        .ex-app .ex-nav button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+        .ex-app .ex-nav button:focus-visible,.ex-app .btn:focus-visible,.ex-app .tg:focus-visible,.ex-app .opt:focus-visible,.ex-app select:focus-visible,.ex-app input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+        .ex-app .tscore{font-size:.8rem;background:var(--teal-l);color:var(--teal);border-radius:999px;padding:1px 8px}
+        .ex-app .ex-nav button[aria-selected="true"] .tscore{background:var(--navy2);color:#9FD3C7}
+        .ex-app .ex-main{max-width:1132px;margin:0 auto;padding:20px 16px 28px}
+        .ex-app .ex-panel .ex-title{margin:0 0 4px;font-size:1.5rem}
+        .ex-app .intro{margin:0 0 16px;color:var(--text2)}
+        .ex-app .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+        .ex-app .btn{border:2px solid var(--navy);background:var(--navy);color:var(--cream);border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer}
+        .ex-app .btn.sec{background:transparent;color:var(--navy)}
+        .ex-app .feedback{margin-top:14px;padding:12px 16px;border-radius:12px;font-weight:600}
+        .ex-app .feedback:empty{display:none}
+        .ex-app .feedback.good{background:var(--ok-bg);border-left:6px solid var(--teal)}
+        .ex-app .feedback.try{background:var(--bad-bg);border-left:6px solid var(--orange-d)}
+        .ex-app .feedback.info{background:var(--teal-l);border-left:6px solid var(--navy)}
+        .ex-app select{border:2px solid var(--line);border-radius:8px;padding:6px 8px;background:#FFFEFA;width:100%}
+        .ex-app select.ok{border-color:var(--teal);background:var(--ok-bg)}
+        .ex-app select.bad{border-color:var(--orange-d);background:var(--bad-bg)}
+        .ex-app .mark{font-weight:800;width:1.2em;text-align:center}
+        .ex-app .mark.ok{color:var(--teal)}
+        .ex-app .mark.bad{color:var(--orange-d)}
+        .ex-app .hint{margin:4px 0 0;font-size:.92rem;color:var(--teal);font-weight:600}
+        .ex-app .card{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:14px}
+        .ex-app .card h3{margin:0 0 10px;font-size:1.08rem}
+        .ex-app .two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+
+        /* Съпоставяне с падащо меню (упр. 1, 2, 5) */
+        .ex-app .zq{display:grid;grid-template-columns:1fr 260px auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+        .ex-app .zq:first-child{border-top:none}
+        .ex-app .zq .hint{grid-column:1/-1;margin:0}
+        .ex-app .urow{display:grid;grid-template-columns:150px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+        .ex-app .urow:first-child{border-top:none}
+        .ex-app .code{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.95rem;font-weight:700;word-break:break-word}
+
+        /* Правилно/грешно и сигурна/слаба (упр. 3, 4) */
+        .ex-app .vs{display:flex;flex-direction:column;gap:10px}
+        .ex-app .vrow{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center}
+        .ex-app .vrow .name{font-weight:600}
+        .ex-app .vrow .name.mono{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:1.05rem;background:var(--yellow);padding:2px 8px;border-radius:6px;justify-self:start;word-break:break-all}
+        .ex-app .vrow .hint{grid-column:1/-1;margin:2px 0 0}
+        .ex-app .tg{border:2px solid var(--navy);background:transparent;border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:700;min-width:110px}
+        .ex-app .tg[aria-pressed="true"]{background:var(--navy);color:var(--cream)}
+        .ex-app .tg.ok{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-b)}
+        .ex-app .tg.ok::after{content:" ✓"}
+        .ex-app .tg.bad{border-color:var(--orange-d);background:var(--bad-bg);color:var(--orange-d)}
+        .ex-app .tg.bad::after{content:" ✗"}
+
+        /* Тест (упр. 6) */
+        .ex-app .quiz{display:flex;flex-direction:column;gap:14px}
+        .ex-app .q{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:14px}
+        .ex-app .q h3{margin:0 0 10px;font-size:1.05rem}
+        .ex-app .q h3 .letter{color:var(--teal);font-weight:800;margin-right:6px}
+        .ex-app .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+        .ex-app .opt{text-align:left;border:2px solid var(--line);background:#FFFEFA;border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:600}
+        .ex-app .opt[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:var(--cream)}
+        .ex-app .opt.ok{border-color:var(--teal);background:var(--ok-bg);color:var(--navy)}
+        .ex-app .opt.ok::after{content:" ✓";color:var(--teal)}
+        .ex-app .opt.bad{border-color:var(--orange-d);background:var(--bad-bg);color:var(--orange-d)}
+        .ex-app .opt.bad::after{content:" ✗"}
+        .ex-app .q .hint{margin-top:8px}
+
+        @media (max-width:820px){
+          .ex-app .two,.ex-app .opts{grid-template-columns:1fr}
+          .ex-app .vrow{grid-template-columns:1fr 1fr}
+          .ex-app .vrow .name{grid-column:1/-1}
+          .ex-app .zq{grid-template-columns:1fr auto}
+          .ex-app .zq .zl{grid-column:1/-1}
+          .ex-app .urow{grid-template-columns:1fr auto}
+          .ex-app .urow .code{grid-column:1/-1}
+        }
+        .ex-app{font-family:'Montserrat',sans-serif;font-size:16px;line-height:1.45;color:var(--navy);background:var(--cream);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.15);overflow:hidden}
+        .ex-app *{box-sizing:border-box}
+        .ex-app button,.ex-app select{font:inherit;color:inherit}
+        .ex-app .ex-head{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+        .ex-app .ex-head h2{margin:0;font-size:1.25rem;color:#fff}
+        .ex-app .total{background:#fff;color:#4c3a8a}
+        .ex-app .ex-nav,.ex-app .ex-main{max-width:none}
+        /* Стъпки в урока (номерирани) и елементи от интерфейса */
+        .rules.numbered { counter-reset: st; }
+        .rules.numbered li::before {
+            counter-increment: st;
+            content: counter(st);
+            flex: none;
+            width: 1.8em;
+            height: 1.8em;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: grid;
+            place-items: center;
+            margin-top: 0.15rem;
+        }
+        .lesson .ui {
+            font-family: ui-monospace, Consolas, "Courier New", monospace;
+            font-size: 0.92em;
+            font-weight: 600;
+            background: #FFF1CC;
+            padding: 0 5px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+        .lesson .note-small { font-size: 0.88rem; color: #666; }
+        .lesson .note-small i { color: #764ba2; }
+
+        /* Упражнение „подреди стъпките“ */
+        .ex-app .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+        .ex-app .step{display:grid;grid-template-columns:2.2em 1fr auto auto;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:9px 12px}
+        .ex-app .step .num{font-weight:800;color:var(--teal);text-align:center}
+        .ex-app .step .txt b{font-family:ui-monospace,Consolas,"Courier New",monospace;font-weight:700;background:var(--yellow);padding:0 4px;border-radius:4px}
+        .ex-app .step.ok{background:var(--ok-bg);border-color:var(--teal)}
+        .ex-app .step.bad{background:var(--bad-bg);border-color:var(--orange-d)}
+        .ex-app .step.moved{animation:flash .5s ease}
+        @keyframes flash{from{box-shadow:0 0 0 4px var(--orange)}to{box-shadow:0 0 0 0 transparent}}
+        .ex-app .mv{border:2px solid var(--navy);background:transparent;border-radius:8px;width:36px;height:34px;cursor:pointer;font-weight:900}
+        .ex-app .mv:disabled{opacity:.3;cursor:default}
+        .ex-app .mv:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+        @media (max-width:820px){ .ex-app .step{grid-template-columns:2em 1fr auto auto;font-size:.95rem} }
+
+        /* Лаборатория: симулация на търсене във Windows Explorer */
+        .lab-app{font-family:'Montserrat',sans-serif;background:#F7F5EF;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.15);overflow:hidden;color:#4c3a8a;line-height:1.45}
+        .lab-app .lab-head{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between}
+        .lab-app .lab-head h2{margin:0;font-size:1.25rem}
+        .lab-app .lab-head span{font-size:.85rem;opacity:.9}
+        .lab-app .explorer{margin:16px;border:2px solid #E4DFD3;border-radius:12px;background:#fff;overflow:hidden}
+        .lab-app .toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;padding:12px;background:#f5f3ff;border-bottom:2px solid #E4DFD3;align-items:flex-end}
+        .lab-app .toolbar label{display:grid;gap:4px;font-size:.78rem;font-weight:700;color:#5A6475}
+        .lab-app .toolbar label.search{flex:1 1 200px}
+        .lab-app .toolbar label.chk{display:flex;align-items:center;gap:6px;font-size:.85rem;padding-bottom:8px;cursor:pointer}
+        .lab-app input,.lab-app select{font:inherit;font-size:.9rem;font-weight:500;color:#3D4A5C;border:2px solid #E4DFD3;border-radius:8px;padding:6px 8px;background:#fff}
+        .lab-app input:focus-visible,.lab-app select:focus-visible,.lab-app button:focus-visible,.lab-app summary:focus-visible{outline:3px solid #a78bfa;outline-offset:2px}
+        .lab-app .clear{font:inherit;font-weight:700;font-size:.9rem;border:2px solid #4c3a8a;background:#fff;color:#4c3a8a;border-radius:8px;padding:6px 12px;cursor:pointer}
+        .lab-app .clear:hover{background:#4c3a8a;color:#fff}
+        .lab-app .table-wrap{overflow-x:auto}
+        .lab-app table{width:100%;border-collapse:collapse;font-size:.92rem}
+        .lab-app th,.lab-app td{padding:7px 12px;text-align:left;border-bottom:1px solid #eee;white-space:nowrap;color:#3D4A5C}
+        .lab-app th{background:#fafafa}
+        .lab-app th button{font:inherit;font-weight:700;color:#4c3a8a;background:none;border:0;padding:2px 0;cursor:pointer}
+        .lab-app th button:hover{text-decoration:underline}
+        .lab-app td.name{white-space:normal;font-weight:600}
+        .lab-app td.name i{width:1.2em;text-align:center}
+        .lab-app td.num{text-align:right}
+        .lab-app td.empty{text-align:center;color:#888;padding:20px}
+        .lab-app tbody tr:hover td{background:#faf8ff}
+        .lab-app .status{padding:8px 12px;font-size:.85rem;color:#5A6475;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;background:#fafafa}
+        .lab-app .lab-tasks{margin:0 16px 16px;background:#fff;border:2px solid #E4DFD3;border-radius:12px;padding:12px 16px}
+        .lab-app .lab-tasks h3{margin:0 0 8px;font-size:1.05rem}
+        .lab-app details{border-top:1px solid #eee;padding:8px 0}
+        .lab-app summary{cursor:pointer;font-weight:600;color:#3D4A5C}
+        .lab-app details p{margin:6px 0 0 1.2em;color:#1F7A70}
+        .lab-app .pc-story{margin:16px 16px 0;padding:10px 14px;background:#fff;border-left:5px solid #F57D00;border-radius:8px;color:#3D4A5C}
+        .lab-app .pc-story i{color:#F57D00}
+        .lab-app .pc-grid{display:grid;grid-template-columns:290px 1fr;gap:0 16px;align-items:start;margin-right:0}
+        .lab-app .pc-status{margin:16px 0 16px 16px;background:#fff;border:2px solid #E4DFD3;border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+        .lab-app .pc-status h3{margin:4px 0 0;font-size:1rem}
+        .lab-app .meter .mlabel{display:flex;justify-content:space-between;font-size:.82rem;color:#5A6475}
+        .lab-app .meter b{color:#3D4A5C}
+        .lab-app .mbar{height:10px;background:#eee;border-radius:6px;overflow:hidden}
+        .lab-app .mbar i{display:block;height:100%;border-radius:6px;transition:width .4s ease}
+        .lab-app .mbar i.ok{background:#1F7A70}.lab-app .mbar i.warn{background:#F57D00}.lab-app .mbar i.bad{background:#C0392B}
+        .lab-app .facts,.lab-app .diag,.lab-app .pc-log{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:.86rem;color:#3D4A5C}
+        .lab-app .facts i{width:1.3em;color:#764ba2}
+        .lab-app .diag li{color:#C0392B}.lab-app .diag li.ok{color:#1F7A70}
+        .lab-app .pc-verdict{font-weight:700;font-size:.88rem;padding:8px 10px;border-radius:8px;background:#f5f3ff;color:#4c3a8a}
+        .lab-app .pc-verdict.good{background:#e3f4ef;color:#1F7A70}
+        .lab-app .pc-window{margin:16px 16px 16px 0}
+        .lab-app .win-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:#f5f3ff;border-bottom:2px solid #E4DFD3}
+        .lab-app .win-tabs button{font:inherit;font-size:.85rem;font-weight:700;border:2px solid #E4DFD3;background:#fff;color:#4c3a8a;border-radius:8px;padding:6px 10px;cursor:pointer}
+        .lab-app .win-tabs button[aria-selected="true"]{background:#4c3a8a;border-color:#4c3a8a;color:#fff}
+        .lab-app tr.frozen td{background:#fdecea}
+        .lab-app tr.off td{color:#999}
+        .lab-app .tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:6px;padding:1px 7px}
+        .lab-app .tag.ok{background:#e3f4ef;color:#1F7A70}.lab-app .tag.warn{background:#FFF1CC;color:#9a5b00}.lab-app .tag.bad{background:#fdecea;color:#C0392B}
+        .lab-app .tm-btn{font:inherit;font-size:.82rem;font-weight:700;border:2px solid #4c3a8a;background:#fff;color:#4c3a8a;border-radius:7px;padding:3px 10px;cursor:pointer}
+        .lab-app .tm-btn:hover{background:#4c3a8a;color:#fff}
+        .lab-app .tm-btn.danger{border-color:#C0392B;color:#C0392B}.lab-app .tm-btn.danger:hover{background:#C0392B;color:#fff}
+        .lab-app .tm-btn:focus-visible,.lab-app .win-tabs button:focus-visible,.lab-app .tool:focus-visible{outline:3px solid #a78bfa;outline-offset:2px}
+        .lab-app .win-pane[hidden]{display:none}
+        .lab-app .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:14px}
+        .lab-app .tool{font:inherit;display:flex;gap:12px;align-items:center;text-align:left;border:2px solid #E4DFD3;background:#fff;border-radius:12px;padding:12px;cursor:pointer;color:#3D4A5C}
+        .lab-app .tool:hover{border-color:#764ba2;background:#faf8ff}
+        .lab-app .tool i{font-size:1.6rem;color:#764ba2}
+        .lab-app .tool span{display:grid;font-size:.8rem}.lab-app .tool b{font-size:.95rem;color:#4c3a8a}
+        .lab-app .pc-log{padding:0 12px 12px;background:#fafafa}
+        .lab-app .pc-log li{padding:5px 8px;border-radius:6px;background:#fff;border-left:4px solid #a78bfa}
+        .lab-app .pc-log li:not(:first-child){opacity:.6}
+        .lab-app .pc-log li.good{border-color:#1F7A70}.lab-app .pc-log li.warn{border-color:#F57D00}.lab-app .pc-log li.bad{border-color:#C0392B}
+        .lab-app #pcReset{justify-self:start}
+        @media (max-width:860px){ .lab-app .pc-grid{grid-template-columns:1fr} .lab-app .pc-status{margin:16px 16px 0} .lab-app .pc-window{margin:16px} }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-screwdriver-wrench"></i> Инсталиране, деинсталиране и идентифициране на хардуерни и софтуерни проблеми</h1>
+                <p>ИТ - 8 клас · Приложни програми</p>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Меню за активностите -->
+            <div class="activity-menu">
+                <button class="menu-btn active" data-tab="lesson" onclick="showTab('lesson')">
+                    <i class="fas fa-book-open"></i> Урок
+                </button>
+                <button class="menu-btn" data-tab="mindmap" onclick="showTab('mindmap')">
+                    <i class="fas fa-diagram-project"></i> Мисловна карта
+                </button>
+                <button class="menu-btn" data-tab="lab" onclick="showTab('lab')">
+                    <i class="fas fa-flask"></i> Лаборатория
+                </button>
+                <button class="menu-btn" data-tab="exercise" onclick="showTab('exercise')">
+                    <i class="fas fa-pen-to-square"></i> Упражнения
+                </button>
+            </div>
+
+            <!-- Урок (по новия учебник, стр. 38–41 и 43) -->
+            <div id="panel-lesson" class="tab-panel active">
+                <div class="lesson">
+                    <!-- Навигация по подтеми (хапчета) -->
+                    <nav class="lesson-pills" aria-label="Подтеми на урока">
+                        <button type="button" class="pill active" data-sec="apps" aria-pressed="true"><i class="fas fa-shapes"></i> Приложни програми</button>
+                        <button type="button" class="pill" data-sec="licenses" aria-pressed="false"><i class="fas fa-scale-balanced"></i> Лицензи</button>
+                        <button type="button" class="pill" data-sec="download" aria-pressed="false"><i class="fas fa-download"></i> Изтегляне</button>
+                        <button type="button" class="pill" data-sec="install" aria-pressed="false"><i class="fas fa-box-open"></i> Инсталиране</button>
+                        <button type="button" class="pill" data-sec="uninstall" aria-pressed="false"><i class="fas fa-trash-can"></i> Деинсталиране</button>
+                        <button type="button" class="pill" data-sec="expert" aria-pressed="false"><i class="fas fa-user-gear"></i> Като ИТ експерт</button>
+                        <button type="button" class="pill" data-sec="problems" aria-pressed="false"><i class="fas fa-stethoscope"></i> Проблеми</button>
+                        <button type="button" class="pill" data-sec="dictionary" aria-pressed="false"><i class="fas fa-language"></i> Речник</button>
+                        <button type="button" class="pill" data-sec="tasks" aria-pressed="false"><i class="fas fa-list-check"></i> Въпроси и задачи</button>
+                    </nav>
+
+                    <section class="lesson-sec active" id="sec-apps">
+                    <h2><i class="fas fa-shapes"></i> Същността на приложните програми</h2>
+                    <p class="lead"><strong>Приложният софтуер</strong> е вид компютърен софтуер, създаден да изпълнява <strong>конкретни задачи за крайния потребител</strong>. Той работи върху <strong>операционната система</strong> и използва нейните ресурси. Подпомага работа, образование, комуникация, забавление и други нужди чрез удобен графичен интерфейс.</p>
+                    <p>Примери по основни категории:</p>
+                    <div class="net-grid">
+                        <div class="net-card" style="--brand:#2B579A">
+                            <h3><i class="fas fa-briefcase"></i> Офис софтуер</h3>
+                            <p>Текстообработващи програми: <em>Microsoft Word, Google Docs</em><br>Електронни таблици: <em>Microsoft Excel, Google Sheets</em><br>Презентации: <em>PowerPoint, Google Slides</em></p>
+                        </div>
+                        <div class="net-card" style="--brand:#1F7A70">
+                            <h3><i class="fas fa-globe"></i> Интернет софтуер</h3>
+                            <p>Уеббраузъри: <em>Google Chrome, Mozilla Firefox, Microsoft Edge</em><br>Имейл клиенти: <em>Microsoft Outlook, Thunderbird</em></p>
+                        </div>
+                        <div class="net-card" style="--brand:#8E44AD">
+                            <h3><i class="fas fa-photo-film"></i> Мултимедиен софтуер</h3>
+                            <p>Графични редактори: <em>Adobe Photoshop, GIMP</em><br>Видео и аудио плейъри: <em>VLC Media Player, Windows Media Player</em></p>
+                        </div>
+                        <div class="net-card" style="--brand:#F57D00">
+                            <h3><i class="fas fa-video"></i> Комуникационен софтуер</h3>
+                            <p><em>Zoom, Microsoft Teams, Viber</em></p>
+                        </div>
+                        <div class="net-card" style="--brand:#E1306C">
+                            <h3><i class="fas fa-gamepad"></i> Развлекателен софтуер (игри)</h3>
+                            <p><em>Minecraft, Fortnite, The Sims</em></p>
+                        </div>
+                    </div>
+                    <div class="highlight-box">
+                        <strong><i class="fas fa-lightbulb"></i> ИТ иноватор:</strong> Направете мисловна карта „Софтуерът, който използвах днес“ с разклонения <em>Учене, Създаване, Организация, Забавление, Комуникация</em> и добавете под всяко конкретни приложения или сайтове (напр. Canva, Discord, Google Docs, YouTube, Gmail).
+                    </div>
+                    </section>
+
+                    <section class="lesson-sec" id="sec-licenses">
+                    <h2><i class="fas fa-scale-balanced"></i> Софтуерни лицензи – видове и значение</h2>
+                    <p class="lead">Софтуерът е интелектуален продукт, защитен от <strong>закона за авторското право</strong>. Когато използваме програма, приемаме нейния <strong>лиценз</strong> – споразумение, което определя при какви условия можем да я използваме. Нарушаването на тези условия може да доведе до правни последици.</p>
+                    <div class="net-grid">
+                        <div class="net-card" style="--brand:#C0392B">
+                            <h3><i class="fas fa-sack-dollar"></i> Комерсиален (Proprietary)</h3>
+                            <p>Срещу заплащане и при строги ограничения, които забраняват копирането му (<em>Microsoft Windows, Adobe Photoshop</em>):</p>
+                            <ul>
+                                <li><strong>еднократен</strong> – плащаме веднъж, ползваме завинаги;</li>
+                                <li><strong>абонаментен</strong> – плащаме редовно, при спиране на плащането спира достъпът;</li>
+                                <li><strong>лимитиран</strong> по устройства/потребители – определен брой инсталации.</li>
+                            </ul>
+                        </div>
+                        <div class="net-card" style="--brand:#2E86C1">
+                            <h3><i class="fas fa-gift"></i> Безплатен (Freeware)</h3>
+                            <p>Безплатен за ползване, но <strong>остава собственост на създателя</strong> си (<em>Adobe Acrobat Reader, Google Chrome</em>).</p>
+                        </div>
+                        <div class="net-card" style="--brand:#1F7A70">
+                            <h3><i class="fas fa-code-branch"></i> Свободен с отворен код (Free and Open-Source)</h3>
+                            <p>Дава право да се <strong>използва свободно, да се изучава</strong> как работи, <strong>да се модифицира и разпространява</strong> (<em>LibreOffice</em> – алтернатива на MS Office, <em>GIMP</em> – алтернатива на Photoshop).</p>
+                        </div>
+                        <div class="net-card" style="--brand:#F57D00">
+                            <h3><i class="fas fa-hourglass-half"></i> Пробен (Shareware/Trialware)</h3>
+                            <p>Безплатно за <strong>определено време</strong> (напр. 30 дни) или с ограничени функции. След изтичане на срока – трябва да се плати.</p>
+                        </div>
+                        <div class="net-card" style="--brand:#8E44AD">
+                            <h3><i class="fas fa-rectangle-ad"></i> Рекламен (Adware)</h3>
+                            <p>Предлага се безплатно, но <strong>съдържа реклами</strong>. Понякога е натрапчив и може да добавя <strong>нежелани приложения</strong>. Внимавайте!</p>
+                        </div>
+                    </div>
+                    <div class="highlight-box">
+                        <strong><i class="fas fa-image"></i> Пример:</strong> Трябва ви програма за редактиране на снимки за училищен проект. Истинското ИТ решение изисква преценка на нуждите, бюджета и условията на лиценза:
+                        <ul>
+                            <li>без бюджет – свободен софтуер с отворен код, напр. <em>GIMP</em>;</li>
+                            <li>просто и бързо решение – безплатен софтуер (Freeware) като <em>Paint.NET</em> или <em>IrfanView</em>.</li>
+                        </ul>
+                    </div>
+                    </section>
+
+                    <section class="lesson-sec" id="sec-download">
+                    <h2><i class="fas fa-download"></i> Търсене на програми и изтегляне от официален източник</h2>
+                    <p class="lead">Първата стъпка е програмата да бъде <strong>открита и изтеглена</strong>. Търсим нейния <strong>официален сайт</strong>. Добра практика е след името на програмата в търсачката да добавим думата <span class="ui">official</span>.</p>
+                    <p>Например за уеббраузъра Opera с вграден изкуствен интелект търсим <span class="ui">Opera One official</span>. Сред резултатите ще откриете линка към официалния сайт.</p>
+                    <ul class="rules">
+                        <li><i class="fas fa-circle-check"></i><span>Официалните сайтове и магазини <strong>гарантират автентична версия</strong> без злонамерени модификации.</span></li>
+                        <li><i class="fas fa-triangle-exclamation"></i><span>Програма от непознат сайт може да съдържа <strong>вируси или нежелан софтуер</strong>.</span></li>
+                        <li><i class="fas fa-hand"></i><span>Внимавайте за <strong>фалшиви бутони</strong> за изтегляне (DOWNLOAD), рекламни линкове и подозрителни сайтове.</span></li>
+                    </ul>
+                    <div class="highlight-box">
+                        <strong><i class="fas fa-shield-halved"></i> Съвети за сигурна инсталация в Windows</strong>
+                        <ul>
+                            <li>Преди да инсталираме програма, проверяваме дали няма <strong>друга нейна версия</strong> – при нужда първо я деинсталираме или обновяваме.</li>
+                            <li><strong>Антивирусната защита</strong> автоматично сканира изтегления файл. При предупреждение спираме и го проверяваме.</li>
+                            <li>Често се предлагат <strong>допълнителни компоненти</strong>, които не са ни нужни – избираме <span class="ui">Custom</span>/Персонализирана инсталация и премахваме излишните отметки.</li>
+                        </ul>
+                    </div>
+                    </section>
+
+                    <section class="lesson-sec" id="sec-install">
+                    <h2><i class="fas fa-box-open"></i> Инсталиране на приложения</h2>
+                    <p class="lead">Различните операционни системи имат собствени начини за инсталиране, но принципът е един и същ: чрез <strong>инсталиране</strong> добавяме ново приложение, а чрез <strong>деинсталиране</strong> го премахваме.</p>
+                    <p>Преди да започнем, проверяваме дали системата отговаря на <strong>изискванията</strong> на програмата, дали не е нужен допълнителен софтуер, и четем внимателно указанията и <strong>лицензионното споразумение</strong>.</p>
+                    <p>В Windows обикновено се изтегля изпълним файл (<span class="ui">.exe</span> или <span class="ui">.msi</span>) от официален сайт. <strong>Инсталационният съветник</strong> (Setup Wizard) показва процеса – приемат се условията, избира се място за програмата и при нужда се създава пряк път на работния плот или в Start менюто.</p>
+                    <h3><i class="fas fa-shoe-prints"></i> Пример: инсталиране на Opera One</h3>
+                    <ul class="rules numbered">
+                        <li><span>Сваляме файла <span class="ui">OperaSetup.exe</span> от сайта <span class="ui">Opera.com</span>.</span></li>
+                        <li><span>Стартираме го и разрешаваме на Windows да направи промени (<span class="ui">Yes</span> в прозореца за контрол на потребителските акаунти). Инсталационният прозорец изтегля нужните файлове и настройва браузъра.</span></li>
+                        <li><span>Следваме стъпките с <span class="ui">Next</span> (Следващ), а накрая натискаме <span class="ui">Finish</span> (Готово).</span></li>
+                        <li><span>Програмата се добавя в списъка с приложения и може да се стартира от Start менюто или от пряк път.</span></li>
+                    </ul>
+                    <p class="note-small"><i class="fas fa-mobile-screen"></i> На смартфон приложенията се инсталират от магазина за приложения (напр. Google Play Store за Android) – търсим приложението, проверяваме издателя и натискаме <em>Инсталирай</em>.</p>
+                    </section>
+
+                    <section class="lesson-sec" id="sec-uninstall">
+                    <h2><i class="fas fa-trash-can"></i> Деинсталиране на приложения</h2>
+                    <p class="lead">За да премахнем инсталирана програма, използваме <strong>вградените инструменти на Windows</strong>. Има два основни начина:</p>
+                    <div class="net-grid">
+                        <div class="net-card" style="--brand:#2E86C1">
+                            <h3><i class="fas fa-sliders"></i> 1. Чрез Control Panel</h3>
+                            <ul>
+                                <li>Отворете <span class="ui">Programs and Features</span> (Деинсталиране на програми).</li>
+                                <li>Намерете програмата в списъка.</li>
+                                <li>Маркирайте я, натиснете <span class="ui">Uninstall</span> и следвайте указанията.</li>
+                            </ul>
+                        </div>
+                        <div class="net-card" style="--brand:#764ba2">
+                            <h3><i class="fab fa-windows"></i> 2. Чрез Start менюто</h3>
+                            <ul>
+                                <li>Отворете <span class="ui">Start</span>.</li>
+                                <li>Намерете приложението по име.</li>
+                                <li>С десен бутон изберете <span class="ui">Uninstall</span>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="highlight-box">
+                        <strong><i class="fas fa-user-shield"></i> Важно:</strong> За инсталиране и деинсталиране на софтуер са нужни <strong>администраторски права</strong>. При деинсталиране на дадена програма останалият инсталиран софтуер <strong>не се засяга</strong>.
+                    </div>
+                    </section>
+
+                    <section class="lesson-sec" id="sec-expert">
+                    <h2><i class="fas fa-user-gear"></i> Как да мислим и действаме като ИТ експерти</h2>
+                    <p class="lead">Работата със софтуер изисква внимание, отговорност и информирани решения. За да избегнем проблеми със <strong>сигурността, производителността и стабилността</strong> на системата, прилагаме добри ИТ практики.</p>
+                    <h3>1. Правилно изтегляне и инсталиране</h3>
+                    <ul class="rules">
+                        <li><i class="fas fa-building-shield"></i><span>Софтуер се изтегля <strong>само от официалните сайтове</strong> на производителя.</span></li>
+                        <li><i class="fas fa-magnifying-glass"></i><span>При търсене използваме ключови думи като <span class="ui">official site</span>, <span class="ui">download</span> (напр. <em>Firefox official site</em> от <em>mozilla.org</em>).</span></li>
+                        <li><i class="fas fa-hand"></i><span>Внимаваме за фалшиви бутони DOWNLOAD, рекламни линкове и подозрителни сайтове.</span></li>
+                    </ul>
+                    <h3>2. Управление на инсталираните програми</h3>
+                    <p>Когато компютърът работи бавно, няма свободно място или често блокира, една от най-честите причини са <strong>многото неизползвани програми</strong> – „<strong>дигитално задръстване</strong>“. Правилното деинсталиране на ненужния софтуер е първата и най-важна стъпка.</p>
+                    <ul class="rules numbered">
+                        <li><span><strong>Идентифициране на ненужни програми</strong> – отворете <span class="ui">Настройки → Приложения</span> и преценете кои програми не използвате.</span></li>
+                        <li><span><strong>Правилна деинсталация</strong> – чрез вградените инструменти на операционната система.</span></li>
+                        <li><span><strong>Очаквани резултати</strong>: повече свободно дисково пространство; по-висока производителност; по-малко конфликти между стари и нови програми; по-висока сигурност чрез премахване на остарял софтуер.</span></li>
+                    </ul>
+                    <h3>3. Стратегическо мислене</h3>
+                    <ul class="rules">
+                        <li><i class="fas fa-chess"></i><span>Експертният подход включва не само технически умения, но и <strong>разумно планиране и оценяване на риска</strong>.</span></li>
+                        <li><i class="fas fa-rotate"></i><span><strong>Редовните актуализации</strong> отстраняват грешки и намаляват уязвимостите.</span></li>
+                        <li><i class="fas fa-scale-balanced"></i><span>Софтуерът се избира <strong>според нуждите, не според популярността</strong> – често има безплатни алтернативи.</span></li>
+                        <li><i class="fas fa-gears"></i><span>Управлението на софтуера е <strong>постоянен процес</strong> – контрол, оптимизация и отговорно използване на ресурсите.</span></li>
+                    </ul>
+                    <div class="highlight-box">
+                        <strong><i class="fas fa-route"></i> Жизнен цикъл на софтуера:</strong> намиране → изтегляне и инсталиране → настройки и разрешения → използване и наблюдение → актуализации и защита → оптимизация и поддръжка → деинсталиране (при нужда).
+                    </div>
+                    </section>
+
+                    <section class="lesson-sec" id="sec-problems">
+                    <h2><i class="fas fa-stethoscope"></i> Когато компютърът „замръзне“ или не отговаря</h2>
+                    <p class="lead">Когато компютърът спре да реагира, обикновено една или повече програми са блокирали или системата е претоварена. Първо откриваме <strong>причината</strong>, после прилагаме правилните стъпки.</p>
+                    <ul class="rules numbered">
+                        <li><span><strong>Проверка за блокирали приложения.</strong> <span class="ui">Ctrl + Shift + Esc</span> отваря <strong>Диспечера на задачите</strong> (Task Manager). Търсим програми със състояние <span class="ui">Not Responding</span>/Не отговаря, маркираме ги и натискаме <span class="ui">End Task</span>/Затвори задача.</span></li>
+                        <li><span><strong>Рестартиране на системата.</strong> Изчиства оперативната памет, спира временно натоварващи процеси и връща системата в нормално състояние.</span></li>
+                        <li><span><strong>Проверка за вируси и нежелан софтуер.</strong> Стартираме антивирусна програма и правим пълно сканиране.</span></li>
+                        <li><span><strong>Свободно място и стартиращи програми.</strong> Проверяваме свободното място на диска. В <span class="ui">Task Manager → Startup</span> изключваме ненужните приложения, които се отварят автоматично с Windows.</span></li>
+                        <li><span><strong>Хардуерен проблем с оперативната памет.</strong> Ако компютърът често замръзва, рестартира се сам или дава странни грешки, вероятно има проблем с RAM. Проверяваме с вградения инструмент <span class="ui">Windows Memory Diagnostic</span> → <span class="ui">Restart now and check for problems</span> или с външната програма <span class="ui">MemTest86</span>.</span></li>
+                    </ul>
+                    <div class="net-grid">
+                        <div class="net-card" style="--brand:#1F7A70">
+                            <h3><i class="fas fa-code"></i> Софтуерни проблеми</h3>
+                            <p>Блокирала програма, вируси и реклами, много стартиращи програми, пълен диск, конфликти между стари и нови програми.</p>
+                        </div>
+                        <div class="net-card" style="--brand:#C0392B">
+                            <h3><i class="fas fa-microchip"></i> Хардуерни проблеми</h3>
+                            <p>Повредена оперативна памет (RAM) – чести замръзвания, самоволни рестарти, странни грешки. Откриват се с диагностични инструменти.</p>
+                        </div>
+                    </div>
+                    <p>Резултатът от правилната диагностика е по-бърза реакция на системата, освободена оперативна памет и по-стабилна работа.</p>
+                    <div class="highlight-box">
+                        <strong><i class="fas fa-flask"></i> Пробвайте!</strong> В таба <strong>Лаборатория</strong> има бавен компютър с проблеми – поправете го като ИТ експерт.
+                    </div>
+                    </section>
+
+                    <section class="lesson-sec" id="sec-dictionary">
+                    <h2><i class="fas fa-language"></i> Речник</h2>
+                    <table class="dict-table">
+                        <thead><tr><th>Дума</th><th>Произношение</th><th>Значение</th></tr></thead>
+                        <tbody>
+                            <tr><td>license</td><td>лайсънс</td><td>лиценз, разрешение</td></tr>
+                            <tr><td>proprietary</td><td>проприетъри</td><td>собственически, комерсиален</td></tr>
+                            <tr><td>open source</td><td>оупън сорс</td><td>с отворен код</td></tr>
+                            <tr><td>trial</td><td>трайъл</td><td>пробен</td></tr>
+                            <tr><td>setup wizard</td><td>сетъп уизърд</td><td>инсталационен съветник</td></tr>
+                            <tr><td>uninstall</td><td>ънинстол</td><td>деинсталиране, премахване</td></tr>
+                            <tr><td>not responding</td><td>нот рипондинг</td><td>не отговаря</td></tr>
+                            <tr><td>end task</td><td>енд таск</td><td>затвори задачата</td></tr>
+                            <tr><td>startup</td><td>стартъп</td><td>стартиране (заедно с Windows)</td></tr>
+                        </tbody>
+                    </table>
+                    </section>
+
+                    <section class="lesson-sec" id="sec-tasks">
+                    <h2><i class="fas fa-list-check"></i> Въпроси и задачи</h2>
+                    <ol class="tasks">
+                        <li>Какво представляват приложните програми и каква е тяхната основна цел?</li>
+                        <li>Коя е последната приложна програма, която използвахте днес? За какво ви помогна?</li>
+                        <li>Каква е основната разлика между софтуер с лиценз Freeware и софтуер с лиценз Free and Open-Source?</li>
+                        <li>Защо е важно винаги да се изтегля софтуер от официалния уебсайт на производителя?</li>
+                        <li>Посочете софтуерни продукти, които сте инсталирали успешно. Различават ли се инсталационните стъпки при компютър и смартфон?</li>
+                        <li>Открийте в интернет стъпките за премахване на приложение от смартфон. Различават ли се от тези за компютър?</li>
+                        <li>В интернет ви излиза съобщение за програма <em>SuperBooster Turbo X Pro FREE 2025</em>, която „ускорява компютъра 10 пъти“. Ще я инсталирате ли веднага? Обосновете отговора си.</li>
+                        <li>Приятел ви моли да му „поправите“ компютъра – бавен е и постоянно излизат странни реклами. Напишете план в 3 конкретни стъпки, които ще направите, ПРЕДИ да инсталирате каквато и да е „почистваща програма“.</li>
+                        <li>Опишете какво трябва да направи ИТ експерт на всеки етап: намиране, изтегляне и инсталация, настройки и разрешения, използване и наблюдение, актуализации и защита, оптимизация и поддръжка, деинсталиране.</li>
+                        <li><strong>ИТ мисия:</strong> Трябва да направите презентация, но нямате лиценз за PowerPoint и не искате пиратски софтуер. Опишете поне два законни начина – коя платформа ще използвате, какви са предимствата и недостатъците спрямо PowerPoint и кога бихте избрали платения продукт.</li>
+                    </ol>
+                    </section>
+
+                    <!-- Предишна / следваща подтема -->
+                    <div class="lesson-pager">
+                        <button type="button" class="pager-btn" id="secPrev"><i class="fas fa-arrow-left"></i> Предишна</button>
+                        <span class="pager-pos" id="secPos" aria-live="polite"></span>
+                        <button type="button" class="pager-btn" id="secNext">Следваща <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Мисловна карта (интерактивна; изходният mermaid mindmap е в <script id="mindmap-src"> по-долу, рендира се чрез markmap-embed) -->
+            <div id="panel-mindmap" class="tab-panel">
+                <div class="mindmap-wrapper">
+                    <p class="mindmap-hint"><i class="fas fa-circle-info"></i> Кликни върху възел, за да разгънеш/свиеш клона му. Плъзгай за преместване, скрол/бутоните долу вдясно за мащаб.</p>
+                    <div class="markmap-host">
+                        <svg id="mindmap-svg"></svg>
+                        <div class="markmap-toolbar-host"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Упражнения (интерактивни, с точки) -->
+            <div id="panel-exercise" class="tab-panel">
+                <div class="ex-app">
+                    <div class="ex-head">
+                        <h2><i class="fas fa-pen-to-square"></i> Упражнения</h2>
+                        <div class="total" id="total" aria-live="polite">Общо: 0 / 0 точки</div>
+                    </div>
+<div class="ex-nav" role="tablist" aria-label="Упражнения" id="exNav"></div>
+<div class="ex-main" id="exMain"></div>
+                </div>
+            </div>
+
+            <!-- Лаборатория: бавният компютър (симулация, само в паметта) -->
+            <div id="panel-lab" class="tab-panel">
+                <div class="lab-app">
+                    <div class="lab-head">
+                        <h2><i class="fas fa-flask"></i> Лаборатория: поправете бавния компютър</h2>
+                        <span>Симулация – нищо не се променя на вашия компютър</span>
+                    </div>
+                    <p class="pc-story"><i class="fas fa-comment-dots"></i> Приятел ви моли за помощ: „Компютърът ми е много бавен, Writer замръзна, дискът е пълен и постоянно изскачат реклами!“ Поправете го като ИТ експерт – без да повредите системата.</p>
+                    <div class="pc-grid">
+                        <aside class="pc-status" aria-label="Състояние на компютъра">
+                            <h3><i class="fas fa-gauge-high"></i> Състояние</h3>
+                            <div class="meter"><div class="mlabel"><span>Процесор (CPU)</span><b id="pcCpu"></b></div><div class="mbar"><i id="pcCpuBar"></i></div></div>
+                            <div class="meter"><div class="mlabel"><span>Памет (RAM)</span><b id="pcRam"></b></div><div class="mbar"><i id="pcRamBar"></i></div></div>
+                            <div class="meter"><div class="mlabel"><span>Свободно на диска</span><b id="pcDisk"></b></div><div class="mbar"><i id="pcDiskBar"></i></div></div>
+                            <ul class="facts">
+                                <li><i class="fas fa-hourglass-start"></i> Стартиране: <b id="pcBoot"></b></li>
+                                <li><i class="fas fa-rectangle-ad"></i> Реклами: <b id="pcAds"></b></li>
+                            </ul>
+                            <h3><i class="fas fa-stethoscope"></i> Диагноза</h3>
+                            <ul class="diag" id="pcDiag"></ul>
+                            <div class="pc-verdict" id="pcVerdict" aria-live="polite"></div>
+                            <button type="button" class="clear" id="pcReset"><i class="fas fa-rotate-left"></i> Започни отначало</button>
+                        </aside>
+                        <div class="explorer pc-window">
+                            <div class="win-tabs" role="tablist" aria-label="Инструменти">
+                                <button type="button" role="tab" data-pane="proc" aria-selected="true"><i class="fas fa-list"></i> Task Manager – Processes</button>
+                                <button type="button" role="tab" data-pane="startup" aria-selected="false"><i class="fas fa-power-off"></i> Task Manager – Startup</button>
+                                <button type="button" role="tab" data-pane="apps" aria-selected="false"><i class="fas fa-sliders"></i> Programs and Features</button>
+                                <button type="button" role="tab" data-pane="tools" aria-selected="false"><i class="fas fa-toolbox"></i> Инструменти</button>
+                            </div>
+                            <div class="win-pane" id="pane-proc">
+                                <div class="table-wrap"><table>
+                                    <thead><tr><th>Name</th><th>Status</th><th class="num">CPU</th><th class="num">Memory</th><th></th></tr></thead>
+                                    <tbody id="pcProc"></tbody>
+                                </table></div>
+                            </div>
+                            <div class="win-pane" id="pane-startup" hidden>
+                                <div class="table-wrap"><table>
+                                    <thead><tr><th>Name</th><th>Publisher</th><th>Startup impact</th><th>Status</th><th></th></tr></thead>
+                                    <tbody id="pcStart"></tbody>
+                                </table></div>
+                            </div>
+                            <div class="win-pane" id="pane-apps" hidden>
+                                <div class="table-wrap"><table>
+                                    <thead><tr><th>Name</th><th>Publisher</th><th class="num">Size</th><th>Last used</th><th></th></tr></thead>
+                                    <tbody id="pcApps"></tbody>
+                                </table></div>
+                            </div>
+                            <div class="win-pane tools" id="pane-tools" hidden>
+                                <button type="button" class="tool" id="pcScan"><i class="fas fa-shield-virus"></i><span><b>Антивирусна проверка</b>Пълно сканиране за вируси и нежелан софтуер</span></button>
+                                <button type="button" class="tool" id="pcMem"><i class="fas fa-memory"></i><span><b>Windows Memory Diagnostic</b>Restart now and check for problems</span></button>
+                                <button type="button" class="tool" id="pcRestart"><i class="fas fa-power-off"></i><span><b>Рестартирай</b>Изчиства оперативната памет</span></button>
+                            </div>
+                            <div class="status"><span><i class="fas fa-terminal"></i> Последно действие:</span></div>
+                            <ul class="pc-log" id="pcLog" aria-live="polite"></ul>
+                        </div>
+                    </div>
+                    <div class="lab-tasks">
+                        <h3><i class="fas fa-list-check"></i> Задачи</h3>
+                        <details><summary>1. Writer не отговаря. Как ще го затворите, без да рестартирате?</summary><p>Task Manager – Processes → LibreOffice Writer (Not responding) → <strong>End task</strong>.</p></details>
+                        <details><summary>2. Какво откри антивирусната проверка?</summary><p>Два нежелани (рекламни) софтуера: <strong>SuperBooster Turbo X Pro FREE 2025</strong> и <strong>Coupon Finder Toolbar</strong>. Те натоварват процесора и показват реклами.</p></details>
+                        <details><summary>3. Защо End task на SuperBooster не е достатъчно?</summary><p>Програмата е в <strong>Startup</strong> и се стартира отново след рестарт. Трябва да се <strong>деинсталира</strong> от Programs and Features.</p></details>
+                        <details><summary>4. Кои ненужни програми ще освободят най-много място?</summary><p>Неизползваните от години: <strong>Racing Mania 2019 Demo</strong> (14,5 GB), <strong>PhotoPro Editor (изтекъл пробен)</strong> (3,2 GB), <strong>Video Converter 2014</strong> (2,6 GB).</p></details>
+                        <details><summary>5. Кои програми НЕ трябва да премахвате и защо?</summary><p>Системните: <strong>Windows Security</strong> (антивирусна защита), <strong>Intel Graphics Driver</strong> (без него екранът работи лошо), <strong>Microsoft Visual C++ Redistributable</strong> (нужен на други програми), както и процеса <strong>Windows Explorer</strong>. Също програмите, които приятелят ви използва (LibreOffice, Zoom, VLC).</p></details>
+                        <details><summary>6. Показва ли Windows Memory Diagnostic хардуерен проблем?</summary><p>Не – паметта е изправна. Проблемите на този компютър са <strong>софтуерни</strong>.</p></details>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2026 Образователен Портал | Създадено с ❤️ за ученето</p>
+        </div>
+    </div>
+
+    <script>
+        // Случаен фон на страницата от папка backgrounds/
+        (function () {
+            const backgrounds = [
+                '../../../backgrounds/IT.jpg',
+                '../../../backgrounds/Informatics.jpg',
+                '../../../backgrounds/Lessons.jpg',
+                '../../../backgrounds/Malta.jpg',
+                '../../../backgrounds/Modul1.jpg',
+                '../../../backgrounds/Modul2.jpg',
+                '../../../backgrounds/Modul2.png',
+                '../../../backgrounds/Modul3.jpg',
+                '../../../backgrounds/Modul4.jpg',
+                '../../../backgrounds/Other.jpg',
+                '../../../backgrounds/Start.jpg'
+            ];
+            const pick = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+            document.body.style.backgroundImage =
+                `linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.45)), url('${pick}')`;
+        })();
+    </script>
+
+    <!-- Изходен код на мисловната карта (mermaid mindmap) - вграден, за да е урокът в един файл -->
+    <script type="text/markdown" id="mindmap-src">
+```mermaid
+mindmap
+  root((Инсталиране, деинсталиране и проблеми))
+    Приложни програми
+      Работят върху ОС
+      Офис – Word, Excel, Slides
+      Интернет – браузъри, имейл
+      Мултимедия – GIMP, VLC
+      Комуникация – Zoom, Teams, Viber
+      Игри – Minecraft
+    Лицензи
+      Комерсиален
+        Еднократен
+        Абонаментен
+        Лимитиран
+      Безплатен – Freeware
+      Свободен с отворен код
+      Пробен – Trialware
+      Рекламен – Adware
+    Изтегляне
+      Официален сайт
+      Ключова дума official
+      Фалшиви бутони DOWNLOAD
+      Custom инсталация
+    Инсталиране
+      .exe или .msi
+      Setup Wizard
+      Изисквания и лиценз
+      Администраторски права
+    Деинсталиране
+      Control Panel – Programs and Features
+      Start меню – Uninstall
+      Останалите програми не се засягат
+    ИТ експерт
+      Дигитално задръстване
+      Ненужни програми
+      Актуализации
+      Избор според нуждите
+      Жизнен цикъл на софтуера
+    Замръзнал компютър
+      Task Manager – Ctrl+Shift+Esc
+        Not Responding
+        End Task
+      Рестартиране
+      Антивирусна проверка
+      Свободно място и Startup
+      RAM – хардуерен проблем
+        Windows Memory Diagnostic
+        MemTest86
+```
+    </script>
+
+    <!-- markmap-embed: рендира вградената мисловна карта (#mindmap-src) като интерактивна (пан/зуум + клик за разгъване/свиване) карта -->
+    <script src="../../../libs/markmap-embed.js"></script>
+    <script>
+        const mindmapInitialized = { mindmap: false };
+
+        // Показва избраната активност и затваря предишната.
+        // markmap измерва контейнера при инициализация - затова "active" (display:block)
+        // се слага ПРЕДИ renderMermaidMindmap(), а веднъж инициализирана карта не се пресъздава.
+        function showTab(name) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+
+            document.getElementById('panel-' + name).classList.add('active');
+            document.querySelector(`.menu-btn[data-tab="${name}"]`).classList.add('active');
+
+            if (name === 'mindmap' && !mindmapInitialized.mindmap) {
+                mindmapInitialized.mindmap = true;
+                // markmap-embed.js чете .md чрез fetch() - подаваме вградения текст като data: URL
+                const mindmapSource = document.getElementById('mindmap-src').textContent;
+                renderMermaidMindmap('mindmap-svg', 'data:text/markdown;charset=utf-8,' + encodeURIComponent(mindmapSource));
+            }
+
+            window.dispatchEvent(new Event('resize'));
+        }
+
+        // Таб „Урок“: хапчета за подтемите + бутони Предишна/Следваща
+        (function () {
+            const pills = Array.from(document.querySelectorAll('.lesson-pills .pill'));
+            const prev = document.getElementById('secPrev');
+            const next = document.getElementById('secNext');
+            const pos = document.getElementById('secPos');
+            let current = 0;
+
+            function showSection(i, scroll) {
+                current = i;
+                pills.forEach((p, j) => {
+                    const on = j === i;
+                    p.classList.toggle('active', on);
+                    p.setAttribute('aria-pressed', String(on));
+                    document.getElementById('sec-' + p.dataset.sec).classList.toggle('active', on);
+                });
+                prev.disabled = i === 0;
+                next.disabled = i === pills.length - 1;
+                pos.textContent = (i + 1) + ' / ' + pills.length;
+                if (scroll) document.querySelector('.lesson-pills').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            pills.forEach((p, i) => p.addEventListener('click', () => showSection(i, false)));
+            prev.addEventListener('click', () => showSection(current - 1, true));
+            next.addEventListener('click', () => showSection(current + 1, true));
+            showSection(0, false);
+        })();
+    </script>
+
+    <script>
+        // Упражнения: генерират се от EXERCISES; проверка, показване на отговорите и точки (само в паметта - без localStorage)
+(function(){
+  "use strict";
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const el = (tag, props, kids) => { const e = document.createElement(tag); Object.assign(e, props || {}); (kids || []).forEach(k => e.append(k)); return e; };
+
+  /* ---------- данни ---------- */
+  // kind: select (описание → избор), order (подреди стъпките), toggle (два бутона),
+  //       match (съпоставяне по групи), quiz (избор от 4 отговора)
+  const EXERCISES = [
+    { kind: "select", tab: "Категории софтуер", title: "От коя категория е приложението?",
+      intro: "За всяко приложение изберете категорията приложен софтуер, към която принадлежи.",
+      opts: ["Офис", "Интернет", "Мултимедиен", "Комуникационен", "Развлекателен"],
+      items: [
+        ["Microsoft Word", "Офис", "Текстообработваща програма."],
+        ["Google Sheets", "Офис", "Електронни таблици."],
+        ["Mozilla Firefox", "Интернет", "Уеббраузър."],
+        ["Thunderbird", "Интернет", "Имейл клиент."],
+        ["GIMP", "Мултимедиен", "Графичен редактор."],
+        ["VLC Media Player", "Мултимедиен", "Видео и аудио плейър."],
+        ["Microsoft Teams", "Комуникационен", "Видеосрещи и чат."],
+        ["Viber", "Комуникационен", "Съобщения и разговори."],
+        ["Minecraft", "Развлекателен", "Игра."],
+        ["Google Slides", "Офис", "Презентации."]
+      ] },
+
+    { kind: "select", tab: "Вид лиценз", title: "Какъв е лицензът?",
+      intro: "Прочетете описанието и изберете вида софтуерен лиценз.",
+      opts: ["Комерсиален", "Безплатен (Freeware)", "Свободен с отворен код", "Пробен (Trialware)", "Рекламен (Adware)"],
+      items: [
+        ["Microsoft Windows – плаща се, копирането е забранено.", "Комерсиален", "Proprietary – срещу заплащане и със строги ограничения."],
+        ["Adobe Acrobat Reader – безплатен, но остава собственост на създателя си.", "Безплатен (Freeware)", "Freeware – безплатен за ползване, но не можем да го променяме."],
+        ["LibreOffice – можем да го изучаваме, променяме и разпространяваме.", "Свободен с отворен код", "Free and Open-Source – алтернатива на MS Office."],
+        ["Програма за видеомонтаж, която работи безплатно 30 дни, след което иска плащане.", "Пробен (Trialware)", "Shareware/Trialware – ограничено време или функции."],
+        ["Безплатна игра, която постоянно показва реклами и добавя лента в браузъра.", "Рекламен (Adware)", "Adware – натрапчив и може да добавя нежелани приложения."],
+        ["Adobe Photoshop с месечен абонамент.", "Комерсиален", "Абонаментен комерсиален лиценз – при спиране на плащането спира достъпът."],
+        ["GIMP – безплатна алтернатива на Photoshop, с отворен код.", "Свободен с отворен код", "Може да се изучава и модифицира."],
+        ["Google Chrome – безплатен браузър на Google.", "Безплатен (Freeware)", "Безплатен, но собственост на Google."]
+      ] },
+
+    { kind: "order", tab: "Инсталиране", title: "Инсталиране на браузъра Opera One",
+      intro: "Стъпките са разбъркани. Подредете ги със стрелките ▲ ▼ в правилния ред.",
+      steps: [
+        "В търсачката въвеждаме <b>Opera One official</b>.",
+        "Отваряме официалния сайт <b>opera.com</b>.",
+        "Изтегляме файла <b>OperaSetup.exe</b>.",
+        "Стартираме файла и натискаме <b>Yes</b> в прозореца за контрол на акаунтите.",
+        "В съветника избираме <b>Custom</b> и махаме излишните отметки.",
+        "Натискаме <b>Next</b>, а накрая <b>Finish</b>.",
+        "Стартираме Opera от <b>Start</b> менюто или от пряк път."
+      ],
+      showMsg: "Първо официален източник, после изтегляне, инсталиране и стартиране." },
+
+    { kind: "order", tab: "Замръзнал компютър", title: "Компютърът „замръзна“ – какво правим?",
+      intro: "Подредете стъпките за диагностика в реда, в който ги препоръчва учебникът (от най-простата към най-сложната).",
+      steps: [
+        "<b>Ctrl + Shift + Esc</b> → Task Manager → End Task на програмата, която е Not Responding.",
+        "<b>Рестартираме</b> системата, за да се изчисти оперативната памет.",
+        "Пускаме <b>пълно антивирусно сканиране</b> за вируси и нежелан софтуер.",
+        "Проверяваме <b>свободното място</b> и изключваме ненужните програми в <b>Startup</b>.",
+        "Проверяваме RAM с <b>Windows Memory Diagnostic</b> или MemTest86."
+      ],
+      showMsg: "Започваме от най-бързата проверка – блокиралата програма – и стигаме до хардуера." },
+
+    { kind: "toggle", tab: "Софтуер или хардуер", title: "Софтуерен или хардуерен проблем?",
+      intro: "Определете дали описаният проблем най-вероятно е софтуерен, или хардуерен.",
+      labels: ["Софтуерен", "Хардуерен"],
+      mq: "Какъв е най-вероятно проблемът?",
+      items: [
+        ["Една програма е с надпис Not Responding, а останалите работят.", true, "Блокирало приложение – решава се с End Task."],
+        ["Компютърът се рестартира сам и дава странни грешки, а Windows Memory Diagnostic открива грешки.", false, "Повредена оперативна памет (RAM)."],
+        ["Постоянно изскачат реклами след инсталиране на „безплатна“ програма.", true, "Рекламен (Adware) или нежелан софтуер."],
+        ["Windows стартира много бавно, защото с него се отварят 15 програми.", true, "Ненужни стартиращи програми – изключват се от Startup."],
+        ["MemTest86 показва грешки при сканирането.", false, "Тестът проверява оперативната памет – хардуер."],
+        ["Антивирусната програма открива вирус в изтеглен файл.", true, "Зловреден софтуер."],
+        ["Нова програма спира да работи, откакто е инсталирана стара версия на същата програма.", true, "Конфликт между стари и нови програми."],
+        ["Компютърът често замръзва дори след преинсталиране на Windows и пълна антивирусна проверка.", false, "Когато софтуерните причини са изключени, проверяваме RAM."]
+      ],
+      showMsg: "Повечето проблеми са софтуерни. За RAM използваме Windows Memory Diagnostic или MemTest86." },
+
+    { kind: "toggle", tab: "Правилно или грешно", title: "Правилно или грешно",
+      intro: "Прочетете всяко твърдение и отбележете дали е правилно, или грешно.",
+      labels: ["Правилно", "Грешно"],
+      items: [
+        ["Приложният софтуер работи върху операционната система и използва нейните ресурси.", true, "Затова първо трябва да има ОС."],
+        ["Freeware софтуерът може свободно да се променя и разпространява.", false, "Това е свободният софтуер с отворен код. Freeware остава собственост на създателя."],
+        ["При абонаментен лиценз достъпът спира, ако спрем да плащаме.", true, "Плащаме редовно – иначе губим достъпа."],
+        ["Добре е да изтегляме програми от първия сайт с голям бутон DOWNLOAD.", false, "Внимаваме за фалшиви бутони – изтегляме само от официални сайтове."],
+        ["При инсталиране е добре да изберем Custom и да махнем излишните отметки.", true, "Така не инсталираме допълнителни ненужни компоненти."],
+        ["За инсталиране и деинсталиране на софтуер са нужни администраторски права.", true, "Това е важно правило в Windows."],
+        ["При деинсталиране на една програма се изтриват и всички останали.", false, "Останалият инсталиран софтуер не се засяга."],
+        ["Многото неизползвани програми могат да забавят компютъра.", true, "Това е „дигиталното задръстване“."],
+        ["Task Manager се отваря с Ctrl + Shift + Esc.", true, "Клавишната комбинация отваря Диспечера на задачите."],
+        ["Изборът на софтуер трябва да се прави според популярността му.", false, "Избираме според нуждите – често има безплатни алтернативи."]
+      ] },
+
+    { kind: "match", tab: "Понятия и речник", title: "Понятия и речник",
+      intro: "Свържете всяко понятие с неговото значение.",
+      groups: [
+        { title: "Понятия от урока", items: [
+          ["лиценз", "споразумение за условията, при които използваме софтуера"],
+          ["приложен софтуер", "програми за конкретни задачи на крайния потребител"],
+          ["Setup Wizard", "инсталационен съветник, който води през стъпките"],
+          ["Task Manager", "диспечер на задачите – процеси, стартиращи програми"],
+          ["дигитално задръстване", "много неизползвани програми, които забавят компютъра"],
+          ["Windows Memory Diagnostic", "вграден инструмент за проверка на оперативната памет"]
+        ] },
+        { title: "Речник (англ. → бълг.)", items: [
+          ["license", "лиценз, разрешение"],
+          ["open source", "с отворен код"],
+          ["trial", "пробен"],
+          ["uninstall", "деинсталиране, премахване"],
+          ["not responding", "не отговаря"]
+        ] }
+      ],
+      showMsg: "Това са верните отговори." },
+
+    { kind: "quiz", tab: "Тест", title: "Тест",
+      intro: "Изберете един верен отговор на всеки въпрос.",
+      items: [
+        ["Какво е приложен софтуер?",
+          ["Софтуер за конкретни задачи на крайния потребител", "Операционната система", "Драйверите на устройствата", "Хардуерът на компютъра"], 0,
+          "Приложният софтуер работи върху ОС и изпълнява задачи на потребителя."],
+        ["Към коя категория принадлежи Zoom?",
+          ["Комуникационен софтуер", "Офис софтуер", "Мултимедиен софтуер", "Развлекателен софтуер"], 0,
+          "Zoom, Microsoft Teams и Viber са комуникационен софтуер."],
+        ["Какво е софтуерен лиценз?",
+          ["Споразумение, което определя условията за използване на програмата", "Инсталационният файл на програмата", "Антивирусна програма", "Пряк път на работния плот"], 0,
+          "Приемаме лиценза, когато използваме програмата."],
+        ["Кой софтуер може да се изучава, променя и разпространява свободно?",
+          ["Свободният софтуер с отворен код", "Комерсиалният софтуер", "Безплатният софтуер (Freeware)", "Пробният софтуер"], 0,
+          "Free and Open-Source, напр. LibreOffice и GIMP."],
+        ["Коя е безплатна алтернатива с отворен код на Microsoft Office?",
+          ["LibreOffice", "Adobe Photoshop", "Microsoft Excel", "WinRAR"], 0,
+          "LibreOffice е свободен офис пакет."],
+        ["Каква дума е добре да добавим в търсачката, за да намерим официалния сайт на програма?",
+          ["official", "free", "crack", "fast"], 0,
+          "Например „Opera One official“."],
+        ["Какви файлове обикновено се изтеглят за инсталиране в Windows?",
+          [".exe или .msi", ".docx или .xlsx", ".jpg или .png", ".mp3 или .mp4"], 0,
+          "Изпълним файл стартира инсталационния съветник."],
+        ["Откъде можем да деинсталираме програма в Windows?",
+          ["От Control Panel → Programs and Features или с десен бутон в Start менюто", "Като изтрием прекия път от работния плот", "От кошчето (Recycle Bin)", "С клавиша Delete върху иконата в лентата"], 0,
+          "Това са двата основни начина според учебника."],
+        ["Коя клавишна комбинация отваря Task Manager?",
+          ["Ctrl + Shift + Esc", "Ctrl + C", "Alt + F4", "Windows + D"], 0,
+          "Ctrl + Shift + Esc отваря Диспечера на задачите."],
+        ["Какво правим с програма със състояние Not Responding?",
+          ["Маркираме я и натискаме End Task", "Деинсталираме Windows", "Купуваме нов компютър", "Изчакваме няколко дни"], 0,
+          "End Task освобождава ресурсите на компютъра."],
+        ["Къде изключваме програмите, които се отварят автоматично с Windows?",
+          ["Task Manager → Startup", "Control Panel → Mouse", "Paint → Файл", "Браузър → История"], 0,
+          "Ненужните стартиращи програми натоварват системата."],
+        ["С кой инструмент проверяваме оперативната памет за хардуерни проблеми?",
+          ["Windows Memory Diagnostic", "Setup Wizard", "Programs and Features", "Google Chrome"], 0,
+          "Вграден в Windows; външна алтернатива е MemTest86."]
+      ] }
+];
+  /* ---------- край на данните ---------- */
+
+  /* ---------- точки ---------- */
+  const size = ex => ex.kind === "order" ? ex.steps.length : ex.kind === "match" ? ex.groups.reduce((s, g) => s + g.items.length, 0) : ex.items.length;
+  const maxes = {}, scores = {}, shown = {};
+  EXERCISES.forEach((ex, i) => { const k = i + 1; maxes[k] = size(ex); scores[k] = null; shown[k] = false; });
+  function updateTotal() {
+    let sum = 0, max = 0;
+    for (const key in maxes) { max += maxes[key]; if (scores[key] !== null) sum += scores[key]; }
+    $("#total").textContent = "Общо: " + sum + " / " + max + " точки";
+  }
+  function setScore(k, s) {
+    scores[k] = s;
+    $("#tab" + k + " .tscore").textContent = s + "/" + maxes[k];
+    updateTotal();
+  }
+  function feedback(k, ok, extra) {
+    const f = $("#fb" + k), max = maxes[k], all = ok === max;
+    f.className = "feedback " + (all ? "good" : "try");
+    f.textContent = all ? "Отлично! Всичко е вярно." : "Верни: " + ok + " от " + max + ". " + (extra ? extra + " " : "") + "Поправете грешните и проверете отново.";
+  }
+  function info(k, text) { const f = $("#fb" + k); f.className = "feedback info"; f.textContent = text; }
+  function clearFb(k) { const f = $("#fb" + k); f.className = "feedback"; f.textContent = ""; }
+  function lockedCheck(k) {
+    if (!shown[k]) return false;
+    info(k, "Отговорите вече са показани, затова тази проверка не носи точки. Натиснете „Започни отначало“, за да опитате пак.");
+    return true;
+  }
+
+  /* ---------- раздели (генерират се от EXERCISES) ---------- */
+  const nav = $("#exNav"), main = $("#exMain");
+  function showExTab(k) {
+    $$('#exNav [role="tab"]').forEach(t => t.setAttribute("aria-selected", String(t.dataset.tab === k)));
+    $$("#exMain .ex-panel").forEach(p => { p.hidden = p.id !== "ex" + k; });
+  }
+  EXERCISES.forEach((ex, i) => {
+    const k = i + 1;
+    const tab = el("button", {type: "button", id: "tab" + k}, [k + ". " + ex.tab + " ", el("span", {className: "tscore", textContent: "–"})]);
+    tab.setAttribute("role", "tab");
+    tab.dataset.tab = String(k);
+    tab.setAttribute("aria-selected", String(k === 1));
+    tab.setAttribute("aria-controls", "ex" + k);
+    tab.addEventListener("click", () => showExTab(String(k)));
+    nav.appendChild(tab);
+    const btn = (id, cls, text) => el("button", {type: "button", className: cls, id: id + k, textContent: text});
+    const fb = el("div", {className: "feedback", id: "fb" + k});
+    fb.setAttribute("aria-live", "polite");
+    const sec = el("section", {className: "ex-panel", id: "ex" + k}, [
+      el("h3", {className: "ex-title", textContent: ex.title}),
+      el("p", {className: "intro", textContent: ex.intro}),
+      el("div", {className: "ex-body", id: "body" + k}),
+      el("div", {className: "actions"}, [btn("check", "btn", "Провери"), btn("show", "btn sec", "Покажи отговорите"), btn("reset", "btn sec", "Започни отначало")]),
+      fb
+    ]);
+    sec.setAttribute("role", "tabpanel");
+    sec.setAttribute("aria-labelledby", "tab" + k);
+    sec.hidden = k !== 1;
+    main.appendChild(sec);
+  });
+
+  /* ---------- падащи менюта ---------- */
+  function selectFor(options, label) {
+    const s = el("select");
+    s.setAttribute("aria-label", label);
+    s.appendChild(el("option", {value: "", textContent: "– изберете –"}));
+    options.forEach(o => s.appendChild(el("option", {value: o, textContent: o})));
+    s.addEventListener("change", () => { s.classList.remove("ok", "bad"); const m = s.parentNode.querySelector(".mark"); if (m) m.textContent = ""; const h = s.parentNode.querySelector(".hint"); if (h) h.hidden = true; });
+    return s;
+  }
+  function checkSel(s) {
+    const right = s.value === s.dataset.ans, mark = s.parentNode.querySelector(".mark");
+    s.classList.remove("ok", "bad"); s.classList.add(right ? "ok" : "bad");
+    if (mark) { mark.className = "mark " + (right ? "ok" : "bad"); mark.textContent = right ? "✓" : "✗"; mark.setAttribute("aria-label", right ? "вярно" : "грешно"); }
+    const h = s.parentNode.querySelector(".hint"); if (h) h.hidden = right;
+    return right;
+  }
+  function showSel(s) { s.value = s.dataset.ans; checkSel(s); }
+  const checkSelects = box => { let ok = 0; $$("select", box).forEach(s => { if (checkSel(s)) ok++; }); return [ok, ""]; };
+
+  /* ---------- подреждане ---------- */
+  function renumber(list) {
+    const items = $$(".step", list);
+    items.forEach((li, i) => {
+      $(".num", li).textContent = (i + 1) + ".";
+      $(".up", li).disabled = i === 0;
+      $(".down", li).disabled = i === items.length - 1;
+    });
+  }
+  function move(li, dir) {
+    const list = li.parentNode;
+    if (dir < 0 && li.previousElementSibling) list.insertBefore(li, li.previousElementSibling);
+    else if (dir > 0 && li.nextElementSibling) list.insertBefore(li.nextElementSibling, li);
+    $$(".step", list).forEach(s => s.classList.remove("ok", "bad"));
+    li.classList.remove("moved"); void li.offsetWidth; li.classList.add("moved");
+    renumber(list);
+    const same = dir < 0 ? $(".up", li) : $(".down", li);
+    (same.disabled ? $(".mv:not(:disabled)", li) : same).focus();
+  }
+
+  /* ---------- видове упражнения ---------- */
+  const KINDS = {
+    select: {
+      build(ex, box) {
+        const card = el("div", {className: "card"});
+        shuffle(ex.items).forEach(([text, ans, hint]) => {
+          const s = selectFor(ex.opts, text); s.dataset.ans = ans;
+          const row = el("div", {className: "zq"}, [el("span", {className: "zl", textContent: text}), s, el("span", {className: "mark"})]);
+          if (hint) { const h = el("p", {className: "hint", textContent: hint}); h.hidden = true; row.appendChild(h); }
+          card.appendChild(row);
+        });
+        box.appendChild(card);
+      },
+      check: checkSelects,
+      show(box) { $$("select", box).forEach(showSel); $$(".hint", box).forEach(h => { h.hidden = false; }); }
+    },
+    match: {
+      build(ex, box) {
+        const wrap = el("div", {className: ex.groups.length > 1 ? "two" : ""});
+        ex.groups.forEach(g => {
+          const opts = shuffle(Array.from(new Set(g.items.map(d => d[1]))));
+          const card = el("div", {className: "card"}, [el("h3", {textContent: g.title})]);
+          shuffle(g.items).forEach(([term, ans]) => {
+            const s = selectFor(opts, g.title + ": " + term); s.dataset.ans = ans;
+            card.appendChild(el("div", {className: "urow"}, [el("span", {className: "code", textContent: term}), s, el("span", {className: "mark"})]));
+          });
+          wrap.appendChild(card);
+        });
+        box.appendChild(wrap);
+      },
+      check: checkSelects,
+      show(box) { $$("select", box).forEach(showSel); }
+    },
+    toggle: {
+      build(ex, box) {
+        const list = el("div", {className: "vs"});
+        shuffle(ex.items).forEach(([text, ans, hint]) => {
+          const ty = el("button", {type: "button", className: "tg", textContent: ex.labels[0]});
+          const tn = el("button", {type: "button", className: "tg", textContent: ex.labels[1]});
+          ty.dataset.v = "true"; tn.dataset.v = "false";
+          const row = el("div", {className: "vrow"});
+          row.dataset.ans = String(ans);
+          [ty, tn].forEach(t => {
+            t.setAttribute("aria-pressed", "false");
+            t.setAttribute("aria-label", t.textContent + " – " + text);
+            t.addEventListener("click", () => {
+              [ty, tn].forEach(o => { o.setAttribute("aria-pressed", String(o === t)); o.classList.remove("ok", "bad"); });
+              $(".hint", row).hidden = true;
+            });
+          });
+          const h = el("p", {className: "hint", textContent: hint}); h.hidden = true;
+          row.append(el("span", {className: "name" + (ex.mono ? " mono" : ""), textContent: text}), ty, tn, h);
+          list.appendChild(row);
+        });
+        box.appendChild(list);
+      },
+      check(box) {
+        let ok = 0, left = 0;
+        $$(".vrow", box).forEach(r => {
+          const pick = $('.tg[aria-pressed="true"]', r);
+          $$(".tg", r).forEach(t => t.classList.remove("ok", "bad"));
+          if (!pick) { left++; return; }
+          const right = pick.dataset.v === r.dataset.ans;
+          if (right) ok++;
+          pick.classList.add(right ? "ok" : "bad");
+          $(".hint", r).hidden = right;
+        });
+        return [ok, left ? "Без отговор: " + left + "." : ""];
+      },
+      show(box) {
+        $$(".vrow", box).forEach(r => {
+          $$(".tg", r).forEach(t => { const on = t.dataset.v === r.dataset.ans; t.setAttribute("aria-pressed", String(on)); t.classList.remove("ok", "bad"); if (on) t.classList.add("ok"); });
+          $(".hint", r).hidden = false;
+        });
+      }
+    },
+    order: {
+      build(ex, box) {
+        const list = el("ol", {className: "steps"});
+        let order = shuffle(ex.steps.map((_, i) => i));
+        while (order.every((v, i) => v === i)) order = shuffle(order);
+        order.forEach(i => {
+          const up = el("button", {type: "button", className: "mv up", textContent: "▲"});
+          const down = el("button", {type: "button", className: "mv down", textContent: "▼"});
+          const txt = el("span", {className: "txt"}); txt.innerHTML = ex.steps[i];
+          up.setAttribute("aria-label", "Премести нагоре: " + txt.textContent);
+          down.setAttribute("aria-label", "Премести надолу: " + txt.textContent);
+          const li = el("li", {className: "step"}, [el("span", {className: "num"}), txt, up, down]);
+          li.dataset.idx = i;
+          up.addEventListener("click", () => move(li, -1));
+          down.addEventListener("click", () => move(li, 1));
+          list.appendChild(li);
+        });
+        box.appendChild(list);
+        renumber(list);
+      },
+      check(box) {
+        let ok = 0;
+        $$(".step", box).forEach((li, i) => {
+          const right = Number(li.dataset.idx) === i;
+          if (right) ok++;
+          li.classList.remove("ok", "bad"); li.classList.add(right ? "ok" : "bad");
+        });
+        return [ok, "Зелените стъпки са на мястото си."];
+      },
+      show(box) {
+        const list = $(".steps", box);
+        $$(".step", list).sort((a, b) => a.dataset.idx - b.dataset.idx).forEach(li => { list.appendChild(li); li.classList.remove("bad"); li.classList.add("ok"); });
+        renumber(list);
+      }
+    },
+    quiz: {
+      build(ex, box) {
+        const list = el("div", {className: "quiz"});
+        shuffle(ex.items).forEach(([q, answers, right, hint], n) => {
+          const opts = el("div", {className: "opts"});
+          shuffle(answers.map((a, i) => [a, i === right])).forEach(([a, isRight]) => {
+            const b = el("button", {type: "button", className: "opt", textContent: a});
+            b.dataset.right = String(isRight);
+            b.setAttribute("aria-pressed", "false");
+            b.addEventListener("click", () => {
+              $$(".opt", opts).forEach(o => { o.setAttribute("aria-pressed", String(o === b)); o.classList.remove("ok", "bad"); });
+              $(".hint", opts.parentNode).hidden = true;
+            });
+            opts.appendChild(b);
+          });
+          const h = el("p", {className: "hint", textContent: hint}); h.hidden = true;
+          const title = el("h3", {}, [el("span", {className: "letter", textContent: (n + 1) + "."}), q]);
+          list.appendChild(el("div", {className: "q"}, [title, opts, h]));
+        });
+        box.appendChild(list);
+      },
+      check(box) {
+        let ok = 0, left = 0;
+        $$(".q", box).forEach(q => {
+          const pick = $('.opt[aria-pressed="true"]', q);
+          $$(".opt", q).forEach(o => o.classList.remove("ok", "bad"));
+          if (!pick) { left++; return; }
+          const right = pick.dataset.right === "true";
+          if (right) ok++;
+          pick.classList.add(right ? "ok" : "bad");
+          $(".hint", q).hidden = right;
+        });
+        return [ok, left ? "Без отговор: " + left + "." : ""];
+      },
+      show(box) {
+        $$(".q", box).forEach(q => {
+          $$(".opt", q).forEach(o => { const on = o.dataset.right === "true"; o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); if (on) o.classList.add("ok"); });
+          $(".hint", q).hidden = false;
+        });
+      }
+    }
+  };
+
+  function build(k) {
+    const ex = EXERCISES[k - 1], box = $("#body" + k);
+    shown[k] = false;
+    box.innerHTML = "";
+    KINDS[ex.kind].build(ex, box);
+    clearFb(k);
+  }
+  EXERCISES.forEach((ex, i) => {
+    const k = i + 1, kind = KINDS[ex.kind];
+    $("#check" + k).addEventListener("click", () => {
+      if (lockedCheck(k)) return;
+      const [ok, extra] = kind.check($("#body" + k));
+      setScore(k, ok); feedback(k, ok, extra);
+    });
+    $("#show" + k).addEventListener("click", () => {
+      shown[k] = true;
+      kind.show($("#body" + k));
+      info(k, ex.showMsg || "Това са верните отговори с обяснения.");
+    });
+    $("#reset" + k).addEventListener("click", () => build(k));
+    build(k);
+  });
+  updateTotal();
+})();
+    </script>
+    <script>
+        // Лаборатория: симулация на бавен компютър – Task Manager, Startup, Programs and Features (само в паметта)
+(function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const el = (tag, props, kids) => { const e = document.createElement(tag); Object.assign(e, props || {}); (kids || []).forEach(k => e.append(k)); return e; };
+  const fmt = n => n.toFixed(1).replace(".", ",");
+  const DISK_TOTAL = 237, DISK_FREE0 = 3.4, RAM_TOTAL = 8192, RAM_BASE = 2400, CPU_BASE = 4;
+
+  // kind: system (не се пипа), need (използва се), adware (нежелан), junk (неизползван)
+  const APPS = [
+    { id: "sec", name: "Windows Security", pub: "Microsoft Corporation", size: 0.3, used: "постоянно", kind: "system",
+      why: "Това е антивирусната защита на Windows." },
+    { id: "intel", name: "Intel Graphics Driver", pub: "Intel Corporation", size: 0.9, used: "постоянно", kind: "system",
+      why: "Това е драйверът на видеокартата – без него екранът работи лошо." },
+    { id: "vcpp", name: "Microsoft Visual C++ 2015-2022 Redistributable", pub: "Microsoft Corporation", size: 0.05, used: "постоянно", kind: "system",
+      why: "Нужен е на други програми, за да работят." },
+    { id: "libre", name: "LibreOffice 24.8", pub: "The Document Foundation", size: 1.2, used: "днес", kind: "need" },
+    { id: "zoom", name: "Zoom Workplace", pub: "Zoom Communications", size: 0.4, used: "вчера", kind: "need" },
+    { id: "vlc", name: "VLC media player", pub: "VideoLAN", size: 0.2, used: "преди 3 дни", kind: "need" },
+    { id: "booster", name: "SuperBooster Turbo X Pro FREE 2025", pub: "неизвестен", size: 1.8, used: "—", kind: "adware" },
+    { id: "coupon", name: "Coupon Finder Toolbar", pub: "Deals Media Ltd.", size: 0.6, used: "—", kind: "adware" },
+    { id: "racing", name: "Racing Mania 2019 Demo", pub: "FunGames", size: 14.5, used: "преди 3 години", kind: "junk" },
+    { id: "photo", name: "PhotoPro Editor (Trial – изтекъл)", pub: "PhotoPro Inc.", size: 3.2, used: "преди 1 година", kind: "junk" },
+    { id: "oldvid", name: "Video Converter 2014", pub: "OldSoft", size: 2.6, used: "преди 4 години", kind: "junk" }
+  ];
+  const PROCS = [
+    { id: "writer", name: "LibreOffice Writer", app: "libre", cpu: 22, ram: 900, frozen: true },
+    { id: "explorer", name: "Windows Explorer", system: true, cpu: 2, ram: 120 },
+    { id: "msmpeng", name: "Antimalware Service Executable", app: "sec", system: true, cpu: 3, ram: 250 },
+    { id: "dwm", name: "Desktop Window Manager", system: true, cpu: 1, ram: 90 },
+    { id: "booster", name: "SuperBooster Turbo X (32 bit)", app: "booster", cpu: 38, ram: 1100 },
+    { id: "coupon", name: "Coupon Finder Helper", app: "coupon", cpu: 17, ram: 420 },
+    { id: "zoom", name: "Zoom", app: "zoom", cpu: 1, ram: 210 },
+    { id: "racing", name: "Racing Mania Updater", app: "racing", cpu: 4, ram: 160 }
+  ];
+  const STARTUP = [
+    { id: "sec", name: "Windows Security notification icon", pub: "Microsoft Corporation", impact: "Low", app: "sec", system: true },
+    { id: "booster", name: "SuperBooster Turbo X", pub: "неизвестен", impact: "High", app: "booster" },
+    { id: "coupon", name: "Coupon Finder Helper", pub: "Deals Media Ltd.", impact: "High", app: "coupon" },
+    { id: "zoom", name: "Zoom", pub: "Zoom Communications", impact: "Medium", app: "zoom" },
+    { id: "racing", name: "Racing Mania Updater", pub: "FunGames", impact: "Medium", app: "racing" },
+    { id: "oldvid", name: "Video Converter Helper", pub: "OldSoft", impact: "Low", app: "oldvid" }
+  ];
+  const BOOT = { High: 14, Medium: 7, Low: 3 };
+  const app = id => APPS.find(a => a.id === id);
+
+  let S;
+  function reset() {
+    S = { installed: {}, running: {}, frozen: true, enabled: {}, scanned: false, memChecked: false, mistakes: 0, log: [] };
+    APPS.forEach(a => { S.installed[a.id] = true; });
+    PROCS.forEach(p => { S.running[p.id] = true; });
+    STARTUP.forEach(s => { S.enabled[s.id] = true; });
+    say("info", "Компютърът на приятеля ви е включен. Разгледайте Task Manager и Programs and Features.");
+  }
+  function say(type, text) { S.log.unshift({ type, text }); S.log = S.log.slice(0, 5); }
+  const isInst = p => !p.app || S.installed[p.app];
+
+  /* ---------- действия ---------- */
+  function endTask(p) {
+    if (p.system) {
+      S.mistakes++;
+      if (p.id === "explorer") { S.running.explorer = false; say("bad", "Затворихте Windows Explorer – лентата на задачите и работният плот изчезнаха! Това е системен процес. Рестартирайте, за да се върне."); }
+      else say("bad", "„" + p.name + "“ е системен процес – не го затваряйте!");
+      return;
+    }
+    S.running[p.id] = false;
+    if (p.frozen && S.frozen) { S.frozen = false; say("good", "End task: LibreOffice Writer, който не отговаряше, е затворен. Ресурсите са освободени."); }
+    else if (app(p.app).kind === "adware") say("warn", "Затворихте „" + p.name + "“ – " + (S.enabled[p.app] ? "но програмата е в Startup и ще се появи отново след рестарт. " : "") + "Нежеланият софтуер остава на диска – деинсталирайте го.");
+    else say("info", "Затворихте „" + p.name + "“.");
+  }
+  function toggleStartup(s) {
+    if (s.system && S.enabled[s.id]) { S.mistakes++; say("bad", "Не изключвайте Windows Security – защитата трябва да стартира заедно с Windows!"); return; }
+    S.enabled[s.id] = !S.enabled[s.id];
+    say(S.enabled[s.id] ? "info" : "good", (S.enabled[s.id] ? "Включихте" : "Изключихте") + " „" + s.name + "“ при стартиране.");
+  }
+  function uninstall(a) {
+    if (a.kind === "system") { S.mistakes++; say("bad", "Внимание! „" + a.name + "“ е важен системен софтуер. " + a.why + " Не го деинсталирайте!"); return; }
+    S.installed[a.id] = false;
+    PROCS.forEach(p => { if (p.app === a.id) S.running[p.id] = false; });
+    if (a.id === "libre") S.frozen = false;
+    if (a.kind === "need") { S.mistakes++; say("bad", "Деинсталирахте „" + a.name + "“, а приятелят ви го използва " + a.used + "! Инсталирайте го отново."); }
+    else if (a.kind === "adware") say("good", "Деинсталирахте рекламния софтуер „" + a.name + "“. Неговите процеси и записът в Startup изчезнаха.");
+    else say("good", "Деинсталирахте „" + a.name + "“ (използван " + a.used + ") – освободени " + fmt(a.size) + " GB.");
+  }
+  function reinstall(a) {
+    S.installed[a.id] = true;
+    say("info", "„" + a.name + "“ е инсталиран отново от официалния сайт на " + a.pub + ".");
+  }
+  function restart(viaMem) {
+    PROCS.forEach(p => {
+      if (!isInst(p)) { S.running[p.id] = false; return; }
+      const st = STARTUP.find(s => s.app === p.app);
+      S.running[p.id] = p.system ? true : st ? !!S.enabled[st.id] : false;
+    });
+    S.frozen = false;
+    if (viaMem) {
+      S.memChecked = true;
+      say("info", "Windows Memory Diagnostic: компютърът се рестартира и провери паметта. Резултат: не са открити хардуерни грешки – проблемите са софтуерни.");
+    } else {
+      say("info", "Рестарт: оперативната памет е изчистена. Стартираха само програмите, които са включени в Startup.");
+    }
+  }
+  function scan() {
+    S.scanned = true;
+    const bad = APPS.filter(a => a.kind === "adware" && S.installed[a.id]);
+    say(bad.length ? "warn" : "good", bad.length
+      ? "Антивирусна проверка: открит нежелан софтуер – " + bad.map(a => a.name).join(", ") + ". Препоръка: деинсталирайте го."
+      : "Антивирусна проверка: не са открити заплахи.");
+  }
+
+  /* ---------- изчисления ---------- */
+  function stats() {
+    let cpu = CPU_BASE, ram = RAM_BASE;
+    PROCS.forEach(p => { if (S.running[p.id] && isInst(p)) { cpu += p.cpu; ram += p.ram; } });
+    const free = DISK_FREE0 + APPS.filter(a => !S.installed[a.id]).reduce((s, a) => s + a.size, 0);
+    const boot = 20 + STARTUP.filter(s => S.enabled[s.id] && S.installed[s.app]).reduce((t, s) => t + BOOT[s.impact], 0);
+    const ads = APPS.filter(a => a.kind === "adware" && S.installed[a.id]).length * 6;
+    return { cpu: Math.min(cpu, 100), ram, free, boot, ads };
+  }
+  function diagnosis(st) {
+    const need = APPS.filter(a => a.kind === "need" && !S.installed[a.id]);
+    return [
+      [!S.frozen, "Няма програма, която не отговаря"],
+      [S.scanned, "Направена е антивирусна проверка"],
+      [!APPS.some(a => a.kind === "adware" && S.installed[a.id]), "Премахнат е рекламният софтуер"],
+      [st.free >= 20, "Свободни поне 20 GB на диска"],
+      [!STARTUP.some(s => !s.system && S.enabled[s.id] && S.installed[s.app] && app(s.app).kind !== "need"), "Няма ненужни програми в Startup"],
+      [S.memChecked, "Проверена е оперативната памет"],
+      [S.running.explorer && need.length === 0, need.length ? "Липсва: " + need.map(a => a.name).join(", ") : "Системата и нужните програми са наред"]
+    ];
+  }
+
+  /* ---------- изобразяване ---------- */
+  function meter(id, val, text, pct, badHigh) {
+    $(id).textContent = text;
+    const bar = $(id + "Bar");
+    bar.style.width = Math.max(3, Math.min(100, pct)) + "%";
+    const level = badHigh ? (pct >= 80 ? "bad" : pct >= 50 ? "warn" : "ok") : (pct < 5 ? "bad" : pct < 8.4 ? "warn" : "ok");
+    bar.className = level;
+  }
+  const actBtn = (text, cls, fn) => { const b = el("button", { type: "button", className: "tm-btn " + (cls || ""), textContent: text }); b.addEventListener("click", () => { fn(); render(); }); return b; };
+  function row(cells, extraCls) { const tr = el("tr", { className: extraCls || "" }); cells.forEach(c => tr.append(c instanceof Node ? el("td", {}, [c]) : el("td", typeof c === "object" ? c : { textContent: c }))); return tr; }
+
+  function render() {
+    const st = stats();
+    meter("pcCpu", st.cpu, st.cpu + " %", st.cpu, true);
+    meter("pcRam", st.ram, fmt(st.ram / 1024) + " / 8 GB", st.ram / RAM_TOTAL * 100, true);
+    meter("pcDisk", st.free, fmt(st.free) + " GB от " + DISK_TOTAL, st.free / DISK_TOTAL * 100, false);
+    $("pcBoot").textContent = st.boot + " секунди";
+    $("pcAds").textContent = st.ads ? st.ads + " изскачащи прозореца на час" : "няма";
+
+    const pb = $("pcProc"); pb.textContent = "";
+    PROCS.filter(p => S.running[p.id] && isInst(p)).forEach(p => {
+      const frozen = p.frozen && S.frozen;
+      pb.append(row([
+        { className: "name", innerHTML: '<i class="fas ' + (p.system ? "fa-gear" : "fa-window-maximize") + '"></i> ' + p.name },
+        { innerHTML: frozen ? '<span class="tag bad">Not responding</span>' : '<span class="tag ok">Running</span>' },
+        { className: "num", textContent: p.cpu + " %" },
+        { className: "num", textContent: p.ram + " MB" },
+        actBtn("End task", "", () => endTask(p))
+      ], frozen ? "frozen" : ""));
+    });
+    if (!S.running.explorer) pb.append(row([{ className: "empty", colSpan: 5, textContent: "Windows Explorer не работи – лентата на задачите липсва. Рестартирайте компютъра (Инструменти)." }]));
+
+    const sb = $("pcStart"); sb.textContent = "";
+    STARTUP.filter(s => S.installed[s.app]).forEach(s => {
+      const on = S.enabled[s.id];
+      sb.append(row([
+        { className: "name", textContent: s.name }, s.pub, { innerHTML: '<span class="tag ' + (s.impact === "High" ? "bad" : s.impact === "Medium" ? "warn" : "ok") + '">' + s.impact + "</span>" },
+        on ? "Enabled" : "Disabled",
+        actBtn(on ? "Disable" : "Enable", "", () => toggleStartup(s))
+      ], on ? "" : "off"));
+    });
+
+    const ab = $("pcApps"); ab.textContent = "";
+    APPS.forEach(a => {
+      if (!S.installed[a.id] && a.kind !== "need") return;
+      const gone = !S.installed[a.id];
+      ab.append(row([
+        { className: "name", textContent: a.name + (gone ? " (деинсталирана)" : "") }, a.pub,
+        { className: "num", textContent: fmt(a.size) + " GB" }, a.used,
+        gone ? actBtn("Инсталирай отново", "", () => reinstall(a)) : actBtn("Uninstall", "danger", () => uninstall(a))
+      ], gone ? "off" : ""));
+    });
+
+    const d = diagnosis(st), dl = $("pcDiag"); dl.textContent = "";
+    d.forEach(([ok, text]) => dl.append(el("li", { className: ok ? "ok" : "", innerHTML: '<i class="fas ' + (ok ? "fa-circle-check" : "fa-circle-xmark") + '"></i> ' + text })));
+    const done = d.every(x => x[0]), v = $("pcVerdict");
+    v.className = "pc-verdict " + (done ? "good" : "");
+    v.textContent = done
+      ? "Компютърът е здрав! " + (S.mistakes ? "Грешни действия по пътя: " + S.mistakes + "." : "Без нито едно грешно действие – истински ИТ експерт!")
+      : "Изпълнени: " + d.filter(x => x[0]).length + " от " + d.length + (S.mistakes ? " · грешни действия: " + S.mistakes : "");
+
+    const lg = $("pcLog"); lg.textContent = "";
+    S.log.forEach(m => lg.append(el("li", { className: m.type, textContent: m.text })));
+  }
+
+  document.querySelectorAll(".win-tabs [role=tab]").forEach(t => t.addEventListener("click", () => {
+    document.querySelectorAll(".win-tabs [role=tab]").forEach(x => x.setAttribute("aria-selected", String(x === t)));
+    document.querySelectorAll(".win-pane").forEach(p => { p.hidden = p.id !== "pane-" + t.dataset.pane; });
+  }));
+  $("pcScan").addEventListener("click", () => { scan(); render(); });
+  $("pcMem").addEventListener("click", () => { restart(true); render(); });
+  $("pcRestart").addEventListener("click", () => { restart(false); render(); });
+  $("pcReset").addEventListener("click", () => { reset(); render(); });
+  reset(); render();
+})();
+    </script>
+
+<!-- fullscreen-toggle: мини бутон горе вдясно за цял екран (виж README). В Moodle iframe-ът трябва да има allowfullscreen, иначе бутонът се скрива сам. -->
+<style>
+#fs-toggle{position:fixed;top:10px;right:10px;z-index:2147483000;width:34px;height:34px;padding:0;border:0;border-radius:8px;background:rgba(15,23,42,.55);color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;opacity:.75;transition:opacity .2s,background .2s}
+#fs-toggle:hover,#fs-toggle:focus-visible{opacity:1;background:rgba(15,23,42,.9)}
+#fs-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<button id="fs-toggle" type="button" title="Цял екран" aria-label="Цял екран"></button>
+<script>
+(function () {
+    var btn = document.getElementById('fs-toggle');
+    var root = document.documentElement;
+    var enter = root.requestFullscreen || root.webkitRequestFullscreen;
+    var exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (!btn || !enter || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) return;
+    var IN = '<svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>';
+    var OUT = '<svg viewBox="0 0 24 24"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></svg>';
+    function active() { return document.fullscreenElement || document.webkitFullscreenElement; }
+    function sync() {
+        btn.innerHTML = active() ? OUT : IN;
+        var t = active() ? 'Изход от цял екран' : 'Цял екран';
+        btn.title = t; btn.setAttribute('aria-label', t);
+    }
+    btn.addEventListener('click', function () {
+        try { active() ? exit.call(document) : enter.call(root); } catch (e) {}
+    });
+    document.addEventListener('fullscreenchange', sync);
+    document.addEventListener('webkitfullscreenchange', sync);
+    sync();
+    btn.style.display = 'inline-flex';
+})();
+</script>
+</body>
+</html>
