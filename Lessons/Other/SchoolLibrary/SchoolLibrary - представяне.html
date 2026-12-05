@@ -77,6 +77,15 @@ label{cursor:pointer;}
 #topnav button.on{background:var(--primary);color:#fff;}
 #topnav.hidden{opacity:0;pointer-events:none;}
 @media (max-width:820px){#topnav button span{display:none;}}
+/* под-хапчета: слайдовете на текущия раздел */
+#subnav{position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:94vw;background:rgba(255,250,241,.85);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:999px;padding:3px;font-family:var(--sans);transition:opacity .2s;}
+#subnav:empty{display:none;}
+#subnav button{white-space:nowrap;font:600 11px var(--sans);border:0;background:transparent;color:var(--muted);padding:4px 10px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:5px;}
+#subnav button i{font-style:normal;font-size:10px;opacity:.6;}
+#subnav button:hover{color:var(--ink);background:var(--bg2);}
+#subnav button.on{background:var(--primary-soft);color:var(--ink);}
+#subnav.hidden{opacity:0;pointer-events:none;}
+@media (max-width:820px){#subnav button span{display:none;}}
 
 /* ═══════════════ Заглавен слайд ═══════════════ */
 .hero{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:30px;padding:60px 70px;}
@@ -320,6 +329,7 @@ kbd{font-family:var(--mono);font-size:.9em;background:var(--surface);border:1px 
   <button data-go="admin"><svg class="ico"><use href="#i-shield"/></svg><span>Администрация</span></button>
   <button data-go="future"><svg class="ico"><use href="#i-rocket"/></svg><span>Напред</span></button>
 </nav>
+<nav id="subnav" aria-label="Слайдове в раздела"></nav>
 
 <div id="lightbox" role="dialog" aria-label="Увеличена снимка"><img alt=""><p></p></div>
 
@@ -958,11 +968,43 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-go]');
   if (b) { e.preventDefault(); goSection(b.dataset.go); }
 });
+/* Кратки етикети на под-хапчетата (иначе се взима заглавието на слайда) */
+const PILL = {
+  's-title': 'Заглавие', 's-problem': 'Защо?', 's-pillars': 'Четири части', 's-roles': 'За кого',
+  'library': 'Каталог', 's-visibility': 'Видимост', 's-embed': 'Вграждане', 's-docs': 'Документи', 's-path': 'Пътека на урока',
+  'readers': 'Четци', 's-tts': 'Четене на глас',
+  'quizzes': 'Банка с въпроси', 's-quiz': 'Типове въпроси', 's-code': 'Програмиране', 's-exam': 'Класен изпит',
+  's-proctor': 'Наблюдение', 's-grade': 'Оценка', 's-review': 'Преглед на опит',
+  'admin': 'Администратори', 's-security': 'Сигурност', 's-arch': 'Архитектура', 's-stats': 'В числа',
+  'future': 'Какво следва', 's-end': 'Благодаря'
+};
+const pillLabel = s => s.dataset.pill || PILL[s.id] || ($('h2, h1', s)?.textContent.trim() ?? s.id);
+let subSec = null;
+function renderSubnav(sec) {
+  const nav = $('#subnav');
+  subSec = sec;
+  nav.innerHTML = '';
+  if (!sec) return;
+  $$(`.reveal .slides > section[data-section="${sec}"]`).forEach((s, i) => {
+    const b = el('button', { 'data-slide': s.id, title: $('h2, h1', s)?.textContent.trim() || '' },
+      `<i>${i + 1}</i><span>${esc(pillLabel(s))}</span>`);
+    nav.append(b);
+  });
+}
+$('#subnav').addEventListener('click', e => {
+  const b = e.target.closest('[data-slide]');
+  if (!b) return;
+  const idx = Reveal.getIndices(document.getElementById(b.dataset.slide));
+  Reveal.slide(idx.h, idx.v);
+});
 function syncNav() {
   const s = Reveal.getCurrentSlide();
   const sec = s && s.dataset.section;
   $$('#topnav button').forEach(b => b.classList.toggle('on', b.dataset.go === sec));
+  if (sec !== subSec) renderSubnav(sec);
+  $$('#subnav button').forEach(b => b.classList.toggle('on', s && b.dataset.slide === s.id));
   $('#topnav').classList.toggle('hidden', Reveal.isOverview());
+  $('#subnav').classList.toggle('hidden', Reveal.isOverview());
 }
 Reveal.on('ready', syncNav);
 Reveal.on('slidechanged', syncNav);
