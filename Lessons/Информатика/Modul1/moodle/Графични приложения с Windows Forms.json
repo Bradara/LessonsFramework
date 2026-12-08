@@ -1,0 +1,373 @@
+{
+  "category": "Информатика Модул 1/Урок 2 – Графични приложения с Windows Forms",
+  "prefix": "ИНФ-М1-У2",
+  "groups": [
+    {
+      "category": "1. Какво е GUI",
+      "questions": [
+        {
+          "type": "multichoice",
+          "name": "Какво е GUI",
+          "text": "Какво е графичен потребителски интерфейс (GUI)?",
+          "answers": ["Потребителски интерфейс, в който елементите са графични контроли – прозорци, бутони, полета", "Команден ред, в който се пишат текстови команди", "Език за програмиране на Windows", "Програма за рисуване"],
+          "correct": 0,
+          "generalfeedback": "GUI е вид потребителски интерфейс (UI), в който потребителят работи с графични контроли: прозорци, формуляри, бутони, полета, списъци, менюта."
+        },
+        {
+          "type": "multichoice",
+          "name": "Какво е UI",
+          "text": "Какво е потребителски интерфейс (UI)?",
+          "answers": ["Система, която позволява взаимодействие между човека и компютъра", "Хардуерът на компютъра", "Файлът с изходния код на програмата", "Мрежата, към която е свързан компютърът"],
+          "correct": 0,
+          "generalfeedback": "UI позволява взаимодействие между човека и компютъра. GUI е UI с графични контроли."
+        },
+        {
+          "type": "multichoice",
+          "name": "Графични контроли",
+          "text": "Кои от изброените са графични контроли в GUI? (Изберете всички верни.)",
+          "answers": ["Бутони", "Полета за въвеждане", "Менюта", "Променливи от тип int", "Цикли for"],
+          "correct": [0, 1, 2],
+          "generalfeedback": "Графични контроли са прозорци, формуляри, бутони, полета, списъци, менюта. Променливите и циклите са части от кода, не от интерфейса."
+        },
+        {
+          "type": "matching",
+          "name": "Платформи за GUI",
+          "text": "Свържете всяка операционна система с технология за създаване на GUI.",
+          "pairs": [
+            ["Windows и C#", "Windows Forms, WPF, .NET MAUI"],
+            ["macOS", "AppKit, Aqua"],
+            ["Linux", "Qt, FLTK, Ultimate++"],
+            ["Android", "Jetpack Compose, Android UI Views"]
+          ],
+          "generalfeedback": "Всяка платформа има свои технологии за GUI. Ние използваме Windows Forms на C#.",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "category": "2. Windows Forms и Visual Studio",
+      "questions": [
+        {
+          "type": "multichoice",
+          "name": "Какво е Windows Forms",
+          "text": "Какво е Windows Forms?",
+          "answers": ["Платформа (UI framework) за прозоречен GUI, базирана на Windows API и .NET", "Нов език за програмиране", "Среда за разработка като Visual Studio", "Операционна система"],
+          "correct": 0,
+          "generalfeedback": "Windows Forms е платформа за прозоречно-ориентиран GUI. Разработката е на C# във Visual Studio."
+        },
+        {
+          "type": "truefalse",
+          "name": "Форми и контроли",
+          "text": "Всеки проект в Windows Forms съдържа форми и контроли.",
+          "answer": true,
+          "feedback": "Формите са прозорците, а контролите (бутони, полета, надписи) се подреждат в тях."
+        },
+        {
+          "type": "matching",
+          "name": "Части на Visual Studio",
+          "text": "Свържете всяка част на Visual Studio с предназначението ѝ.",
+          "pairs": [
+            ["Toolbox", "списък с UI контроли, които добавяме във формата"],
+            ["Properties", "свойства и събития на избраната контрола"],
+            ["Solution Explorer", "файловете на проекта"],
+            ["Дизайнер", "показва формата и контролите в нея"]
+          ],
+          "generalfeedback": "Toolbox – контроли; Properties – свойства и събития; Solution Explorer – файлове; дизайнерът показва формата.",
+          "grade": 2
+        },
+        {
+          "type": "matching",
+          "name": "Клавишни комбинации",
+          "text": "Свържете клавишната комбинация с действието във Visual Studio.",
+          "pairs": [
+            ["F7", "показва кода на формата"],
+            ["Shift+F7", "показва дизайнера на формата"],
+            ["Ctrl+F5", "стартира приложението без дебъгване"],
+            ["F2", "преименува избрания файл в Solution Explorer"]
+          ],
+          "generalfeedback": "F7 – код, Shift+F7 – дизайнер, Ctrl+F5 – Start Without Debugging, F2 – Rename.",
+          "grade": 2
+        },
+        {
+          "type": "gapselect",
+          "name": "Нов Windows Forms проект",
+          "text": "<p>За да създадем Windows Forms проект, избираме [[1]], в търсачката пишем „Windows Forms“, избираме шаблона [[2]] с C#, натискаме Next, задаваме име на проекта и накрая натискаме [[3]].</p>",
+          "options": ["Create a new project", "Windows Forms App", "Create"],
+          "extra": ["Console App", "Open a local folder"],
+          "generalfeedback": "Create a new project → Windows Forms App (C#) → Next → име → Next → Create.",
+          "grade": 1.5
+        },
+        {
+          "type": "shortanswer",
+          "name": "Отваряне на Toolbox",
+          "text": "От кое меню на Visual Studio се отваря прозорецът Toolbox? Напишете името на менюто на английски.",
+          "answers": ["View"],
+          "generalfeedback": "View → Toolbox (Ctrl+Alt+X)."
+        }
+      ]
+    },
+    {
+      "category": "3. Първо приложение и имена",
+      "questions": [
+        {
+          "type": "multichoice",
+          "name": "Заглавие на формата",
+          "text": "Кое свойство на формата задава заглавието на прозореца?",
+          "answers": ["Text", "(Name)", "Title", "Caption"],
+          "correct": 0,
+          "generalfeedback": "Text е видимият текст – за формата това е заглавието. (Name) е името в кода."
+        },
+        {
+          "type": "multichoice",
+          "name": "Свойството (Name)",
+          "text": "За какво служи свойството <code>(Name)</code> на една контрола?",
+          "answers": ["Това е името, с което контролата се използва в C# кода", "Това е текстът, който потребителят вижда върху нея", "Това е заглавието на формата", "Това е името на файла на проекта"],
+          "correct": 0,
+          "generalfeedback": "(Name) е името на променливата в кода, например buttonShowDateTime. Видимият надпис е в Text."
+        },
+        {
+          "type": "multichoice",
+          "name": "Описателни имена",
+          "text": "Кои от имената са описателни? (Изберете всички верни.)",
+          "answers": ["buttonConfirm", "textBoxCity", "dropdownCountry", "button1", "foo", "input"],
+          "correct": [0, 1, 2],
+          "generalfeedback": "Името трябва да отговаря на въпроса „За какво служи тази контрола?“. button1, foo и input не казват нищо."
+        },
+        {
+          "type": "truefalse",
+          "name": "Името по подразбиране",
+          "text": "Добре е да оставим името <code>button1</code>, което Visual Studio дава на нов бутон.",
+          "answer": false,
+          "feedback": "Веднага след слагане на контрола ѝ задаваме описателно име – сменяме числото „1“ с нещо описателно, например buttonConfirm."
+        },
+        {
+          "type": "gapselect",
+          "name": "Стъпки на първото приложение",
+          "text": "<p>Подредете стъпките за първото приложение:</p><p>Стъпка 1: [[1]]<br>Стъпка 2: [[2]]<br>Стъпка 3: [[3]]<br>Стъпка 4: [[4]]<br>Стъпка 5: [[5]]</p>",
+          "options": ["Създаваме Windows Forms проект", "Преименуваме формата на FormDateTimeInfo", "Пускаме Button от Toolbox във формата", "Сменяме (Name) и Text на бутона", "Стартираме с Ctrl+F5"],
+          "generalfeedback": "Проект → име на формата → контрола от Toolbox → име и текст на контролата → старт.",
+          "grade": 2.5
+        }
+      ]
+    },
+    {
+      "category": "4. Събития и обработчици",
+      "questions": [
+        {
+          "type": "multichoice",
+          "name": "Какво са събитията",
+          "text": "Какво са събитията в Windows Forms?",
+          "answers": ["Действия (например натискане на бутон), които могат да се прихванат и обработят с C# код", "Свойства на контролите като Text и Name", "Файловете на проекта", "Грешки при компилация"],
+          "correct": 0,
+          "generalfeedback": "Събитията са действия, които прихващаме и обработваме с код – например Button.Click."
+        },
+        {
+          "type": "multichoice",
+          "name": "Създаване на обработчик",
+          "text": "Как се създава обработчик на събитието Click на бутон?",
+          "answers": ["Properties → ⚡ (събития) → двоен клик в празното поле до Click", "Properties → Text → двоен клик", "Solution Explorer → Rename", "View → Toolbox"],
+          "correct": 0,
+          "generalfeedback": "В Properties превключваме към събитията (⚡) и правим двоен клик до Click. Visual Studio създава метода и го свързва."
+        },
+        {
+          "type": "shortanswer",
+          "name": "Име на обработчика",
+          "text": "Какво име ще даде Visual Studio на обработчика на събитието Click за бутона <code>buttonCalculate</code>?",
+          "answers": ["buttonCalculate_Click"],
+          "casesensitive": true,
+          "generalfeedback": "Името е контрола_Събитие: buttonCalculate_Click(object sender, EventArgs e)."
+        },
+        {
+          "type": "gapselect",
+          "name": "Обработчик за дата и час",
+          "text": "<p>Довършете обработчика така, че бутонът да покаже текущите дата и час:</p><pre>private void buttonShowDateTime_Click(object [[1]], EventArgs e)\n{\n    buttonShowDateTime.[[2]] = DateTime.[[3]].ToString();\n}</pre>",
+          "options": ["sender", "Text", "Now"],
+          "extra": ["Name", "Click", "Today"],
+          "generalfeedback": "sender е контролата, предизвикала събитието; Text е надписът на бутона; DateTime.Now дава текущите дата и час.",
+          "grade": 1.5
+        },
+        {
+          "type": "truefalse",
+          "name": "Метод без връзка",
+          "text": "Ако методът <code>buttonShowDateTime_Click</code> съществува, но не е свързан със събитието Click (няма ред <code>Click += ...</code>), той ще се изпълни при натискане на бутона.",
+          "answer": false,
+          "feedback": "Без връзката Click += new System.EventHandler(...) методът никога не се извиква. Двойният клик в Properties създава и метода, и връзката."
+        }
+      ]
+    },
+    {
+      "category": "5. Основни контроли",
+      "questions": [
+        {
+          "type": "matching",
+          "name": "Контрола и предназначение",
+          "text": "Свържете всяка контрола с предназначението ѝ.",
+          "pairs": [
+            ["Form", "прозорец, който съдържа контроли"],
+            ["Label", "изобразява текст във формата"],
+            ["TextBox", "поле за въвеждане на текст"],
+            ["Button", "бутон за натискане"]
+          ],
+          "generalfeedback": "Form – прозорец, Label – надпис, TextBox – поле за въвеждане, Button – бутон.",
+          "grade": 2
+        },
+        {
+          "type": "multichoice",
+          "name": "Многоредово поле",
+          "text": "Кое свойство на TextBox позволява въвеждане на няколко реда?",
+          "answers": ["Multiline", "Lines", "Text", "Rows"],
+          "correct": 0,
+          "generalfeedback": "Multiline = true превръща полето в многоредово. Lines съдържа въведените редове поотделно."
+        },
+        {
+          "type": "truefalse",
+          "name": "Text е низ",
+          "text": "Свойството <code>Text</code> на TextBox е от тип <code>string</code>, дори когато потребителят е въвел число.",
+          "answer": true,
+          "feedback": "Text винаги е string. За да смятаме, трябва да го превърнем в число с Parse."
+        },
+        {
+          "type": "multichoice",
+          "name": "Събитие на бутон",
+          "text": "Кое събитие на Button се активира при натискане?",
+          "answers": ["Click", "Load", "TextChanged", "CheckedChanged"],
+          "correct": 0,
+          "generalfeedback": "Click се активира при натискане на бутона. Load е събитие на формата."
+        }
+      ]
+    },
+    {
+      "category": "6. Суматор",
+      "questions": [
+        {
+          "type": "multichoice",
+          "name": "Слепване на низове",
+          "text": "<p>Какво ще се появи в <code>textBoxSum</code>, ако в полетата са въведени 3 и 4?</p><pre>textBoxSum.Text = textBoxNum1.Text + textBoxNum2.Text;</pre>",
+          "answers": ["34", "7", "3 + 4", "Грешка при компилация"],
+          "correct": 0,
+          "generalfeedback": "Text е низ. + върху два низа ги слепва: \"3\" + \"4\" = \"34\". Затова първо парсваме към число."
+        },
+        {
+          "type": "multichoice",
+          "name": "Parse на текст",
+          "text": "<p>Какво става, ако потребителят въведе <code>abc</code> и натисне бутона?</p><pre>var num1 = decimal.Parse(this.textBoxNum1.Text);</pre>",
+          "answers": ["Хвърля се FormatException – текстът не е число", "num1 става 0", "num1 става \"abc\"", "Parse пропуска буквите"],
+          "correct": 0,
+          "generalfeedback": "decimal.Parse приема само текст, който е число. За abc хвърля FormatException."
+        },
+        {
+          "type": "gapselect",
+          "name": "Обработчик на суматора",
+          "text": "<p>Довършете обработчика на суматора:</p><pre>private void buttonCalculate_Click(object sender, EventArgs e)\n{\n    var num1 = decimal.[[1]](this.textBoxNum1.Text);\n    var num2 = decimal.Parse(this.textBoxNum2.Text);\n    var sum = num1 [[2]] num2;\n    textBoxSum.Text = sum.[[3]]();\n}</pre>",
+          "options": ["Parse", "+", "ToString"],
+          "extra": ["Text", "-", "Length"],
+          "generalfeedback": "Текст → число с Parse, сумираме с +, число → текст с ToString().",
+          "grade": 1.5
+        },
+        {
+          "type": "matching",
+          "name": "Имена на контролите в суматора",
+          "text": "Свържете всяка контрола от суматора с описателното ѝ име.",
+          "pairs": [
+            ["първото поле за число", "textBoxNum1"],
+            ["полето за резултата", "textBoxSum"],
+            ["надписът „+“", "labelPlus"],
+            ["бутонът Calculate", "buttonCalculate"]
+          ],
+          "generalfeedback": "Описателното име = тип на контролата + предназначение.",
+          "grade": 2
+        },
+        {
+          "type": "numerical",
+          "name": "Сума с decimal",
+          "text": "<p>Какво ще се покаже в textBoxSum, ако в полетата са въведени 2.5 и 4.25?</p><pre>var sum = decimal.Parse(textBoxNum1.Text) + decimal.Parse(textBoxNum2.Text);\ntextBoxSum.Text = sum.ToString();</pre>",
+          "answer": "6.75",
+          "tolerance": 0,
+          "generalfeedback": "2.5 + 4.25 = 6.75."
+        }
+      ]
+    },
+    {
+      "category": "7. Други контроли",
+      "questions": [
+        {
+          "type": "matching",
+          "name": "ComboBox, RadioButton, CheckBox",
+          "text": "Свържете всяка контрола с предназначението ѝ.",
+          "pairs": [
+            ["ComboBox", "падащ списък с опции за избор"],
+            ["RadioButton", "избор на една от няколко опции"],
+            ["CheckBox", "избор на няколко опции"]
+          ],
+          "generalfeedback": "ComboBox – падащ списък; RadioButton – една опция; CheckBox – няколко опции.",
+          "grade": 1.5
+        },
+        {
+          "type": "multichoice",
+          "name": "Свойство Checked",
+          "text": "Кое свойство показва дали CheckBox е отметнат?",
+          "answers": ["Checked", "Text", "Items", "Selected"],
+          "correct": 0,
+          "generalfeedback": "Checked е true, когато кутийката е отметната. Същото свойство има и RadioButton."
+        },
+        {
+          "type": "multichoice",
+          "name": "Items на ComboBox",
+          "text": "Кое свойство на ComboBox съдържа възможните стойности, между които се избира?",
+          "answers": ["Items", "Text", "Checked", "Lines"],
+          "correct": 0,
+          "generalfeedback": "Items е списъкът със стойности, а Text е показваният текст."
+        },
+        {
+          "type": "truefalse",
+          "name": "Радиобутони в една група",
+          "text": "Във форма с два радиобутона „Male“ и „Female“ могат да бъдат избрани и двата едновременно.",
+          "answer": false,
+          "feedback": "Радиобутоните в един контейнер се изключват взаимно – избира се само една опция. За няколко опции се използва CheckBox."
+        }
+      ]
+    },
+    {
+      "category": "8. Конвертор на валути",
+      "questions": [
+        {
+          "type": "numerical",
+          "name": "200 лева в евро",
+          "text": "<p>Какво число ще се покаже за <code>convertedSum</code>, ако потребителят въведе 200?</p><pre>var initialSum = double.Parse(this.textBoxAmount.Text);\nvar convertedSum = initialSum / 1.95583;\nthis.labelResult.Text = $\"{convertedSum:f2}\";</pre>",
+          "answer": "102.26",
+          "tolerance": 0,
+          "generalfeedback": "200 / 1.95583 ≈ 102.2583, а форматът :f2 закръглява до 2 знака: 102.26."
+        },
+        {
+          "type": "multichoice",
+          "name": "Формат f2",
+          "text": "Какво означава <code>{convertedSum:f2}</code> в интерполирания низ?",
+          "answers": ["Числото се отпечатва с 2 знака след десетичната точка", "Числото се умножава по 2", "Отпечатват се първите 2 цифри", "Числото се закръглява до цяло"],
+          "correct": 0,
+          "generalfeedback": "f2 е формат с фиксиран брой (2) знака след десетичната точка."
+        },
+        {
+          "type": "multichoice",
+          "name": "Оператор += при етикет",
+          "text": "<p>В началото <code>labelResult.Text</code> е \"Result: \". Какво ще пише в етикета, след като въведем 200 и натиснем бутона ДВА пъти?</p><pre>this.labelResult.Text += $\"{initialSum} BGN = {convertedSum:f2} EUR\";</pre>",
+          "answers": ["Result: 200 BGN = 102.26 EUR200 BGN = 102.26 EUR", "Result: 200 BGN = 102.26 EUR", "Result: 400 BGN = 204.52 EUR", "200 BGN = 102.26 EUR"],
+          "correct": 0,
+          "generalfeedback": "+= добавя новия текст към стария при всяко натискане. С = текстът би се заменял изцяло."
+        },
+        {
+          "type": "matching",
+          "name": "Имена в конвертора",
+          "text": "Свържете всяка контрола от конвертора с описателното ѝ име.",
+          "pairs": [
+            ["полето за сумата в лева", "textBoxAmount"],
+            ["надписът с резултата", "labelResult"],
+            ["бутонът Convert", "buttonConvert"],
+            ["формата", "FormCurrencyConverter"]
+          ],
+          "generalfeedback": "Описателното име казва типа и предназначението на контролата.",
+          "grade": 2
+        }
+      ]
+    }
+  ]
+}

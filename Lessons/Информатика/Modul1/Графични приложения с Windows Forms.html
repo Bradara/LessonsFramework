@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Графични приложения с Windows Forms - Образователен Портал</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="../../../libs/font-awesome/all.min.css">
+
+    <!-- markmap-embed (интерактивна мисловна карта, вградена по-долу в <script type="text/markdown" id="mindmap-src"> - пан/зуум + клик за разширяване на клонове) -->
+    <link rel="stylesheet" href="../../../libs/markmap-embed.css">
+
+    <style>
+        :root {
+            --bg: #F6F7FB;
+            --surface: #FFFFFF;
+            --ink: #1B2230;
+            --muted: #55627A;
+            --line: #DAE0EA;
+            --cell: #E9EEF5;
+            --accent: #764ba2;
+            --accent-soft: #EFE9F8;
+            --teal: #1D8073;
+            --teal-soft: #D6EFEB;
+            --red: #C23B4B;
+            --red-soft: #F8DDE0;
+            --code-bg: #1B2230;
+            --code-fg: #E4E9F2;
+            --code-kw: #F0B254;
+            --code-str: #9FD68A;
+            --code-num: #F5A877;
+            --code-com: #8C98AC;
+            --code-ty: #7FD3E6;
+            --on-fill: #1B2230;
+            --b1: #F0B254; --b2: #5CC2B3; --b3: #9DB9EC; --b4: #F08F99;
+            --b5: #A9D691; --b6: #C3AEEA; --b7: #F5A877; --b8: #B7C2D2;
+            --f-code: "Cascadia Mono", Consolas, "Fira Code", "Courier New", monospace;
+            --f-win: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 2rem;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            overflow: clip;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .header-content { position: relative; z-index: 1; }
+        .header h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); line-height: 1.2; }
+        .header p { font-size: 1.1rem; font-weight: 300; opacity: 0.95; }
+        .hero-types { margin-top: 1.6rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+        .hero-types span { display: grid; justify-items: center; padding: 6px 12px; border-radius: 10px; background: rgba(255,255,255,.16); font-family: var(--f-code); font-size: 17px; font-weight: 600; line-height: 1.25; }
+        .hero-types span i { font-style: normal; font-size: 11px; font-weight: 400; opacity: .85; }
+        .hero-types span.real { background: rgba(255,255,255,.92); color: #4c3a8f; }
+
+        .content { padding: 3rem 2.5rem; }
+
+        /* Меню за превключване между активностите */
+        .activity-menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 2.5rem; }
+        .menu-btn {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            padding: 0.9rem 1.8rem;
+            border: 2px solid #e2e8f0; border-radius: 12px;
+            background: white; color: #555;
+            font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 600;
+            cursor: pointer; transition: all 0.25s ease;
+        }
+        .menu-btn:hover { border-color: #764ba2; color: #764ba2; }
+        .menu-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: transparent; color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; animation: slideIn 0.4s ease-out; }
+
+        .footer { background: #f8f9fa; padding: 2rem; text-align: center; color: #777; font-size: 0.9rem; }
+
+        /* ---------- Съдържание на урока ---------- */
+        h2, h3 { margin: 0; line-height: 1.25; }
+        h2 { font-size: 1.5rem; font-weight: 700; color: #4c3a8f; }
+        h3 { font-size: 1.15rem; font-weight: 600; }
+        code, .mono { font-family: var(--f-code); }
+        button { font: inherit; color: inherit; }
+        :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+        .sec-head { display: grid; gap: 8px; margin-bottom: 26px; max-width: 760px; }
+        .sec-head p { color: var(--muted); }
+
+        /* навигация по подтеми (хапчета) */
+        .lesson-pills { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; margin-bottom: 22px; background: #f5f3ff; border-radius: 24px; position: sticky; top: 8px; z-index: 5; }
+        .lesson-pills .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 2px solid transparent; background: #fff; color: #4c3a8a; font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.08); transition: all .2s; }
+        .lesson-pills .pill .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--pc); flex: none; }
+        .lesson-pills .pill:hover { border-color: var(--pc); transform: translateY(-1px); }
+        .lesson-pills .pill:focus-visible { outline: 3px solid #a78bfa; outline-offset: 2px; }
+        .lesson-pills .pill.active { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; box-shadow: 0 4px 12px rgba(102,126,234,.4); }
+        .lesson-pills .pill.active .dot { box-shadow: 0 0 0 2px #fff; }
+        .detail .detail-sub { color: var(--muted); margin-top: -8px; }
+        .lesson-pager { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; padding-top: 16px; border-top: 2px solid #f1edfa; }
+        .pager-btn { display: inline-flex; align-items: center; gap: 8px; border: 2px solid #764ba2; background: #fff; color: #764ba2; font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 999px; cursor: pointer; transition: all .2s; }
+        .pager-btn:hover:not(:disabled) { background: #764ba2; color: #fff; }
+        .pager-btn:disabled { opacity: .35; cursor: default; }
+        .pager-pos { font-size: .9rem; color: var(--muted); font-weight: 600; }
+        @media (max-width: 768px) { .lesson-pills { border-radius: 16px; position: static; } .lesson-pills .pill { font-size: .85rem; padding: 6px 12px; } }
+        .detail { display: grid; gap: 16px; padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 4px 18px rgba(0,0,0,.08); min-width: 0; }
+        .detail .chip { justify-self: start; padding: 4px 12px; border-radius: 999px; color: var(--on-fill); font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+        .detail ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+        .detail li::marker { color: var(--accent); }
+        .detail code, .why code, .note code, .hint code { background: #eef0fb; color: #4c3a8f; padding: .05rem .35rem; border-radius: 5px; font-size: .9em; }
+        kbd { font-family: var(--f-code); font-size: .85em; padding: 1px 6px; border-radius: 5px; border: 1px solid #c9cfdb; border-bottom-width: 2px; background: #f7f8fb; color: #333; white-space: nowrap; }
+        pre.code { margin: 0; padding: 16px 18px; border-radius: 12px; background: var(--code-bg); color: var(--code-fg); font-family: var(--f-code); font-size: 14px; line-height: 1.6; overflow-x: auto; }
+        .k { color: var(--code-kw); } .s { color: var(--code-str); } .c { color: var(--code-com); } .n { color: var(--code-num); } .ty { color: var(--code-ty); }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; border: 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; font-weight: 600; font-size: .95rem; cursor: pointer; justify-self: start; transition: transform .15s, box-shadow .15s; }
+        .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(102,126,234,.4); }
+        .btn.ghost { background: #fff; color: #4c3a8f; border: 2px solid #d9d0f0; }
+        .btn:disabled { opacity: .45; cursor: default; transform: none; box-shadow: none; }
+        .mindmap-wrapper { border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.15); padding: 1rem; background: #fafafa; }
+        .mindmap-hint { margin: 0 0 .75rem; font-size: .85rem; color: #666; }
+        .mindmap-hint i { color: #764ba2; }
+
+        .rtable { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .rtable th, .rtable td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+        .rtable th { font-size: 12px; color: var(--muted); font-weight: 700; }
+        .rtable td:first-child { font-weight: 700; color: #4c3a8f; white-space: nowrap; }
+        .table-scroll { overflow-x: auto; }
+        .note { padding: 10px 14px; border-radius: 10px; background: #fffbea; border-left: 4px solid #E8A33D; font-size: .92rem; }
+        .names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .names div { padding: 10px 14px; border-radius: 12px; font-family: var(--f-code); font-size: 14px; }
+        .names .good { background: var(--teal-soft); }
+        .names .bad { background: var(--red-soft); }
+        .names b { display: block; font-family: 'Montserrat', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+
+        /* ---------- лаборатория ---------- */
+        .lab { display: grid; gap: 18px; padding: 24px; border-radius: 20px; background: #fafafa; box-shadow: 0 4px 18px rgba(0,0,0,.1); min-width: 0; }
+        .lab-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+        .lab-left { display: grid; gap: 16px; align-content: start; min-width: 0; }
+        .field { display: grid; gap: 6px; }
+        .field label, .lbl { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .03em; }
+        .params { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; align-items: end; }
+        .params select, .params input { width: 100%; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--line); background: #fff; color: var(--ink); font-family: 'Montserrat', sans-serif; font-size: 14px; }
+        .params select:focus, .params input:focus { border-color: var(--accent); outline: none; }
+        .ops { display: flex; flex-wrap: wrap; gap: 8px; }
+        .ops button { padding: 8px 14px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s; }
+        .ops button:hover { border-color: var(--accent); }
+        .ops button[aria-pressed="true"] { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; border-color: transparent; }
+        .out { display: grid; gap: 14px; align-content: start; padding: 20px; border-radius: 16px; background: #fff; border: 2px solid #e5e1f7; min-width: 0; }
+        .out pre.code { font-size: 13px; padding: 12px 14px; }
+        .out .why { color: var(--muted); font-size: .95rem; }
+        .kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; align-items: baseline; }
+        .kv dt { font-family: var(--f-code); font-size: 13px; font-weight: 600; color: #4c3a8f; }
+        .kv dd { font-family: var(--f-code); font-size: 14px; word-break: break-all; }
+        .kv dd.ok { color: var(--teal); font-weight: 600; }
+        .kv dd.bad { color: var(--red); font-weight: 600; }
+        .hint { font-size: 14px; color: var(--muted); }
+        .evlog { list-style: none; margin: 0; padding: 10px 14px; border-radius: 10px; background: #0c0c0c; color: #CCCCCC; font-family: var(--f-code); font-size: 13px; line-height: 1.55; max-height: 200px; overflow: auto; min-height: 42px; }
+        .evlog li { padding: 1px 0; }
+        .evlog li.ok { color: #9FD68A; }
+        .evlog li.none { color: #8C98AC; }
+        .evlog li.err { color: #F08F99; }
+        .evlog li.info { color: #F0B254; }
+        .evlog:empty::before { content: "(няма събития)"; color: #66707f; }
+
+        /* ---------- прозорци в стил Windows Forms ---------- */
+        .win { position: relative; display: inline-block; max-width: 100%; background: #f0f0f0; border: 1px solid #8a8a8a; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.22); font-family: var(--f-win); font-size: 14px; color: #000; line-height: 1.35; overflow: hidden; vertical-align: top; }
+        .win-title { display: flex; align-items: center; gap: 8px; height: 32px; padding-left: 10px; background: #fff; user-select: none; }
+        .win-ico { width: 14px; height: 14px; flex: none; border-radius: 2px; background: linear-gradient(135deg, #4a7fc1 50%, #2b5797 50%); }
+        .win-t { flex: 1; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .win-ctl { width: 42px; height: 32px; display: grid; place-items: center; font-size: 12px; color: #333; flex: none; }
+        .win-ctl.x:hover { background: #c42b1c; color: #fff; }
+        .win-body { position: relative; padding: 18px; }
+        .win .wf-btn { font: 14px var(--f-win); color: #000; background: #fdfdfd; border: 1px solid #c8c8c8; border-bottom-color: #a8a8a8; border-radius: 4px; padding: 5px 12px; cursor: pointer; line-height: 1.3; }
+        .win .wf-btn:hover { background: #e5f1fb; border-color: #0078d4; }
+        .win .wf-btn:active { background: #cce4f7; }
+        .win .wf-tb { font: 15px var(--f-win); color: #000; background: #fff; border: 1px solid #c8c8c8; border-bottom: 2px solid #8a8a8a; border-radius: 3px; padding: 3px 6px; width: 100%; resize: none; }
+        .win .wf-tb:focus { border-bottom-color: #0078d4; outline: none; }
+        .win .wf-combo { font: 14px var(--f-win); color: #000; background: #fff; border: 1px solid #c8c8c8; border-radius: 3px; padding: 3px 6px; width: 100%; }
+        .win fieldset { border: 1px solid #d0d0d0; border-radius: 4px; padding: 4px 12px 8px; }
+        .win legend { padding: 0 4px; font-size: 13px; }
+        .win input[type="checkbox"], .win input[type="radio"] { accent-color: #0067c0; width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; }
+        .win .wf-opt { display: inline-flex; align-items: center; margin: 4px 14px 2px 0; cursor: pointer; }
+        .win .wf-lbl { white-space: pre; }
+        .sum-grid { display: grid; grid-template-columns: 90px 16px 90px 16px 90px; gap: 10px 8px; align-items: center; }
+        .sum-grid .wf-btn { grid-column: 1 / -1; margin-top: 12px; }
+        .conv-grid { display: grid; grid-template-columns: auto 90px auto; gap: 14px 8px; align-items: center; }
+        .conv-grid .wf-lbl.res { grid-column: 1 / -1; min-height: 20px; white-space: pre-wrap; word-break: break-all; }
+        .conv-grid .wf-btn { grid-column: 1 / -1; }
+        .wf-dlg { margin-top: 14px; animation: slideIn .3s ease-out; }
+        .wf-dlg .win-body { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; font-size: 13px; }
+        .wf-dlg .win-body > i { color: #c42b1c; font-size: 28px; }
+        .wf-dlg .msg b { display: block; margin-top: 8px; word-break: break-word; }
+        .wf-dlg .dlg-b { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px; }
+
+        /* ---------- дизайнер ---------- */
+        .dz { display: grid; grid-template-columns: 150px minmax(0, 1fr) 270px; gap: 16px; align-items: start; }
+        .dz-tools { display: grid; gap: 6px; align-content: start; }
+        .dz-tools button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 10px; border: 1px solid var(--line); background: #fff; border-radius: 8px; font-size: 14px; cursor: pointer; text-align: left; transition: all .15s; }
+        .dz-tools button i { width: 16px; color: #4c3a8f; text-align: center; }
+        .dz-tools button:hover:not(:disabled) { border-color: var(--accent); background: #faf8ff; }
+        .dz-tools button:disabled { opacity: .45; cursor: default; }
+        .dz-center { display: grid; gap: 12px; min-width: 0; }
+        .dz-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .dz-bar .btn { padding: 8px 14px; font-size: .9rem; }
+        .dz-bar select { padding: 7px 10px; border-radius: 10px; border: 2px solid var(--line); background: #fff; font: inherit; font-size: .9rem; }
+        .dz-scroll { overflow-x: auto; padding: 4px 4px 8px; }
+        .dz-win.sel-form { outline: 2px dashed #4c3a8f; outline-offset: 3px; }
+        .dz-surface { padding: 0; background-color: #f0f0f0; background-image: radial-gradient(#c4c4c4 1px, transparent 1px); background-size: 8px 8px; touch-action: none; }
+        .dz-surface.running { background-image: none; touch-action: auto; }
+        .dz-surface:focus { outline: none; }
+        .dz-empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; color: #777; font-size: 13px; pointer-events: none; }
+        .dc { position: absolute; display: flex; align-items: center; font-size: 14px; white-space: nowrap; cursor: move; user-select: none; }
+        .dc.sel { outline: 1px dashed #000; outline-offset: 2px; }
+        .dc.sel::after { content: ""; position: absolute; right: -6px; bottom: -6px; width: 6px; height: 6px; background: #fff; border: 1px solid #000; }
+        .dz-surface.running .dc { cursor: default; user-select: auto; }
+        .v-btn { width: 100%; height: 100%; display: grid; place-items: center; background: #fdfdfd; border: 1px solid #c8c8c8; border-bottom-color: #a8a8a8; border-radius: 4px; overflow: hidden; padding: 0 4px; }
+        .v-tb { width: 100%; height: 100%; background: #fff; border: 1px solid #c8c8c8; border-bottom: 2px solid #8a8a8a; border-radius: 3px; padding: 2px 6px; overflow: hidden; align-self: stretch; }
+        .v-chk, .v-rad { width: 14px; height: 14px; border: 1px solid #555; margin-right: 6px; flex: none; background: #fff; position: relative; }
+        .v-chk { border-radius: 3px; }
+        .v-chk.on { background: #0067c0; border-color: #0067c0; }
+        .v-chk.on::after { content: "✓"; position: absolute; inset: -3px 0 0 1px; color: #fff; font-size: 12px; font-weight: 700; }
+        .v-rad { border-radius: 50%; }
+        .v-rad.on { border-color: #0067c0; box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 8px #0067c0; }
+        .v-cmb { width: 100%; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; background: #fff; border: 1px solid #c8c8c8; border-radius: 3px; padding: 0 6px; overflow: hidden; }
+        .v-cmb i { font-size: 10px; color: #444; }
+        .dc .wf-btn, .dc .wf-tb, .dc .wf-combo { width: 100%; height: 100%; }
+        .dc .wf-opt { margin: 0; }
+        .dz-props { display: grid; gap: 8px; padding: 12px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 13px; min-width: 0; }
+        .pg-head { font-family: var(--f-code); font-size: 12.5px; word-break: break-all; padding-bottom: 6px; border-bottom: 2px solid #f1edfa; }
+        .pg-head b { color: #4c3a8f; }
+        .pg-tabs { display: flex; gap: 6px; }
+        .pg-tabs button { flex: 1; padding: 5px 8px; border-radius: 8px; border: 2px solid var(--line); background: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+        .pg-tabs button[aria-pressed="true"] { background: #f5f3ff; border-color: var(--accent); color: #4c3a8f; }
+        .pg-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 6px; align-items: center; padding: 3px 0; border-bottom: 1px solid #f0f0f4; }
+        .pg-row > span:first-child { font-family: var(--f-code); font-size: 12.5px; color: #333; }
+        .pg-row input, .pg-row select, .pg-row textarea { width: 100%; font-family: var(--f-code); font-size: 12.5px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); }
+        .pg-row input[readonly] { background: #f6f7fb; color: #777; }
+        .pg-row textarea { min-height: 64px; resize: vertical; }
+        .pg-ev { display: flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 6px; border: 1px dashed #bbb; border-radius: 6px; font-family: var(--f-code); font-size: 12px; cursor: pointer; word-break: break-all; color: #888; }
+        .pg-ev.has { border-style: solid; border-color: #d9d0f0; background: #f5f3ff; color: #4c3a8f; cursor: default; }
+        .pg-ev .x { margin-left: auto; border: 0; background: none; color: var(--red); cursor: pointer; padding: 0 4px; }
+        .verdict { padding: 8px 10px; border-radius: 8px; font-size: 12.5px; line-height: 1.45; }
+        .verdict.ok { background: var(--teal-soft); }
+        .verdict.warn { background: #fff4d6; }
+        .verdict.bad { background: var(--red-soft); }
+        .verdict.info { background: #eef0fb; }
+        .dz-run-msg { padding: 10px; border-radius: 8px; background: #fff4d6; font-size: 13px; }
+        .dz-code { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+        .dz-code pre.code { font-size: 12.5px; max-height: 380px; overflow: auto; }
+
+        /* ---------- тест ---------- */
+        .score { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 18px; margin-bottom: 20px; border-radius: 14px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; box-shadow: 0 4px 15px rgba(102,126,234,.35); }
+        .score .bar { flex: 1 1 200px; height: 10px; border-radius: 999px; background: rgba(255,255,255,.25); overflow: hidden; }
+        .score .bar span { display: block; height: 100%; width: 0; background: #fff; transition: width .3s; }
+        .score strong { font-family: var(--f-code); font-variant-numeric: tabular-nums; }
+        .score .btn { background: #fff; color: #4c3a8f; padding: 8px 14px; }
+        .qs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+        .q { display: grid; gap: 12px; align-content: start; padding: 20px; border-radius: 16px; background: #fafafa; border: 2px solid #e5e1f7; min-width: 0; }
+        .q .qn { font-family: var(--f-code); font-size: 13px; font-weight: 600; color: var(--accent); }
+        .q .prompt { font-weight: 700; font-size: 1.05rem; line-height: 1.4; }
+        .q pre.code { font-size: 13.5px; }
+        .opts { display: grid; gap: 8px; }
+        .opt { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; text-align: left; cursor: pointer; transition: all .2s; }
+        .opt:hover:not(:disabled) { border-color: var(--accent); background: #faf8ff; }
+        .opt:disabled { cursor: default; }
+        .opt .l { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--cell); font-weight: 700; font-size: 14px; }
+        .opt .t { font-size: 14px; word-break: break-word; }
+        .opt.right { border-color: var(--teal); background: var(--teal-soft); }
+        .opt.right .l { background: var(--teal); color: #FFFFFF; }
+        .opt.wrong { border-color: var(--red); background: var(--red-soft); }
+        .opt.wrong .l { background: var(--red); color: #FFFFFF; }
+        .fb { display: grid; gap: 8px; padding: 12px 14px; border-radius: 10px; font-size: 15px; }
+        .fb.ok { background: var(--teal-soft); }
+        .fb.no { background: var(--red-soft); }
+        .fb .btn { padding: 7px 12px; font-size: 13px; }
+        .final { margin-top: 20px; padding: 20px 24px; border-radius: 16px; background: #fffbea; border-left: 5px solid #E8A33D; font-weight: 600; font-size: 1.05rem; }
+
+        @media (max-width: 1000px) {
+            .dz { grid-template-columns: minmax(0, 1fr); }
+            .dz-tools { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+        }
+        @media (max-width: 900px) {
+            .lab-row, .qs, .dz-code, .names { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 768px) {
+            body { padding: 1rem; }
+            .header h1 { font-size: 2rem; }
+            .header p { font-size: 1rem; }
+            .content { padding: 2rem 1.2rem; }
+            .menu-btn { padding: 0.75rem 1.1rem; font-size: 0.9rem; }
+        }
+        @media (max-width: 640px) {
+            .lab, .detail { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-window-maximize"></i> Графични приложения (GUI)</h1>
+                <p>Информатика – Модул 1: ООП · Въведение в Windows Forms: форми, контроли, събития</p>
+                <div class="hero-types" aria-hidden="true">
+                    <span class="real">Form<i>прозорец</i></span>
+                    <span>Label<i>надпис</i></span>
+                    <span>TextBox<i>поле</i></span>
+                    <span>Button<i>бутон</i></span>
+                    <span>ComboBox<i>падащ списък</i></span>
+                    <span>RadioButton<i>една опция</i></span>
+                    <span>CheckBox<i>много опции</i></span>
+                    <span class="real">Click<i>събитие</i></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <div class="activity-menu">
+                <button class="menu-btn active" data-tab="lesson" onclick="showTab('lesson')">
+                    <i class="fas fa-book-open"></i> Урок
+                </button>
+                <button class="menu-btn" data-tab="mindmap" onclick="showTab('mindmap')">
+                    <i class="fas fa-diagram-project"></i> Мисловна карта
+                </button>
+                <button class="menu-btn" data-tab="lab" onclick="showTab('lab')">
+                    <i class="fas fa-flask"></i> Лаборатория
+                </button>
+                <button class="menu-btn" data-tab="quiz" onclick="showTab('quiz')">
+                    <i class="fas fa-circle-question"></i> Тест
+                </button>
+            </div>
+
+            <!-- Урок -->
+            <div id="panel-lesson" class="tab-panel active">
+                <div class="sec-head">
+                    <h2>Урок: първите ни прозоречни приложения</h2>
+                    <p>Избери подтема от лентата отгоре. Бутонът под примера отваря същия случай в лабораторията, където можеш да го пробваш.</p>
+                </div>
+                <nav class="lesson-pills" id="lessonPills" aria-label="Подтеми на урока"></nav>
+                <article class="detail" id="detail" aria-live="polite"></article>
+                <div class="lesson-pager">
+                    <button type="button" class="pager-btn" id="secPrev"><i class="fas fa-arrow-left"></i> Предишна</button>
+                    <span class="pager-pos" id="secPos" aria-live="polite"></span>
+                    <button type="button" class="pager-btn" id="secNext">Следваща <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Мисловна карта (интерактивна; изходният mermaid mindmap е в <script id="mindmap-src"> по-долу, рендира се чрез markmap-embed) -->
+            <div id="panel-mindmap" class="tab-panel">
+                <div class="mindmap-wrapper">
+                    <p class="mindmap-hint"><i class="fas fa-circle-info"></i> Кликни върху възел, за да разгънеш/свиеш клона му. Плъзгай за преместване, скрол/бутоните долу вдясно за мащаб.</p>
+                    <div class="markmap-host">
+                        <svg id="mindmap-svg"></svg>
+                        <div class="markmap-toolbar-host"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Лаборатория -->
+            <div id="panel-lab" class="tab-panel">
+                <div class="sec-head">
+                    <h2>Лаборатория</h2>
+                    <p>Тук прозорците работят като истинско Windows Forms приложение. Сглоби форма в дизайнера, задай имена и обработчици, стартирай я и виж кои събития се случват.</p>
+                </div>
+                <div class="lab">
+                    <div class="ops" id="ops" role="group" aria-label="Опит"></div>
+                    <div>
+                        <p class="lbl" id="opTitle"></p>
+                        <p class="hint" id="opHint"></p>
+                    </div>
+                    <div id="stage"></div>
+                </div>
+            </div>
+
+            <!-- Тест -->
+            <div id="panel-quiz" class="tab-panel">
+                <div class="sec-head">
+                    <h2>Тест: провери се</h2>
+                    <p><span id="qCount">18</span> въпроса. Щракни върху отговор, за да видиш дали е верен и защо. Някои въпроси имат бутон, който отваря примера в лабораторията.</p>
+                </div>
+                <div class="score" id="score">
+                    <span>Отговорени <strong id="answered">0</strong> от <strong id="total">18</strong></span>
+                    <span>Верни <strong id="correct">0</strong></span>
+                    <div class="bar" aria-hidden="true"><span id="barFill"></span></div>
+                    <button class="btn" type="button" id="resetQuiz">Започни отначало</button>
+                </div>
+                <div class="qs" id="qs"></div>
+                <p class="final" id="final" hidden></p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2026 Образователен Портал | Създадено с ❤️ за ученето</p>
+            <p style="margin-top:.4rem;font-size:.85rem">По презентацията „Графични приложения (GUI Apps) – въведение в Windows Forms“ (свободно учебно съдържание, CC-BY-NC-SA, github.com/BG-IT-Edu).</p>
+        </div>
+    </div>
+
+    <!-- Изходен код на мисловната карта (mermaid mindmap) - вграден, за да е урокът в един файл -->
+    <script type="text/markdown" id="mindmap-src">
+```mermaid
+mindmap
+  root((Графични приложения))
+    GUI
+      UI – взаимодействие човек и компютър
+      GUI – графични контроли
+        Прозорци, формуляри, бутони
+        Полета, списъци, менюта
+      Платформи
+        Windows – WinForms, WPF, .NET MAUI
+        macOS – AppKit, Aqua
+        Linux – Qt, FLTK, Ultimate++
+        Android – Jetpack Compose
+    Windows Forms
+      UI framework за прозоречен GUI
+      Windows API и .NET
+      C# и Visual Studio
+      Форми и контроли
+      Нов проект – Windows Forms App
+    Visual Studio
+      Дизайнер – Shift+F7
+      Код – F7
+      Toolbox – View, Toolbox
+      Properties – свойства и събития
+      Solution Explorer – Rename, F2
+      Старт – Ctrl+F5
+    Имена
+      Name – име на контролата в кода
+      Text – текстът, който се вижда
+      Описателни – buttonConfirm, textBoxCity
+      Лоши – button1, a, foo, input
+    Събития
+      Действия на потребителя
+      Click, Load, TextChanged
+      Обработчик – event handler
+      Properties, мълния, двоен клик
+      Име – контрола_Събитие
+    Основни контроли
+      Form – прозорец с контроли
+      Label – надпис, Text
+      TextBox – поле, Text, Multiline
+      Button – Text, Click
+    Други контроли
+      ComboBox – Text, Items
+      RadioButton – една опция, Checked
+      CheckBox – много опции, Checked
+    Примери
+      Дата и час – DateTime.Now
+      Суматор – decimal.Parse и ToString
+      Конвертор – лева в евро, формат f2
+```
+    </script>
+
+    <script>
+        // Случаен фон на страницата от папка backgrounds/
+        (function () {
+            const backgrounds = [
+                '../../../backgrounds/IT.jpg',
+                '../../../backgrounds/Informatics.jpg',
+                '../../../backgrounds/Lessons.jpg',
+                '../../../backgrounds/Malta.jpg',
+                '../../../backgrounds/Modul1.jpg',
+                '../../../backgrounds/Modul2.jpg',
+                '../../../backgrounds/Modul2.png',
+                '../../../backgrounds/Modul3.jpg',
+                '../../../backgrounds/Modul4.jpg',
+                '../../../backgrounds/Other.jpg',
+                '../../../backgrounds/Start.jpg'
+            ];
+            const pick = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+            document.body.style.backgroundImage =
+                `linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.45)), url('${pick}')`;
+        })();
+
+        // Превключване между табовете
+        const mindmapInitialized = { mindmap: false };
+
+        function showTab(name) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('panel-' + name).classList.add('active');
+            document.querySelector(`.menu-btn[data-tab="${name}"]`).classList.add('active');
+
+            // markmap измерва размера при инициализация, затова панелът първо става
+            // видим (класът "active"), и чак тогава се рисува; веднъж не се пресъздава.
+            if (name === 'mindmap' && !mindmapInitialized.mindmap) {
+                mindmapInitialized.mindmap = true;
+                // markmap-embed.js чете .md чрез fetch() - подаваме вградения текст като data: URL
+                const mindmapSource = document.getElementById('mindmap-src').textContent;
+                renderMermaidMindmap('mindmap-svg', 'data:text/markdown;charset=utf-8,' + encodeURIComponent(mindmapSource));
+            }
+            window.dispatchEvent(new Event('resize'));
+        }
+    </script>
+    <script src="../../../libs/markmap-embed.js"></script>
+
+    <script>
+(function () {
+  "use strict";
+
+  /* ---------- helpers ---------- */
+  const $ = (id) => document.getElementById(id);
+  const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const KW = /^(private|public|protected|partial|class|namespace|using|void|object|var|new|this|string|decimal|double|int|bool|true|false|if|else|return|for|static)$/;
+  const TY = /^(Form|EventArgs|EventHandler|DateTime|Console|Math|System|Windows|Forms|Drawing|Point|Size|Button|Label|TextBox|CheckBox|RadioButton|ComboBox)$/;
+
+  function highlight(code) {
+    const re = /(\/\/[^\n]*)|(\$?"(?:\\.|[^"\\\n])*")|(\b\d+(?:\.\d+)?[mMdDfF]?\b)|([A-Za-z_Ѐ-ӿ][\wЀ-ӿ]*)/g;
+    let out = "", last = 0, m;
+    while ((m = re.exec(code)) !== null) {
+      out += esc(code.slice(last, m.index));
+      if (m[1]) out += '<span class="c">' + esc(m[1]) + "</span>";
+      else if (m[2]) out += '<span class="s">' + esc(m[2]) + "</span>";
+      else if (m[3]) out += '<span class="n">' + esc(m[3]) + "</span>";
+      else out += KW.test(m[4]) ? '<span class="k">' + esc(m[4]) + "</span>" : TY.test(m[4]) ? '<span class="ty">' + esc(m[4]) + "</span>" : esc(m[4]);
+      last = re.lastIndex;
+    }
+    return out + esc(code.slice(last));
+  }
+  const csStr = (s) => '"' + String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
+
+  /* ---------- числа като в .NET (en-US) ---------- */
+  // decimal.Parse / double.Parse с en-US: интервали, знак, "," като разделител на хилядите, "." – десетична точка
+  function parseNumText(s, allowExp) {
+    const t = String(s).trim();
+    const re = allowExp ? /^([+-]?)(\d[\d,]*)?(?:\.(\d*))?([eE][+-]?\d+)?$/ : /^([+-]?)(\d[\d,]*)?(?:\.(\d*))?$/;
+    const m = t.match(re);
+    if (!m || (!m[2] && !m[3])) return { err: "format" };
+    return { neg: m[1] === "-", ip: (m[2] || "0").replace(/,/g, ""), fp: m[3] || "", exp: m[4] || "", grouped: /,/.test(m[2] || "") };
+  }
+  function parseDecimal(s) {
+    const p = parseNumText(s, false);
+    if (p.err) return p;
+    if (p.ip.replace(/^0+/, "").length > 28) return { err: "overflow" };
+    return p;
+  }
+  function decAdd(a, b) {
+    const sc = Math.max(a.fp.length, b.fp.length);
+    const big = (p) => BigInt(p.ip + p.fp.padEnd(sc, "0")) * (p.neg ? -1n : 1n);
+    const r = big(a) + big(b);
+    const neg = r < 0n;
+    let s = (neg ? -r : r).toString().padStart(sc + 1, "0");
+    if (sc) s = s.slice(0, s.length - sc) + "." + s.slice(s.length - sc);
+    return (neg ? "-" : "") + s;
+  }
+  function parseInt32(s) {
+    const t = String(s).trim();
+    if (!/^[+-]?\d+$/.test(t)) return { err: "format" };
+    const v = BigInt(t);
+    if (v > 2147483647n || v < -2147483648n) return { err: "overflow" };
+    return { v };
+  }
+  const wrap32 = (v) => { const m = 1n << 32n; let r = ((v % m) + m) % m; if (r > 2147483647n) r -= m; return r; };
+  function parseDouble(s) {
+    const p = parseNumText(s, true);
+    if (p.err) return p;
+    const v = Number((p.neg ? "-" : "") + p.ip + (p.fp ? "." + p.fp : "") + p.exp);
+    if (!Number.isFinite(v)) return { err: "overflow" };
+    return { v, grouped: p.grouped };
+  }
+  // как double.ToString() печата в .NET Core 3.0+ (най-краткият точен запис)
+  function fmtD(x) {
+    if (Number.isNaN(x)) return "NaN";
+    if (!Number.isFinite(x)) return x > 0 ? "∞" : "-∞";
+    if (x === 0) return "0";
+    const e = x.toExponential();
+    const m = e.match(/^(-?)(\d)(?:\.(\d+))?e([+-]\d+)$/);
+    const sign = m[1], digits = m[2] + (m[3] || ""), exp = Number(m[4]);
+    if (exp >= 15 || exp < -4) {
+      return sign + digits[0] + (digits.length > 1 ? "." + digits.slice(1) : "") + "E" + (exp < 0 ? "-" : "+") + String(Math.abs(exp)).padStart(2, "0");
+    }
+    if (exp >= 0) {
+      const ip = digits.slice(0, exp + 1).padEnd(exp + 1, "0"), fp = digits.slice(exp + 1);
+      return sign + ip + (fp ? "." + fp : "");
+    }
+    return sign + "0." + "0".repeat(-exp - 1) + digits;
+  }
+  const excMsg = (kind, text, typeName) => kind === "overflow"
+    ? "System.OverflowException: Value was either too large or too small for " + (typeName === "int" ? "an Int32" : "a " + (typeName === "decimal" ? "Decimal" : "Double")) + "."
+    : "System.FormatException: The input string '" + text + "' was not in a correct format.";
+
+  function fmtNow(culture) {
+    const d = new Date(), p2 = (n) => String(n).padStart(2, "0");
+    if (culture === "en-US") {
+      let h = d.getHours(); const ap = h < 12 ? "AM" : "PM"; h = h % 12 || 12;
+      return (d.getMonth() + 1) + "/" + d.getDate() + "/" + d.getFullYear() + " " + h + ":" + p2(d.getMinutes()) + ":" + p2(d.getSeconds()) + " " + ap;
+    }
+    return d.getDate() + "." + p2(d.getMonth() + 1) + "." + d.getFullYear() + " г. " + d.getHours() + ":" + p2(d.getMinutes()) + ":" + p2(d.getSeconds());
+  }
+
+  function winHtml(title, body, extra) {
+    return '<div class="win' + (extra && extra.cls ? " " + extra.cls : "") + '"' + (extra && extra.id ? ' id="' + extra.id + '"' : "") + ">" +
+      '<div class="win-title"><span class="win-ico" aria-hidden="true"></span><span class="win-t"' + (extra && extra.titleId ? ' id="' + extra.titleId + '"' : "") + ">" + esc(title) + "</span>" +
+      '<span class="win-ctl" aria-hidden="true">&#x2014;</span><span class="win-ctl" aria-hidden="true">&#x2610;</span><span class="win-ctl x" aria-hidden="true">&#x2715;</span></div>' +
+      '<div class="win-body' + (extra && extra.bodyCls ? " " + extra.bodyCls : "") + '"' + (extra && extra.bodyAttr ? " " + extra.bodyAttr : "") + ">" + body + "</div></div>";
+  }
+  function excDialog(msg, id) {
+    return winHtml("Microsoft .NET", '<i class="fas fa-circle-xmark" aria-hidden="true"></i><div class="msg">Unhandled exception has occurred in your application. If you click Continue, the application will ignore this error and attempt to continue. If you click Quit, the application will close immediately.<b>' + esc(msg) + '</b></div><div class="dlg-b"><button type="button" class="wf-btn" data-dlg="continue">Continue</button><button type="button" class="wf-btn" data-dlg="quit">Quit</button></div>', { cls: "wf-dlg", id: id });
+  }
+  const logHtml = (items) => items.map((l) => '<li class="' + l.c + '">' + l.h + "</li>").join("");
+
+  /* ---------- карта на урока ---------- */
+  const platformTable = '<div class="table-scroll"><table class="rtable"><thead><tr><th>Платформа</th><th>Технологии за GUI</th></tr></thead><tbody>' +
+    "<tr><td>Windows и C#</td><td>Windows Forms, XAML и WPF, .NET MAUI</td></tr>" +
+    "<tr><td>macOS</td><td>AppKit, Aqua, OpenGL, Tcl/Tk</td></tr>" +
+    "<tr><td>Linux</td><td>Qt, FLTK, Ultimate++</td></tr>" +
+    "<tr><td>Android</td><td>Jetpack Compose, Android UI Views</td></tr></tbody></table></div>";
+  const vsTable = '<div class="table-scroll"><table class="rtable"><thead><tr><th>Част от Visual Studio</th><th>За какво служи</th></tr></thead><tbody>' +
+    "<tr><td>Дизайнер</td><td>Показва формата; тук нареждаме контролите с мишката. <kbd>Shift+F7</kbd></td></tr>" +
+    "<tr><td>Код</td><td>C# файлът на формата, където пишем обработчиците. <kbd>F7</kbd></td></tr>" +
+    "<tr><td>Toolbox</td><td>Списък с UI контроли: Button, Label, TextBox… Отваря се от <b>View → Toolbox</b> (<kbd>Ctrl+Alt+X</kbd>).</td></tr>" +
+    "<tr><td>Properties</td><td>Свойства (иконата с листче) и събития (иконата ⚡) на избраната контрола.</td></tr>" +
+    "<tr><td>Solution Explorer</td><td>Файловете на проекта: <code>Form1.cs</code>, <code>Form1.Designer.cs</code>, <code>Form1.resx</code>, <code>Program.cs</code>.</td></tr></tbody></table></div>";
+  const namesBox = '<div class="names"><div class="good"><b>✔ Описателни имена</b>buttonConfirm, buttonDelete, textBoxCity, dropdownCountry</div><div class="bad"><b>✘ Неописателни имена</b>button1, button2, a, b, c, foo, input, dropdownNew</div></div>';
+  const controlsTable = '<div class="table-scroll"><table class="rtable"><thead><tr><th>Контрола</th><th>За какво е</th><th>Важни свойства / събития</th></tr></thead><tbody>' +
+    "<tr><td>Form</td><td>прозорец, който съдържа контролите</td><td><code>Text</code> – заглавие, събитие <code>Load</code></td></tr>" +
+    "<tr><td>Label</td><td>изобразява текст във формата</td><td><code>Text</code> – текстът, който се показва</td></tr>" +
+    "<tr><td>TextBox</td><td>поле за въвеждане на текст</td><td><code>Text</code> (<code>Lines</code>) – въведеният текст, <code>Multiline</code> – няколко реда</td></tr>" +
+    "<tr><td>Button</td><td>бутон за натискане</td><td><code>Text</code> – надписът, <code>Click</code> – при натискане</td></tr></tbody></table></div>";
+  const otherTable = '<div class="table-scroll"><table class="rtable"><thead><tr><th>Контрола</th><th>За какво е</th><th>Важни свойства / събития</th></tr></thead><tbody>' +
+    "<tr><td>ComboBox</td><td>падащ списък с опции</td><td><code>Text</code> – показваният текст, <code>Items</code> – възможните стойности, <code>SelectedIndexChanged</code></td></tr>" +
+    "<tr><td>RadioButton</td><td>избор на <b>една</b> от няколко опции</td><td><code>Checked</code> – дали е избрана, <code>CheckedChanged</code></td></tr>" +
+    "<tr><td>CheckBox</td><td>избор на <b>няколко</b> опции</td><td><code>Checked</code> – дали кутийката е отметната, <code>CheckedChanged</code></td></tr></tbody></table></div>";
+
+  const BR = [
+    { id: "gui", t: "Какво е GUI", sub: "потребителски интерфейс и платформи", col: "--b1",
+      pts: ["<b>Потребителски интерфейс (UI)</b> – система, която позволява <b>взаимодействие</b> между <b>човека</b> и <b>компютъра</b>.",
+        "<b>Графичен потребителски интерфейс (GUI)</b> – потребителски интерфейс, в който елементите са <b>графични контроли</b>: прозорци, формуляри, бутони, полета, списъци, менюта.",
+        "В конзолното приложение потребителят пише текст и натиска Enter. В GUI приложението той щраква с мишката, пише в полета и избира от списъци – а програмата <b>реагира на действията му</b>.",
+        "Всяка операционна система има свои платформи за GUI. Ние ще работим с <b>Windows Forms</b> на <b>C#</b>."],
+      extra: platformTable,
+      code: String.raw`// Конзолно приложение: потребителят пише в конзолата
+Console.Write("Име: ");
+string name = Console.ReadLine();
+Console.WriteLine("Здравей, " + name + "!");
+
+// GUI приложение: потребителят пише в TextBox и натиска Button
+private void buttonGreet_Click(object sender, EventArgs e)
+{
+    labelGreeting.Text = "Здравей, " + textBoxName.Text + "!";
+}`,
+      lab: { op: "designer", preset: "greet" } },
+    { id: "wf", t: "Windows Forms и Visual Studio", sub: "форми, контроли, нов проект", col: "--b2",
+      pts: ["<b>Windows Forms</b> (WinForms) е <b>платформа</b> (UI framework) за прозоречно-ориентиран графичен интерфейс. Базирана е на <b>Windows API</b> и <b>.NET</b>, а разработката става на <b>C#</b> във <b>Visual Studio</b>.",
+        "Всеки Windows Forms проект съдържа <b>форми</b> (прозорци) и <b>контроли</b> (бутони, полета, надписи…), подредени във формите.",
+        "Нов проект: <b>Create a new project</b> → в търсачката пишем „Windows Forms“ → първата опция <b>Windows Forms App</b> (с C#) → <b>Next</b> → смислено име, например <code>DateTimeInfoApp</code> → <b>Next</b> → <b>Create</b>.",
+        "Зад всяка форма има <b>C# файл</b> с нейния код. Формата има <b>дизайнер</b> (<kbd>Shift+F7</kbd>) и <b>код</b> (<kbd>F7</kbd>). Кодът, който описва контролите, Visual Studio генерира сам във файла <code>…Designer.cs</code>."],
+      extra: vsTable,
+      code: String.raw`namespace WinFormsApp
+{
+    // partial: класът е разделен на два файла –
+    // FormMain.cs (нашият код) и FormMain.Designer.cs (от дизайнера)
+    public partial class FormMain : Form
+    {
+        public FormMain()
+        {
+            InitializeComponent();   // създава контролите от дизайнера
+        }
+    }
+}`,
+      lab: { op: "designer", preset: "empty" } },
+    { id: "first", t: "Първо приложение", sub: "име, заглавие, бутон, старт", col: "--b3",
+      pts: ["Задача: форма с бутон, който при натискане показва текущата дата и час.",
+        "<b>Име на формата</b>: в Solution Explorer – десен бутон върху <code>Form1.cs</code> → <b>Rename</b> (<kbd>F2</kbd>) → <code>FormDateTimeInfo</code>. Името трябва да описва предназначението ѝ.",
+        "<b>Заглавие на прозореца</b>: свойството <code>Text</code> на формата в прозореца <b>Properties</b> → <code>Информация</code>.",
+        "<b>Контрола</b>: от <b>Toolbox</b> (<b>View → Toolbox</b>) избираме <b>Button</b> и я пускаме във формата.",
+        "Сменяме <code>(Name)</code> на бутона: <code>button1</code> → <code>buttonShowDateTime</code>, и <code>Text</code>: → <code>Покажи дата и час</code>.",
+        "Стартираме с <b>Debug → Start Without Debugging</b> или <kbd>Ctrl+F5</kbd>.",
+        "Веднага след създаване на форма или контрола ѝ давай <b>описателно име</b>. То отговаря на въпроса: „<b>За какво служи тази форма/контрола?</b>“ – сменяме числото „1“ с нещо описателно."],
+      extra: namesBox,
+      code: String.raw`// FormDateTimeInfo.Designer.cs – генерира се от дизайнера
+this.buttonShowDateTime = new System.Windows.Forms.Button();
+this.buttonShowDateTime.Location = new System.Drawing.Point(30, 30);
+this.buttonShowDateTime.Name = "buttonShowDateTime";  // (Name) – името в кода
+this.buttonShowDateTime.Text = "Покажи дата и час";   // Text – видимият текст
+this.Text = "Информация";                             // заглавие на формата
+this.Controls.Add(this.buttonShowDateTime);`,
+      note: "<b>(Name)</b> и <b>Text</b> са различни неща: (Name) е името на променливата в C# кода (вижда го само програмистът), а Text е надписът, който вижда потребителят.",
+      lab: { op: "designer", preset: "datetime" } },
+    { id: "events", t: "Събития и обработчици", sub: "Button.Click → код на C#", col: "--b4",
+      pts: ["<b>Събития</b> са <b>действия</b> в Windows Forms, които могат да се <b>прихванат</b> и <b>обработят</b> с код на C#. Пример: при натискане на бутон изпълни този код; при показване на формата изпълни онзи код.",
+        "Методът, който се изпълнява при събитието, се нарича <b>обработчик</b> (event handler).",
+        "За да хванем <code>Button.Click</code>: избираме бутона → <b>Properties</b> → бутона ⚡ (събития) → <b>двоен клик</b> в празното поле до <code>Click</code>. (Двоен клик върху самия бутон в дизайнера прави същото.)",
+        "Visual Studio създава метод с име <b>контрола_Събитие</b>: <code>buttonShowDateTime_Click(object sender, EventArgs e)</code>. <code>sender</code> е контролата, която е предизвикала събитието.",
+        "В тялото на метода пишем какво да стане: <code>buttonShowDateTime.Text = DateTime.Now.ToString();</code> – текстът на бутона става текущите дата и час."],
+      code: String.raw`namespace DateTimeInfoApp
+{
+    public partial class FormDateTimeInfo : Form
+    {
+        public FormDateTimeInfo()
+        {
+            InitializeComponent();
+        }
+
+        private void buttonShowDateTime_Click(object sender, EventArgs e)
+        {
+            buttonShowDateTime.Text = DateTime.Now.ToString();
+        }
+    }
+}`,
+      note: "В Designer.cs дизайнерът добавя и реда, който <b>свързва</b> събитието с метода: <code>this.buttonShowDateTime.Click += new System.EventHandler(this.buttonShowDateTime_Click);</code> Без тази връзка методът съществува, но никога не се извиква.",
+      lab: { op: "datetime" } },
+    { id: "basic", t: "Основни контроли", sub: "Form, Label, TextBox, Button", col: "--b5",
+      pts: ["<b>Формите</b> (form, формуляр) са прозорци, които съдържат UI контроли.",
+        "UI контролите имат <b>свойства</b> (как изглеждат и какво съдържат) и <b>събития</b> (на какво реагират). И двете се виждат в прозореца Properties.",
+        "Свойствата могат да се сменят и <b>от кода</b> по време на работа: <code>labelInfo.Text = \"Готово\";</code>",
+        "Свойството <code>Text</code> винаги е <b>низ</b> (string). Ако искаме да смятаме с въведеното, трябва да го превърнем в число."],
+      extra: controlsTable,
+      code: String.raw`labelName.Text = "Your name:";          // надпис във формата
+string name = textBoxName.Text;          // прочитаме въведения текст
+textBoxNotes.Multiline = true;           // поле на няколко реда
+string[] lines = textBoxNotes.Lines;     // редовете един по един
+buttonOk.Text = "OK";                    // текст върху бутона
+this.Text = "Main Form";                 // заглавие на формата`,
+      lab: { op: "designer", preset: "empty" } },
+    { id: "sum", t: "Суматор на две числа", sub: "Parse → сбор → ToString", col: "--b6",
+      pts: ["Задача: GUI приложение, което намира <b>сумата</b> на <b>две числа</b>, въведени от потребителя.",
+        "Стъпки: нов проект <code>SummatorApp</code> → формата става <code>FormSummator</code> със заглавие <code>Summator</code> → три <b>TextBox</b>, два <b>Label</b> и един <b>Button</b>.",
+        "Имена: <code>textBoxNum1</code>, <code>textBoxNum2</code>, <code>textBoxSum</code>, <code>labelPlus</code>, <code>labelEqual</code>, <code>buttonCalculate</code>. Текстове: <code>+</code>, <code>=</code>, <code>Calculate</code>.",
+        "Обработчик на <code>Click</code> на бутона: взимаме <b>текста</b> от полетата и го <b>парсваме</b> към число (<code>decimal.Parse</code>), <b>сумираме</b> и записваме сумата като <b>текст</b> (<code>ToString()</code>) в полето за резултата.",
+        "Без Parse <code>+</code> слепва низовете: <code>\"3\" + \"4\"</code> е <code>\"34\"</code>, а не 7!",
+        "Ако в полето няма число (празно или „abc“), <code>decimal.Parse</code> хвърля <code>FormatException</code>."],
+      code: String.raw`private void buttonCalculate_Click(object sender, EventArgs e)
+{
+    var num1 = decimal.Parse(this.textBoxNum1.Text);  // текст → число
+    var num2 = decimal.Parse(this.textBoxNum2.Text);
+    var sum = num1 + num2;                            // сумираме
+    textBoxSum.Text = sum.ToString();                 // число → текст
+}`,
+      note: "След като преименуваш контролите, в кода пиши <b>новите</b> имена (<code>textBoxNum1</code>), а не старите (<code>textBox1</code>). Иначе ще има грешка при компилация: <i>The name 'textBox1' does not exist in the current context</i>.",
+      lab: { op: "summator" } },
+    { id: "other", t: "Други контроли", sub: "ComboBox, RadioButton, CheckBox", col: "--b7",
+      pts: ["<b>ComboBox</b> – падащ списък. Потребителят избира една от стойностите в <code>Items</code>; избраният текст е в <code>Text</code>.",
+        "<b>RadioButton</b> – избор на <b>една</b> от няколко опции. Радиобутоните в един контейнер (форма, GroupBox) се изключват взаимно: щом избереш един, другите се изключват.",
+        "<b>CheckBox</b> – избор на <b>няколко</b> опции. Всяка кутийка се отмята независимо от другите.",
+        "И при RadioButton, и при CheckBox свойството <code>Checked</code> (<code>true</code>/<code>false</code>) казва дали опцията е избрана."],
+      extra: otherTable,
+      code: String.raw`comboBoxSubject.Items.Add("English");
+comboBoxSubject.Items.Add("Math");
+string subject = comboBoxSubject.Text;      // например "Math"
+
+if (radioButtonFemale.Checked)              // избрана ли е опцията?
+{
+    labelResult.Text = "Female";
+}
+
+bool likesArt = checkBoxArt.Checked;        // true или false`,
+      lab: { op: "other" } },
+    { id: "conv", t: "Конвертор на валути", sub: "лева → евро, формат {x:f2}", col: "--b8",
+      pts: ["Задача: GUI приложение, което конвертира сума от <b>лева</b> в <b>евро</b> при курс 1 EUR = 1.95583 BGN.",
+        "Стъпки: проект <code>CurrencyConverterApp</code> → форма <code>FormCurrencyConverter</code> със заглавие <code>Currency Converter</code> → три <b>Label</b>, един <b>TextBox</b>, един <b>Button</b>.",
+        "Имена: <code>textBoxAmount</code>, <code>labelResult</code>, <code>buttonConvert</code>. Текстове: <code>Convert</code>, <code>from BGN to EUR</code>, <code>Result: </code>, <code>Convert</code>.",
+        "Сумата в евро = сумата в лева <b>/ 1.95583</b>. Например 200 BGN = 102.26 EUR.",
+        "<code>$\"…\"</code> е <b>интерполиран низ</b>: изразите във <code>{ }</code> се заместват със стойностите си. <code>{convertedSum:f2}</code> отпечатва числото с <b>2 знака</b> след десетичната точка."],
+      code: String.raw`private void buttonConvert_Click(object sender, EventArgs e)
+{
+    // Прочитаме стойността, въведена от потребителя
+    var initialSum = double.Parse(this.textBoxAmount.Text);
+
+    // Конвертираме сумата от лева в евро
+    var convertedSum = initialSum / 1.95583;
+
+    // Визуализираме сумата в евро в labelResult
+    this.labelResult.Text += $"{initialSum} BGN = {convertedSum:f2} EUR";
+}`,
+      note: "<code>+=</code> <b>добавя</b> към стария текст на етикета. При второ натискане резултатът ще се допише още веднъж. Пробвай в лабораторията и сравни с <code>labelResult.Text = $\"Result: {initialSum} BGN = {convertedSum:f2} EUR\";</code>",
+      lab: { op: "converter" } }
+  ];
+
+  /* ---------- навигация по подтеми (хапчета) ---------- */
+  const pillsNav = $("lessonPills");
+  const pills = BR.map((b, k) => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "pill"; btn.title = b.sub;
+    btn.style.setProperty("--pc", "var(" + b.col + ")");
+    btn.setAttribute("aria-pressed", "false");
+    btn.innerHTML = '<span class="dot"></span>' + esc(b.t);
+    btn.addEventListener("click", () => select(k));
+    pillsNav.appendChild(btn);
+    return btn;
+  });
+  let current = 0;
+  function setActive(k) {
+    current = k;
+    pills.forEach((p, j) => { p.classList.toggle("active", j === k); p.setAttribute("aria-pressed", String(j === k)); });
+    $("secPrev").disabled = k === 0;
+    $("secNext").disabled = k === BR.length - 1;
+    $("secPos").textContent = (k + 1) + " / " + BR.length;
+  }
+  function step(d) { select(current + d); pillsNav.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+  $("secPrev").addEventListener("click", () => step(-1));
+  $("secNext").addEventListener("click", () => step(1));
+
+  function select(k) {
+    const b = BR[k];
+    setActive(k);
+    $("detail").innerHTML =
+      '<span class="chip" style="background:var(' + b.col + ')">' + (k + 1) + " от " + BR.length + "</span>" +
+      "<h3>" + esc(b.t) + "</h3>" + '<p class="detail-sub">' + esc(b.sub) + "</p>" +
+      "<ul>" + b.pts.map((p) => "<li>" + p + "</li>").join("") + "</ul>" +
+      (b.extra || "") +
+      '<pre class="code">' + highlight(b.code) + "</pre>" +
+      (b.note ? '<p class="note">' + b.note + "</p>" : "") +
+      '<button class="btn" type="button" id="tryBranch"><i class="fas fa-flask"></i> Пробвай в лабораторията</button>';
+    $("tryBranch").addEventListener("click", () => loadLab(b.lab));
+  }
+  select(0);
+
+  /* ================================================================
+     ЛАБОРАТОРИЯ
+     ================================================================ */
+  const OPS = [
+    { id: "designer", label: "Дизайнер на форма", hint: "Щракни контрола от Toolbox, за да я добавиш; влачи я с мишката. Вдясно смени (Name) и Text. В „⚡ Събития“ двоен клик в празното поле създава обработчик. Натисни ▶ Start, за да пуснеш формата и да видиш кои събития се случват." },
+    { id: "datetime", label: "Първо приложение: дата и час", hint: "Натисни бутона в прозореца „Информация“. Изключи обработчика и пробвай пак – какво се променя?" },
+    { id: "summator", label: "Суматор", hint: "Въведи две числа и натисни Calculate. Пробвай 3.50 и 1, празно поле, abc, 1,5 – и вариант „без Parse“." },
+    { id: "other", label: "ComboBox, RadioButton, CheckBox", hint: "Избирай опции и следи как се менят свойствата Text, SelectedIndex и Checked и кои събития се изпълняват." },
+    { id: "converter", label: "Конвертор на валути", hint: "Въведи сума в лева и натисни Convert няколко пъти. Сравни += с =." }
+  ];
+  let curOp = "designer";
+  const stage = $("stage");
+  const opsEl = $("ops");
+  OPS.forEach((o) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = o.label; b.dataset.op = o.id;
+    b.addEventListener("click", () => openOp(o.id));
+    opsEl.appendChild(b);
+  });
+
+  function openOp(id, opts) {
+    if (curOp === "designer" && D.run && id !== "designer") stopRun();
+    curOp = id;
+    opsEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.op === id ? "true" : "false"));
+    const op = OPS.find((o) => o.id === id);
+    $("opTitle").textContent = op.label;
+    $("opHint").textContent = op.hint;
+    ({ designer: renderDesigner, datetime: renderDatetime, summator: renderSummator, other: renderOther, converter: renderConverter })[id](opts || {});
+  }
+
+  /* ---------- 1) Дата и час ---------- */
+  const DT = { culture: "en-US", handler: true, text: "Покажи дата и час", log: [] };
+  function renderDatetime() {
+    stage.innerHTML = '<div class="lab-row"><div class="lab-left">' +
+      '<div class="params">' +
+      '<div class="field"><label for="dtCult">Регионални настройки на Windows</label><select id="dtCult"><option value="en-US">en-US (английски, като на слайдовете)</option><option value="bg-BG">bg-BG (български)</option></select></div>' +
+      '<div class="field"><label for="dtH">Click е свързан с обработчик?</label><select id="dtH"><option value="1">Да – buttonShowDateTime_Click</option><option value="0">Не – полето Click е празно</option></select></div>' +
+      "</div>" +
+      winHtml("Информация", '<button type="button" class="wf-btn" id="dtBtn" style="width:170px;min-height:46px;margin:6px 60px 40px 10px">' + esc(DT.text) + "</button>") +
+      '<button type="button" class="btn ghost" id="dtReset"><i class="fas fa-rotate-left"></i> Рестартирай приложението</button>' +
+      '</div><div class="out" id="dtOut"></div></div>';
+    $("dtCult").value = DT.culture; $("dtH").value = DT.handler ? "1" : "0";
+    $("dtCult").addEventListener("change", (e) => { DT.culture = e.target.value; updDatetime(); });
+    $("dtH").addEventListener("change", (e) => { DT.handler = e.target.value === "1"; updDatetime(); });
+    $("dtBtn").addEventListener("click", () => {
+      if (DT.handler) {
+        DT.text = fmtNow(DT.culture);
+        $("dtBtn").textContent = DT.text;
+        DT.log.push({ c: "ok", h: "Click → buttonShowDateTime_Click(sender, e) → Text = " + esc(csStr(DT.text)) });
+      } else {
+        DT.log.push({ c: "none", h: "Click – няма свързан обработчик, нищо не се изпълнява" });
+      }
+      updDatetime();
+    });
+    $("dtReset").addEventListener("click", () => { DT.text = "Покажи дата и час"; DT.log = []; $("dtBtn").textContent = DT.text; updDatetime(); });
+    updDatetime();
+  }
+  function updDatetime() {
+    const code = DT.handler
+      ? "// FormDateTimeInfo.Designer.cs\nthis.buttonShowDateTime.Click +=\n    new System.EventHandler(this.buttonShowDateTime_Click);\n\n// FormDateTimeInfo.cs\nprivate void buttonShowDateTime_Click(object sender, EventArgs e)\n{\n    buttonShowDateTime.Text = DateTime.Now.ToString();\n}"
+      : "// FormDateTimeInfo.Designer.cs\n// (няма ред Click += ... – събитието не е свързано)\n\n// FormDateTimeInfo.cs\npublic FormDateTimeInfo()\n{\n    InitializeComponent();\n}";
+    let why = DT.handler
+      ? "При натискане Windows Forms предизвиква събитието <code>Click</code> на бутона и извиква свързания обработчик. Той записва в свойството <code>Text</code> на бутона текущите дата и час – затова надписът се сменя."
+      : "Бутонът се натиска, но събитието <code>Click</code> не е свързано с метод – нищо не се изпълнява. Затова в Properties → ⚡ правим <b>двоен клик</b> до <code>Click</code>: Visual Studio създава метода и реда, който го свързва.";
+    if (DT.handler) why += " <code>DateTime.Now.ToString()</code> зависи от регионалните настройки: en-US дава напр. <code>3/14/2023 11:32:13 AM</code>, а на компютър с български настройки – дата с точки и 24-часов формат.";
+    $("dtOut").innerHTML = '<p class="lbl">Код</p><pre class="code">' + highlight(code) + "</pre>" +
+      '<dl class="kv"><dt>buttonShowDateTime.Text</dt><dd>' + esc(csStr(DT.text)) + "</dd></dl>" +
+      '<p class="lbl">Събития</p><ol class="evlog">' + logHtml(DT.log) + "</ol>" +
+      '<p class="why">' + why + "</p>";
+    const lg = $("dtOut").querySelector(".evlog"); lg.scrollTop = lg.scrollHeight;
+  }
+
+  /* ---------- 2) Суматор ---------- */
+  const SUM = { a: "3", b: "4", v: "decimal", res: "", exc: null, last: null, log: [] };
+  const SUM_CODE = {
+    decimal: "private void buttonCalculate_Click(object sender, EventArgs e)\n{\n    var num1 = decimal.Parse(this.textBoxNum1.Text);\n    var num2 = decimal.Parse(this.textBoxNum2.Text);\n    var sum = num1 + num2;\n    textBoxSum.Text = sum.ToString();\n}",
+    int: "private void buttonCalculate_Click(object sender, EventArgs e)\n{\n    var num1 = int.Parse(this.textBoxNum1.Text);\n    var num2 = int.Parse(this.textBoxNum2.Text);\n    var sum = num1 + num2;\n    textBoxSum.Text = sum.ToString();\n}",
+    concat: "private void buttonCalculate_Click(object sender, EventArgs e)\n{\n    // без Parse – Text е string!\n    var sum = this.textBoxNum1.Text + this.textBoxNum2.Text;\n    textBoxSum.Text = sum;\n}"
+  };
+  function renderSummator() {
+    stage.innerHTML = '<div class="lab-row"><div class="lab-left">' +
+      '<div class="params"><div class="field"><label for="sV">Обработчик</label><select id="sV">' +
+      '<option value="decimal">decimal.Parse (като на слайдовете)</option><option value="int">int.Parse (само цели числа)</option><option value="concat">без Parse (събираме низове)</option></select></div></div>' +
+      winHtml("Summator", '<div class="sum-grid">' +
+        '<input class="wf-tb" id="sA" aria-label="textBoxNum1" autocomplete="off" spellcheck="false">' +
+        '<span class="wf-lbl">+</span>' +
+        '<input class="wf-tb" id="sB" aria-label="textBoxNum2" autocomplete="off" spellcheck="false">' +
+        '<span class="wf-lbl">=</span>' +
+        '<input class="wf-tb" id="sS" aria-label="textBoxSum" autocomplete="off" spellcheck="false">' +
+        '<button type="button" class="wf-btn" id="sCalc">Calculate</button></div>') +
+      '<div id="sDlg"></div>' +
+      '</div><div class="out" id="sOut"></div></div>';
+    $("sA").value = SUM.a; $("sB").value = SUM.b; $("sS").value = SUM.res; $("sV").value = SUM.v;
+    $("sA").addEventListener("input", (e) => { SUM.a = e.target.value; });
+    $("sB").addEventListener("input", (e) => { SUM.b = e.target.value; });
+    $("sS").addEventListener("input", (e) => { SUM.res = e.target.value; });
+    $("sV").addEventListener("change", (e) => { SUM.v = e.target.value; SUM.last = null; updSummator(); });
+    $("sCalc").addEventListener("click", calcSum);
+    $("sDlg").addEventListener("click", (e) => { const b = e.target.closest("[data-dlg]"); if (!b) return; SUM.exc = null; if (b.dataset.dlg === "quit") { SUM.res = ""; $("sS").value = ""; SUM.log.push({ c: "info", h: "Приложението е затворено (Quit). Стартирай го отново." }); } updSummator(); });
+    updSummator();
+  }
+  function calcSum() {
+    if (SUM.exc) return;  // докато има диалог, формата не реагира
+    const a = SUM.a, b = SUM.b;
+    const L = { a, b, v: SUM.v };
+    if (SUM.v === "concat") {
+      L.res = a + b;
+    } else if (SUM.v === "int") {
+      const pa = parseInt32(a), pb = parseInt32(b);
+      const bad = pa.err ? { p: pa, t: a } : pb.err ? { p: pb, t: b } : null;
+      if (bad) L.exc = excMsg(bad.p.err, bad.t, "int");
+      else { const s = pa.v + pb.v; L.res = wrap32(s).toString(); L.over = s !== wrap32(s); L.n1 = pa.v.toString(); L.n2 = pb.v.toString(); }
+    } else {
+      const pa = parseDecimal(a), pb = parseDecimal(b);
+      const bad = pa.err ? { p: pa, t: a } : pb.err ? { p: pb, t: b } : null;
+      if (bad) L.exc = excMsg(bad.p.err, bad.t, "decimal");
+      else {
+        L.res = decAdd(pa, pb); L.grouped = pa.grouped || pb.grouped;
+        L.n1 = decAdd(pa, { neg: false, ip: "0", fp: "" }); L.n2 = decAdd(pb, { neg: false, ip: "0", fp: "" });
+      }
+    }
+    SUM.last = L;
+    if (L.exc) {
+      SUM.exc = L.exc;
+      SUM.log.push({ c: "ok", h: "Click → buttonCalculate_Click(sender, e)" });
+      SUM.log.push({ c: "err", h: esc(L.exc.split(":")[0]) + " – обработчикът спира насред изпълнението" });
+    } else {
+      SUM.res = L.res; $("sS").value = L.res;
+      SUM.log.push({ c: "ok", h: "Click → buttonCalculate_Click(sender, e) → textBoxSum.Text = " + esc(csStr(L.res)) });
+    }
+    updSummator();
+  }
+  function updSummator() {
+    const L = SUM.last;
+    let vals = "", why = "Натисни <b>Calculate</b>. Обработчикът се изпълнява при всяко натискане на бутона.";
+    if (L) {
+      vals = '<dl class="kv"><dt>textBoxNum1.Text</dt><dd>' + esc(csStr(L.a)) + " <i>(string)</i></dd><dt>textBoxNum2.Text</dt><dd>" + esc(csStr(L.b)) + " <i>(string)</i></dd>";
+      if (L.exc) vals += '<dt>изключение</dt><dd class="bad">' + esc(L.exc.split(":")[0]) + "</dd>";
+      else if (L.v !== "concat") vals += "<dt>num1, num2</dt><dd>" + esc(L.n1) + ", " + esc(L.n2) + " <i>(" + L.v + ")</i></dd><dt>sum</dt><dd class=\"ok\">" + esc(L.res) + " <i>(" + L.v + ")</i></dd>";
+      vals += "<dt>textBoxSum.Text</dt><dd" + (L.exc ? "" : L.v === "concat" && /^\s*[+-]?\d/.test(L.a) && /^\s*[+-]?\d/.test(L.b) ? ' class="bad"' : ' class="ok"') + ">" + (L.exc ? "(не се променя)" : esc(csStr(L.res))) + "</dd></dl>";
+      if (L.exc) why = "<code>" + (L.v === "int" ? "int" : "decimal") + ".Parse</code> не може да превърне този текст в число и хвърля <b>изключение</b>. Обработчикът спира, а Windows Forms показва прозореца отдолу. " + (L.exc.indexOf("Overflow") >= 0 ? "Числото е твърде голямо за типа." : L.v === "int" && /[.,]/.test(L.a + L.b) ? "<code>int.Parse</code> приема само цели числа – без точка." : "Празно поле или букви не са число.") + " Как да предпазим програмата от грешен вход ще учим по-нататък (<code>TryParse</code>, <code>try-catch</code>).";
+      else if (L.v === "concat") why = "<code>Text</code> е <b>низ</b>. Операторът <code>+</code> върху два низа ги <b>слепва</b>: " + esc(csStr(L.a)) + " + " + esc(csStr(L.b)) + " = " + esc(csStr(L.res)) + ". Затова първо парсваме текста към число.";
+      else {
+        why = "Текстът от полетата се превръща в число с <code>" + L.v + ".Parse</code>, числата се сумират, а резултатът се връща обратно в текст с <code>ToString()</code>.";
+        if (L.v === "decimal") why += " <code>decimal</code> пази точния брой десетични знаци: 3.50 + 1 = 4.50.";
+        if (L.over) why += " <b>Препълване!</b> Сборът не се побира в <code>int</code> и „превърта“ – затова е грешен.";
+        if (L.grouped) why += " <b>Внимание:</b> при en-US настройки запетаята е <b>разделител на хилядите</b> и се пропуска – „1,5“ става 15! Пиши дробните числа с точка. (При български настройки е обратното: десетичният знак е запетая.)";
+      }
+    }
+    $("sOut").innerHTML = '<p class="lbl">Обработчик на Click</p><pre class="code">' + highlight(SUM_CODE[SUM.v]) + "</pre>" + vals +
+      '<p class="lbl">Събития</p><ol class="evlog">' + logHtml(SUM.log) + "</ol>" + '<p class="why">' + why + "</p>";
+    const lg = $("sOut").querySelector(".evlog"); lg.scrollTop = lg.scrollHeight;
+    $("sDlg").innerHTML = SUM.exc ? excDialog(SUM.exc) : "";
+  }
+
+  /* ---------- 3) Други контроли ---------- */
+  const OT = { items: ["English", "Math", "Science"], idx: -1, male: false, female: true, ch: { Science: true, Art: true, Sports: false }, result: "", log: [] };
+  function renderOther() {
+    stage.innerHTML = '<div class="lab-row"><div class="lab-left">' +
+      winHtml("Student Profile",
+        '<div style="display:grid;gap:12px;min-width:270px">' +
+        '<select class="wf-combo" id="oCmb" aria-label="comboBoxSubject"><option value="-1" disabled>Subject</option>' + OT.items.map((t, i) => '<option value="' + i + '">' + esc(t) + "</option>").join("") + "</select>" +
+        '<fieldset><legend>Gender</legend><label class="wf-opt"><input type="radio" name="oG" id="oMale">Male</label><label class="wf-opt"><input type="radio" name="oG" id="oFemale">Female</label></fieldset>' +
+        '<fieldset><legend>Interests:</legend>' + Object.keys(OT.ch).map((k) => '<label class="wf-opt"><input type="checkbox" data-ch="' + k + '">' + k + "</label>").join("") + "</fieldset>" +
+        '<button type="button" class="wf-btn" id="oShow">Show</button>' +
+        '<span class="wf-lbl" id="oRes" style="min-height:20px;white-space:pre-wrap"></span></div>') +
+      '<button type="button" class="btn ghost" id="oReset"><i class="fas fa-rotate-left"></i> Рестартирай приложението</button>' +
+      '</div><div class="out" id="oOut"></div></div>';
+    syncOtherDom();
+    $("oCmb").addEventListener("change", (e) => {
+      OT.idx = Number(e.target.value);
+      OT.log.push({ c: "ok", h: "comboBoxSubject.SelectedIndexChanged → SelectedIndex = " + OT.idx + ", Text = " + esc(csStr(OT.items[OT.idx])) });
+      updOther();
+    });
+    const radio = (which) => {
+      const other = which === "male" ? "female" : "male";
+      if (OT[which]) return;
+      const wasOther = OT[other];
+      OT[which] = true; OT[other] = false;
+      const nm = (w) => w === "male" ? "radioButtonMale" : "radioButtonFemale";
+      if (wasOther) OT.log.push({ c: "ok", h: nm(other) + ".CheckedChanged → Checked = False" });
+      OT.log.push({ c: "ok", h: nm(which) + ".CheckedChanged → Checked = True" });
+      updOther();
+    };
+    $("oMale").addEventListener("change", () => radio("male"));
+    $("oFemale").addEventListener("change", () => radio("female"));
+    stage.querySelectorAll("[data-ch]").forEach((cb) => cb.addEventListener("change", () => {
+      OT.ch[cb.dataset.ch] = cb.checked;
+      OT.log.push({ c: "ok", h: "checkBox" + cb.dataset.ch + ".CheckedChanged → Checked = " + (cb.checked ? "True" : "False") });
+      updOther();
+    }));
+    $("oShow").addEventListener("click", () => {
+      OT.result = otherResult();
+      $("oRes").textContent = OT.result;
+      OT.log.push({ c: "ok", h: "Click → buttonShow_Click(sender, e) → labelResult.Text = " + esc(csStr(OT.result)) });
+      updOther();
+    });
+    $("oReset").addEventListener("click", () => {
+      OT.idx = -1; OT.male = false; OT.female = true; OT.ch = { Science: true, Art: true, Sports: false }; OT.result = ""; OT.log = [];
+      syncOtherDom(); updOther();
+    });
+    updOther();
+  }
+  function syncOtherDom() {
+    $("oCmb").value = String(OT.idx);
+    $("oMale").checked = OT.male; $("oFemale").checked = OT.female;
+    stage.querySelectorAll("[data-ch]").forEach((cb) => { cb.checked = OT.ch[cb.dataset.ch]; });
+    $("oRes").textContent = OT.result;
+  }
+  function otherText() { return OT.idx >= 0 ? OT.items[OT.idx] : "Subject"; }
+  function otherResult() {
+    const gender = OT.male ? "Male" : OT.female ? "Female" : "";
+    const interests = Object.keys(OT.ch).filter((k) => OT.ch[k]).map((k) => k + " ").join("");
+    return otherText() + ", " + gender + ", " + interests;
+  }
+  function updOther() {
+    const tf = (b) => b ? '<dd class="ok">True</dd>' : '<dd class="bad">False</dd>';
+    const code = 'private void buttonShow_Click(object sender, EventArgs e)\n{\n    string gender = "";\n    if (radioButtonMale.Checked) gender = "Male";\n    if (radioButtonFemale.Checked) gender = "Female";\n\n    string interests = "";\n    if (checkBoxScience.Checked) interests += "Science ";\n    if (checkBoxArt.Checked) interests += "Art ";\n    if (checkBoxSports.Checked) interests += "Sports ";\n\n    labelResult.Text = $"{comboBoxSubject.Text}, {gender}, {interests}";\n}';
+    $("oOut").innerHTML = '<p class="lbl">Свойства в момента</p><dl class="kv">' +
+      "<dt>comboBoxSubject.Text</dt><dd>" + esc(csStr(otherText())) + "</dd>" +
+      "<dt>comboBoxSubject.SelectedIndex</dt><dd>" + OT.idx + (OT.idx < 0 ? " <i>(нищо не е избрано)</i>" : "") + "</dd>" +
+      "<dt>comboBoxSubject.Items.Count</dt><dd>" + OT.items.length + "</dd>" +
+      "<dt>radioButtonMale.Checked</dt>" + tf(OT.male) +
+      "<dt>radioButtonFemale.Checked</dt>" + tf(OT.female) +
+      Object.keys(OT.ch).map((k) => "<dt>checkBox" + k + ".Checked</dt>" + tf(OT.ch[k])).join("") + "</dl>" +
+      '<p class="lbl">Събития</p><ol class="evlog">' + logHtml(OT.log) + "</ol>" +
+      '<p class="lbl">Обработчик на бутона Show</p><pre class="code">' + highlight(code) + "</pre>" +
+      '<p class="why">Радиобутоните се изключват взаимно – при смяна <code>CheckedChanged</code> се случва и за двата (единият става False, другият True). Кутийките (CheckBox) са независими. <code>SelectedIndex</code> е −1, докато в ComboBox нищо не е избрано.</p>';
+    const lg = $("oOut").querySelector(".evlog"); lg.scrollTop = lg.scrollHeight;
+  }
+
+  /* ---------- 4) Конвертор ---------- */
+  const CV = { amount: "200", mode: "plus", label: "Result: ", exc: null, last: null, log: [] };
+  const RATE = 1.95583;
+  function renderConverter() {
+    stage.innerHTML = '<div class="lab-row"><div class="lab-left">' +
+      '<div class="params"><div class="field"><label for="cM">Последният ред на обработчика</label><select id="cM">' +
+      '<option value="plus">labelResult.Text += … (като на слайда)</option><option value="assign">labelResult.Text = "Result: " + …</option></select></div></div>' +
+      winHtml("Currency Converter", '<div class="conv-grid" style="min-width:290px">' +
+        '<span class="wf-lbl">Convert</span><input class="wf-tb" id="cA" aria-label="textBoxAmount" autocomplete="off" spellcheck="false"><span class="wf-lbl">from BGN to EUR</span>' +
+        '<span class="wf-lbl res" id="cRes"></span>' +
+        '<button type="button" class="wf-btn" id="cBtn">Convert</button></div>') +
+      '<div id="cDlg"></div>' +
+      '<button type="button" class="btn ghost" id="cReset"><i class="fas fa-rotate-left"></i> Рестартирай приложението</button>' +
+      '</div><div class="out" id="cOut"></div></div>';
+    $("cA").value = CV.amount; $("cM").value = CV.mode; $("cRes").textContent = CV.label;
+    $("cA").addEventListener("input", (e) => { CV.amount = e.target.value; });
+    $("cM").addEventListener("change", (e) => { CV.mode = e.target.value; updConverter(); });
+    $("cBtn").addEventListener("click", () => {
+      if (CV.exc) return;
+      const p = parseDouble(CV.amount);
+      CV.log.push({ c: "ok", h: "Click → buttonConvert_Click(sender, e)" });
+      if (p.err) {
+        CV.exc = excMsg(p.err, CV.amount, "double");
+        CV.last = { exc: CV.exc };
+        CV.log.push({ c: "err", h: esc(CV.exc.split(":")[0]) + " – обработчикът спира" });
+      } else {
+        const conv = p.v / RATE;
+        const piece = fmtD(p.v) + " BGN = " + conv.toFixed(2) + " EUR";
+        CV.label = CV.mode === "plus" ? CV.label + piece : "Result: " + piece;
+        CV.last = { v: p.v, conv, piece, grouped: p.grouped };
+        $("cRes").textContent = CV.label;
+        CV.log.push({ c: "ok", h: "   labelResult.Text = " + esc(csStr(CV.label)) });
+      }
+      updConverter();
+    });
+    $("cDlg").addEventListener("click", (e) => { const b = e.target.closest("[data-dlg]"); if (!b) return; CV.exc = null; if (b.dataset.dlg === "quit") resetConv(); updConverter(); });
+    $("cReset").addEventListener("click", () => { resetConv(); updConverter(); });
+    updConverter();
+  }
+  function resetConv() { CV.label = "Result: "; CV.exc = null; CV.last = null; CV.log = []; const r = $("cRes"); if (r) r.textContent = CV.label; }
+  function updConverter() {
+    const last = CV.mode === "plus"
+      ? '    this.labelResult.Text += $"{initialSum} BGN = {convertedSum:f2} EUR";'
+      : '    this.labelResult.Text = $"Result: {initialSum} BGN = {convertedSum:f2} EUR";';
+    const code = "private void buttonConvert_Click(object sender, EventArgs e)\n{\n    var initialSum = double.Parse(this.textBoxAmount.Text);\n    var convertedSum = initialSum / 1.95583;\n" + last + "\n}";
+    let vals = "", why = "Въведи сума и натисни <b>Convert</b> – после натисни още веднъж.";
+    const L = CV.last;
+    if (L && L.exc) {
+      why = "<code>double.Parse</code> не може да превърне текста в число и хвърля изключение. Текстът на етикета не се променя.";
+    } else if (L) {
+      vals = '<dl class="kv"><dt>initialSum</dt><dd>' + esc(fmtD(L.v)) + "</dd><dt>convertedSum</dt><dd>" + esc(fmtD(L.conv)) + "</dd><dt>{convertedSum:f2}</dt><dd class=\"ok\">" + esc(L.conv.toFixed(2)) + "</dd><dt>labelResult.Text</dt><dd>" + esc(csStr(CV.label)) + "</dd></dl>";
+      why = "Сумата се дели на курса 1.95583. Форматът <code>:f2</code> закръглява до 2 знака след точката (" + esc(fmtD(L.conv)) + " → " + esc(L.conv.toFixed(2)) + ").";
+      if (CV.mode === "plus") why += " <b>Внимание:</b> <code>+=</code> <b>добавя</b> новия текст към стария – натисни Convert още веднъж и текстът ще се удължи. Затова е по-добре да присвоим целия текст с <code>=</code>.";
+      else why += " С <code>=</code> текстът се <b>заменя</b> изцяло при всяко натискане – резултатът винаги е един.";
+      if (L.grouped) why += " Запетаята при en-US е разделител на хилядите и се пропуска.";
+    }
+    $("cOut").innerHTML = '<p class="lbl">Обработчик на Click</p><pre class="code">' + highlight(code) + "</pre>" + vals +
+      '<p class="lbl">Събития</p><ol class="evlog">' + logHtml(CV.log) + "</ol>" + '<p class="why">' + why + "</p>";
+    const lg = $("cOut").querySelector(".evlog"); lg.scrollTop = lg.scrollHeight;
+    $("cDlg").innerHTML = CV.exc ? excDialog(CV.exc) : "";
+  }
+
+  /* ---------- 5) Дизайнер ---------- */
+  const FW = 440, FH = 250;
+  const TYPES = {
+    Button:      { pre: "button",      w: 94,  h: 29, txt: true,  ev: ["Click", "MouseEnter"],                  def: "Click",                icon: "fa-square" },
+    Label:       { pre: "label",       w: 0,   h: 20, txt: true,  ev: ["Click", "TextChanged"],                 def: "Click",                icon: "fa-font" },
+    TextBox:     { pre: "textBox",     w: 125, h: 27, txt: false, ev: ["TextChanged", "Click"],                 def: "TextChanged",          icon: "fa-i-cursor" },
+    CheckBox:    { pre: "checkBox",    w: 110, h: 24, txt: true,  ev: ["CheckedChanged", "Click"],              def: "CheckedChanged",       icon: "fa-square-check" },
+    RadioButton: { pre: "radioButton", w: 125, h: 24, txt: true,  ev: ["CheckedChanged", "Click"],              def: "CheckedChanged",       icon: "fa-circle-dot" },
+    ComboBox:    { pre: "comboBox",    w: 151, h: 28, txt: false, ev: ["SelectedIndexChanged", "TextChanged"],  def: "SelectedIndexChanged", icon: "fa-list" }
+  };
+  const FORM_EV = ["Load", "Click"];
+  const labelW = (t) => Math.max(20, Math.round(String(t).length * 7.4) + 8);
+  const CS_KW = new Set("abstract as base bool break byte case catch char checked class const continue decimal default delegate do double else enum event explicit extern false finally fixed float for foreach goto if implicit in int interface internal is lock long namespace new null object operator out override params private protected public readonly ref return sbyte sealed short sizeof stackalloc static string struct switch this throw true try typeof uint ulong unchecked unsafe ushort using virtual void volatile while".split(" "));
+
+  const D = { form: { name: "Form1", text: "Form1", ev: {} }, ctrls: [], sel: -1, tab: "props", run: false, cnt: {}, log: [], beh: {}, preset: "empty", R: null };
+
+  function mk(type, name, text, x, y, more) {
+    const T = TYPES[type];
+    const c = Object.assign({ type, name, text, x, y, w: T.w || labelW(text), h: T.h, checked: false, multiline: false, items: [], ev: {} }, more || {});
+    if (type === "Label" && !(more && more.w)) c.w = labelW(text);
+    return c;
+  }
+  const PRESETS = {
+    empty: { label: "Празна форма", load() { D.form = { name: "Form1", text: "Form1", ev: {} }; D.ctrls = []; D.beh = {}; } },
+    datetime: { label: "Първо приложение (дата и час)", load() {
+      D.form = { name: "FormDateTimeInfo", text: "Информация", ev: {} };
+      D.ctrls = [mk("Button", "buttonShowDateTime", "Покажи дата и час", 30, 30, { w: 170, h: 46, ev: { Click: "buttonShowDateTime_Click" } })];
+      D.beh = { buttonShowDateTime_Click: { uses: ["buttonShowDateTime"], body: "buttonShowDateTime.Text = DateTime.Now.ToString();",
+        fn: (x) => { const t = fmtNow("en-US"); x.set("buttonShowDateTime", t); return "buttonShowDateTime.Text = " + csStr(t); } } };
+    } },
+    summator: { label: "Суматор", load() {
+      D.form = { name: "FormSummator", text: "Summator", ev: {} };
+      D.ctrls = [mk("TextBox", "textBoxNum1", "3", 24, 40, { w: 90 }), mk("Label", "labelPlus", "+", 124, 44), mk("TextBox", "textBoxNum2", "4", 152, 40, { w: 90 }),
+        mk("Label", "labelEqual", "=", 252, 44), mk("TextBox", "textBoxSum", "", 280, 40, { w: 90 }), mk("Button", "buttonCalculate", "Calculate", 24, 110, { w: 346, ev: { Click: "buttonCalculate_Click" } })];
+      D.beh = { buttonCalculate_Click: { uses: ["textBoxNum1", "textBoxNum2", "textBoxSum"],
+        body: "var num1 = decimal.Parse(this.textBoxNum1.Text);\nvar num2 = decimal.Parse(this.textBoxNum2.Text);\nvar sum = num1 + num2;\ntextBoxSum.Text = sum.ToString();",
+        fn: (x) => { const a = x.get("textBoxNum1"), b = x.get("textBoxNum2"); const pa = parseDecimal(a), pb = parseDecimal(b);
+          if (pa.err || pb.err) return { exc: excMsg((pa.err || pb.err), pa.err ? a : b, "decimal") };
+          const s = decAdd(pa, pb); x.set("textBoxSum", s); return "textBoxSum.Text = " + csStr(s); } } };
+    } },
+    converter: { label: "Конвертор на валути", load() {
+      D.form = { name: "FormCurrencyConverter", text: "Currency Converter", ev: {} };
+      D.ctrls = [mk("Label", "labelConvert", "Convert", 60, 44), mk("TextBox", "textBoxAmount", "200", 122, 40, { w: 80 }), mk("Label", "labelFromTo", "from BGN to EUR", 212, 44),
+        mk("Label", "labelResult", "Result: ", 60, 96, { w: 300 }), mk("Button", "buttonConvert", "Convert", 60, 150, { w: 280, ev: { Click: "buttonConvert_Click" } })];
+      D.beh = { buttonConvert_Click: { uses: ["textBoxAmount", "labelResult"],
+        body: "var initialSum = double.Parse(this.textBoxAmount.Text);\nvar convertedSum = initialSum / 1.95583;\nthis.labelResult.Text += $\"{initialSum} BGN = {convertedSum:f2} EUR\";",
+        fn: (x) => { const t = x.get("textBoxAmount"), p = parseDouble(t); if (p.err) return { exc: excMsg(p.err, t, "double") };
+          const nt = x.get("labelResult") + fmtD(p.v) + " BGN = " + (p.v / RATE).toFixed(2) + " EUR"; x.set("labelResult", nt); return "labelResult.Text = " + csStr(nt); } } };
+    } },
+    greet: { label: "Поздрав", load() {
+      D.form = { name: "FormGreeting", text: "Поздрав", ev: {} };
+      D.ctrls = [mk("Label", "labelName", "Име:", 24, 34), mk("TextBox", "textBoxName", "", 80, 30, { w: 180 }), mk("Button", "buttonGreet", "Поздрави", 272, 29, { w: 110, ev: { Click: "buttonGreet_Click" } }),
+        mk("Label", "labelGreeting", "", 24, 90, { w: 360 })];
+      D.beh = { buttonGreet_Click: { uses: ["textBoxName", "labelGreeting"], body: "labelGreeting.Text = \"Здравей, \" + textBoxName.Text + \"!\";",
+        fn: (x) => { const t = "Здравей, " + x.get("textBoxName") + "!"; x.set("labelGreeting", t); return "labelGreeting.Text = " + csStr(t); } } };
+    } }
+  };
+  function loadPreset(id) {
+    if (D.run) stopRun();
+    D.preset = id; PRESETS[id].load();
+    D.cnt = {}; D.sel = -1; D.tab = "props"; D.log = [];
+  }
+  loadPreset("empty");
+
+  const selObj = () => D.sel === -1 ? D.form : D.ctrls[D.sel];
+  const selType = () => D.sel === -1 ? "Form" : D.ctrls[D.sel].type;
+
+  function nameVerdict(name, type, self) {
+    if (!/^[\p{L}_][\p{L}\p{N}_]*$/u.test(name)) return { c: "bad", t: "Невалидно име: трябва да започва с буква или _ и да съдържа само букви, цифри и _ (без интервали и тирета)." };
+    if (CS_KW.has(name)) return { c: "bad", t: "„" + name + "“ е запазена дума в C# и не може да е име." };
+    const clash = (D.form !== self && D.form.name === name) || D.ctrls.some((c) => c !== self && c.name === name);
+    if (clash) return { c: "bad", t: "Вече има контрола или форма с това име. Имената трябва да са уникални." };
+    if (/^(button|label|textBox|checkBox|radioButton|comboBox|Form)\d+$/.test(name)) return { c: "warn", t: "Това е името по подразбиране – не казва за какво служи. Смени числото с нещо описателно." };
+    if (name.length < 3 || /^(foo|bar|baz|input|temp|tmp|test|data|btn|txt|lbl|x|y|z)$/i.test(name)) return { c: "warn", t: "Неописателно име. То трябва да отговаря на въпроса „За какво служи тази контрола?“." };
+    const pre = type === "Form" ? "Form" : TYPES[type].pre;
+    if (name.startsWith(pre) && name.length > pre.length && /[\p{Lu}\p{N}]/u.test(name[pre.length])) return { c: "ok", t: "Описателно име: тип на контролата + предназначение." };
+    return { c: "info", t: "Името е валидно. Добра практика е да започва с типа: " + pre + "Xxx (например " + pre + (type === "Form" ? "Main" : "Calculate") + ")." };
+  }
+
+  function renderDesigner(opts) {
+    if (opts && opts.preset && PRESETS[opts.preset]) loadPreset(opts.preset);
+    stage.innerHTML = '<div class="dz">' +
+      '<div class="dz-tools" id="dzTools"><p class="lbl">Toolbox</p>' + Object.keys(TYPES).map((t) => '<button type="button" data-add="' + t + '"><i class="fas ' + TYPES[t].icon + '"></i>' + t + "</button>").join("") + "</div>" +
+      '<div class="dz-center"><div class="dz-bar">' +
+      '<button type="button" class="btn" id="dzRun"></button>' +
+      '<button type="button" class="btn ghost" id="dzDel"><i class="fas fa-trash"></i> Изтрий</button>' +
+      '<select id="dzPreset" aria-label="Готова форма">' + Object.keys(PRESETS).map((k) => '<option value="' + k + '">' + esc(PRESETS[k].label) + "</option>").join("") + "</select></div>" +
+      '<div class="dz-scroll">' + winHtml(D.form.text, "", { cls: "dz-win", id: "dzWin", titleId: "dzTitle", bodyCls: "dz-surface", bodyAttr: 'id="dzSurf" tabindex="0" style="width:' + FW + "px;height:" + FH + 'px" aria-label="Форма в дизайнера"' }) + "</div>" +
+      '<div><p class="lbl">Събития по време на работа</p><ol class="evlog" id="dzLog"></ol></div></div>' +
+      '<div class="dz-props" id="dzProps"></div></div>' +
+      '<div class="dz-code" style="margin-top:16px"><div><p class="lbl" id="dzCsN"></p><pre class="code" id="dzCs"></pre></div><div><p class="lbl" id="dzDesN"></p><pre class="code" id="dzDes"></pre></div></div>';
+    $("dzPreset").value = D.preset;
+    $("dzPreset").addEventListener("change", (e) => { loadPreset(e.target.value); renderDesigner(); });
+    $("dzTools").addEventListener("click", (e) => { const b = e.target.closest("[data-add]"); if (b && !D.run) addCtrl(b.dataset.add); });
+    $("dzRun").addEventListener("click", () => { D.run ? stopRun() : startRun(); });
+    $("dzDel").addEventListener("click", delSel);
+    bindSurface();
+    updAll();
+  }
+  function updAll() { updBar(); updSurface(); updProps(); updCode(); updLog(); }
+  function updBar() {
+    $("dzRun").innerHTML = D.run ? '<i class="fas fa-stop"></i> Stop' : '<i class="fas fa-play"></i> Start';
+    $("dzRun").title = "Във Visual Studio: Debug → Start Without Debugging (Ctrl+F5)";
+    $("dzDel").disabled = D.run || D.sel === -1;
+    $("dzTools").querySelectorAll("button").forEach((b) => { b.disabled = D.run; });
+    $("dzTitle").textContent = D.run ? D.R.form.text : D.form.text;
+    $("dzWin").classList.toggle("sel-form", !D.run && D.sel === -1);
+  }
+
+  function addCtrl(type) {
+    const T = TYPES[type];
+    let n = (D.cnt[type] || 0) + 1, name = T.pre + n;
+    while (D.ctrls.some((c) => c.name === name) || D.form.name === name) { n++; name = T.pre + n; }
+    D.cnt[type] = n;
+    const c = mk(type, name, T.txt ? name : "", 12, 12);
+    let y = 12; D.ctrls.forEach((o) => { if (o.x < 200) y = Math.max(y, o.y + o.h + 10); });
+    let x = 12;
+    if (y + c.h > FH - 6) { x = 230; y = 12; D.ctrls.forEach((o) => { if (o.x >= 200) y = Math.max(y, o.y + o.h + 10); }); }
+    c.x = Math.min(x, FW - c.w - 4); c.y = Math.min(y, FH - c.h - 4);
+    D.ctrls.push(c); D.sel = D.ctrls.length - 1; D.tab = "props";
+    updAll();
+  }
+  function delSel() {
+    if (D.run || D.sel === -1) return;
+    D.ctrls.splice(D.sel, 1); D.sel = -1;
+    updAll();
+  }
+
+  function visual(c) {
+    switch (c.type) {
+      case "Button": return '<span class="v-btn">' + esc(c.text) + "</span>";
+      case "Label": return '<span class="wf-lbl">' + esc(c.text) + "</span>";
+      case "TextBox": return '<span class="v-tb" style="white-space:' + (c.multiline ? "pre-wrap" : "pre") + '">' + esc(c.text) + "</span>";
+      case "CheckBox": return '<span class="v-chk' + (c.checked ? " on" : "") + '"></span><span>' + esc(c.text) + "</span>";
+      case "RadioButton": return '<span class="v-rad' + (c.checked ? " on" : "") + '"></span><span>' + esc(c.text) + "</span>";
+      case "ComboBox": return '<span class="v-cmb"><span>' + esc(c.text) + '</span><i class="fas fa-chevron-down"></i></span>';
+    }
+    return "";
+  }
+  function runtimeHtml(c, i) {
+    switch (c.type) {
+      case "Button": return '<button type="button" class="wf-btn" data-r="' + i + '">' + esc(c.text) + "</button>";
+      case "Label": return '<span class="wf-lbl" data-r="' + i + '">' + esc(c.text) + "</span>";
+      case "TextBox": return c.multiline ? '<textarea class="wf-tb" data-r="' + i + '" spellcheck="false" aria-label="' + esc(c.name) + '">' + esc(c.text) + "</textarea>"
+        : '<input class="wf-tb" data-r="' + i + '" value="' + esc(c.text) + '" autocomplete="off" spellcheck="false" aria-label="' + esc(c.name) + '">';
+      case "CheckBox": return '<label class="wf-opt"><input type="checkbox" data-r="' + i + '"' + (c.checked ? " checked" : "") + ">" + esc(c.text) + "</label>";
+      case "RadioButton": return '<label class="wf-opt"><input type="radio" name="dzRadio" data-r="' + i + '"' + (c.checked ? " checked" : "") + ">" + esc(c.text) + "</label>";
+      case "ComboBox": return '<select class="wf-combo" data-r="' + i + '" aria-label="' + esc(c.name) + '"><option value="-1" disabled selected>' + esc(c.text) + "</option>" + c.items.map((t, k) => '<option value="' + k + '">' + esc(t) + "</option>").join("") + "</select>";
+    }
+    return "";
+  }
+  function updSurface() {
+    const s = $("dzSurf");
+    s.classList.toggle("running", D.run);
+    const list = D.run ? D.R.ctrls : D.ctrls;
+    s.innerHTML = list.map((c, i) => '<div class="dc' + (!D.run && i === D.sel ? " sel" : "") + '" data-i="' + i + '" style="left:' + c.x + "px;top:" + c.y + "px;width:" + c.w + "px;height:" + c.h + 'px">' + (D.run ? runtimeHtml(c, i) : visual(c)) + "</div>").join("") +
+      (!D.run && !D.ctrls.length ? '<p class="dz-empty">Празна форма. Щракни контрола от Toolbox вляво, за да я добавиш.</p>' : "");
+  }
+  function markSel() {
+    $("dzSurf").querySelectorAll(".dc").forEach((el) => el.classList.toggle("sel", Number(el.dataset.i) === D.sel));
+    $("dzWin").classList.toggle("sel-form", D.sel === -1);
+    $("dzDel").disabled = D.sel === -1;
+  }
+
+  let drag = null, lastDown = -1;
+  function bindSurface() {
+    const s = $("dzSurf");
+    s.addEventListener("pointerdown", (e) => {
+      if (D.run) return;
+      const el = e.target.closest(".dc");
+      s.focus({ preventScroll: true });
+      lastDown = el ? Number(el.dataset.i) : -1;
+      if (!el) { if (D.sel !== -1) { D.sel = -1; markSel(); updProps(); } return; }
+      const i = Number(el.dataset.i);
+      if (D.sel !== i) { D.sel = i; markSel(); updProps(); }
+      const c = D.ctrls[i], r = s.getBoundingClientRect();
+      drag = { i, el, dx: e.clientX - r.left - c.x, dy: e.clientY - r.top - c.y, moved: false };
+      s.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    s.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const c = D.ctrls[drag.i], r = s.getBoundingClientRect();
+      const nx = Math.max(0, Math.min(FW - c.w, Math.round(e.clientX - r.left - drag.dx)));
+      const ny = Math.max(0, Math.min(FH - c.h, Math.round(e.clientY - r.top - drag.dy)));
+      if (nx === c.x && ny === c.y) return;
+      c.x = nx; c.y = ny; drag.moved = true;
+      drag.el.style.left = nx + "px"; drag.el.style.top = ny + "px";
+      const loc = $("pLoc"); if (loc) loc.value = nx + ", " + ny;
+    });
+    const end = () => { if (drag && drag.moved) updCode(); drag = null; };
+    s.addEventListener("pointerup", end);
+    s.addEventListener("pointercancel", end);
+    s.addEventListener("dblclick", (e) => {
+      if (D.run) return;
+      // при pointer capture целта на dblclick е самата форма – затова ползваме lastDown
+      if (lastDown >= 0 && D.ctrls[lastDown]) { D.sel = lastDown; createHandler(TYPES[D.ctrls[D.sel].type].def); }
+      else { D.sel = -1; createHandler("Load"); }
+    });
+    s.addEventListener("keydown", (e) => {
+      if (D.run || D.sel === -1) return;
+      const c = D.ctrls[D.sel];
+      const mv = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (e.key === "Delete") { delSel(); e.preventDefault(); }
+      else if (mv) {
+        const k = e.shiftKey ? 8 : 1;
+        c.x = Math.max(0, Math.min(FW - c.w, c.x + mv[0] * k)); c.y = Math.max(0, Math.min(FH - c.h, c.y + mv[1] * k));
+        updSurface(); updProps(); updCode(); e.preventDefault();
+      }
+    });
+    // събития по време на работа
+    s.addEventListener("click", (e) => {
+      if (!D.run) return;
+      const r = e.target.closest("[data-r]");
+      if (r && D.R.ctrls[r.dataset.r].type === "Button") fire(Number(r.dataset.r), "Click");
+      else if (r && D.R.ctrls[r.dataset.r].type === "Label") fire(Number(r.dataset.r), "Click");
+      else if (!e.target.closest(".dc")) fire(-1, "Click");
+    });
+    s.addEventListener("input", (e) => {
+      if (!D.run) return;
+      const r = e.target.closest("[data-r]"); if (!r) return;
+      const i = Number(r.dataset.r), c = D.R.ctrls[i];
+      if (c.type === "TextBox") { c.text = r.value; fire(i, "TextChanged"); }
+    });
+    s.addEventListener("change", (e) => {
+      if (!D.run) return;
+      const r = e.target.closest("[data-r]"); if (!r) return;
+      const i = Number(r.dataset.r), c = D.R.ctrls[i];
+      if (c.type === "CheckBox") { c.checked = r.checked; fire(i, "CheckedChanged"); fire(i, "Click"); }
+      else if (c.type === "RadioButton") {
+        D.R.ctrls.forEach((o, j) => { if (o.type === "RadioButton" && j !== i && o.checked) { o.checked = false; fire(j, "CheckedChanged"); } });
+        c.checked = true; fire(i, "CheckedChanged"); fire(i, "Click");
+      } else if (c.type === "ComboBox") {
+        c.selIdx = Number(r.value); c.text = c.items[c.selIdx];
+        fire(i, "TextChanged"); fire(i, "SelectedIndexChanged");
+      }
+    });
+  }
+
+  function createHandler(ev) {
+    const o = selObj();
+    if (!o.ev[ev]) o.ev[ev] = (D.sel === -1 ? D.form.name : o.name) + "_" + ev;
+    D.tab = "events";
+    updAll();
+    D.log.push({ c: "info", h: "Visual Studio създаде метода " + esc(o.ev[ev]) + " – виж кода отдолу." });
+    updLog();
+  }
+
+  function updProps() {
+    const P = $("dzProps");
+    if (D.run) {
+      P.innerHTML = '<p class="lbl">Properties</p><p class="dz-run-msg"><i class="fas fa-circle-play"></i> Приложението работи. Работи с него в прозореца и следи събитията отдолу. Натисни <b>Stop</b>, за да редактираш отново.</p>';
+      return;
+    }
+    const o = selObj(), type = selType(), isForm = D.sel === -1;
+    let h = '<p class="lbl">Properties</p><div class="pg-head"><b>' + esc(o.name) + "</b> System.Windows.Forms." + type + "</div>" +
+      '<div class="pg-tabs"><button type="button" data-pt="props" aria-pressed="' + (D.tab === "props") + '"><i class="fas fa-file-lines"></i> Свойства</button><button type="button" data-pt="events" aria-pressed="' + (D.tab === "events") + '"><i class="fas fa-bolt"></i> Събития</button></div>';
+    if (D.tab === "props") {
+      h += '<div class="pg-row"><span>(Name)</span><input id="pName" value="' + esc(o.name) + '" spellcheck="false" autocomplete="off"></div>' +
+        '<div class="pg-row"><span>Text</span><input id="pText" value="' + esc(o.text) + '" spellcheck="false" autocomplete="off"></div>';
+      if (!isForm) h += '<div class="pg-row"><span>Location</span><input id="pLoc" readonly value="' + o.x + ", " + o.y + '"></div>' +
+        '<div class="pg-row"><span>Size</span><input readonly value="' + o.w + ", " + o.h + '"></div>';
+      else h += '<div class="pg-row"><span>ClientSize</span><input readonly value="' + FW + ", " + FH + '"></div>';
+      if (type === "CheckBox" || type === "RadioButton") h += '<div class="pg-row"><span>Checked</span><select id="pChk"><option value="0">False</option><option value="1">True</option></select></div>';
+      if (type === "TextBox") h += '<div class="pg-row"><span>Multiline</span><select id="pMl"><option value="0">False</option><option value="1">True</option></select></div>';
+      if (type === "ComboBox") h += '<div class="pg-row"><span>Items</span><textarea id="pItems" spellcheck="false" placeholder="по една стойност на ред">' + esc(o.items.join("\n")) + "</textarea></div>";
+      const v = nameVerdict(o.name, type, o);
+      h += '<p class="verdict ' + v.c + '" id="pVerdict">' + esc(v.t) + "</p>";
+    } else {
+      const evs = isForm ? FORM_EV : TYPES[type].ev;
+      h += evs.map((ev) => '<div class="pg-row"><span>' + ev + "</span>" + (o.ev[ev]
+        ? '<span class="pg-ev has">' + esc(o.ev[ev]) + '<button type="button" class="x" data-rm="' + ev + '" title="Премахни връзката" aria-label="Премахни ' + ev + '">✕</button></span>'
+        : '<span class="pg-ev" data-ev="' + ev + '" tabindex="0" role="button" title="Двоен клик (или Enter) – създай обработчик">двоен клик…</span>') + "</div>").join("") +
+        '<p class="verdict info">Двоен клик в празното поле създава метод <code>' + esc(o.name) + "_Събитие</code> и го свързва със събитието. ✕ премахва само връзката.</p>";
+    }
+    P.innerHTML = h;
+    P.querySelectorAll("[data-pt]").forEach((b) => b.addEventListener("click", () => { D.tab = b.dataset.pt; updProps(); }));
+    if (D.tab === "props") bindProps(o, type);
+    else {
+      P.querySelectorAll("[data-ev]").forEach((el) => {
+        el.addEventListener("dblclick", () => createHandler(el.dataset.ev));
+        el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); createHandler(el.dataset.ev); } });
+      });
+      P.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => { delete o.ev[b.dataset.rm]; updProps(); updCode(); }));
+    }
+  }
+  function bindProps(o, type) {
+    const nm = $("pName"), vd = $("pVerdict");
+    nm.addEventListener("input", () => { const v = nameVerdict(nm.value.trim(), type, o); vd.className = "verdict " + v.c; vd.textContent = v.t; });
+    const applyName = () => {
+      const n = nm.value.trim(), v = nameVerdict(n, type, o);
+      if (n === o.name) return;
+      if (v.c === "bad") { nm.value = o.name; vd.className = "verdict bad"; vd.textContent = "Property value is not valid. " + v.t + " Върнато е старото име."; return; }
+      o.name = n;
+      $("dzProps").querySelector(".pg-head b").textContent = n;
+      updCode();
+    };
+    nm.addEventListener("change", applyName);
+    nm.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); applyName(); } });
+    $("pText").addEventListener("input", (e) => {
+      o.text = e.target.value;
+      if (o === D.form) $("dzTitle").textContent = o.text;
+      else { if (o.type === "Label") o.w = Math.min(FW - o.x, labelW(o.text)); updSurface(); }
+      updCode();
+    });
+    if ($("pChk")) { $("pChk").value = o.checked ? "1" : "0"; $("pChk").addEventListener("change", (e) => {
+      o.checked = e.target.value === "1";
+      if (o.checked && o.type === "RadioButton") D.ctrls.forEach((c) => { if (c !== o && c.type === "RadioButton") c.checked = false; });
+      updSurface(); updCode(); }); }
+    if ($("pMl")) { $("pMl").value = o.multiline ? "1" : "0"; $("pMl").addEventListener("change", (e) => {
+      o.multiline = e.target.value === "1"; o.h = o.multiline ? 70 : 27; o.y = Math.min(o.y, FH - o.h);
+      updSurface(); updCode(); const sz = $("dzProps").querySelectorAll(".pg-row input[readonly]")[1]; if (sz) sz.value = o.w + ", " + o.h; }); }
+    if ($("pItems")) $("pItems").addEventListener("input", (e) => { o.items = e.target.value.split("\n").map((t) => t.trim()).filter(Boolean); updCode(); });
+  }
+
+  function handlerList() {
+    const out = [], seen = new Set();
+    const add = (o) => Object.keys(o.ev).forEach((ev) => { const h = o.ev[ev]; if (!seen.has(h)) { seen.add(h); out.push(h); } });
+    add(D.form); D.ctrls.forEach(add);
+    return out;
+  }
+  function updCode() {
+    const F = D.form.name;
+    const cs = ["namespace WinFormsApp", "{", "    public partial class " + F + " : Form", "    {", "        public " + F + "()", "        {", "            InitializeComponent();", "        }"];
+    handlerList().forEach((h) => {
+      const b = D.beh[h];
+      cs.push("", "        private void " + h + "(object sender, EventArgs e)", "        {");
+      if (b) b.body.split("\n").forEach((l) => cs.push("            " + l));
+      else cs.push("            ");
+      cs.push("        }");
+    });
+    cs.push("    }", "}");
+    const ds = ["partial class " + F, "{", "    private void InitializeComponent()", "    {"];
+    D.ctrls.forEach((c) => ds.push("        this." + c.name + " = new System.Windows.Forms." + c.type + "();"));
+    D.ctrls.forEach((c) => {
+      const p = "        this." + c.name + ".";
+      ds.push("        //", "        // " + c.name, "        //");
+      if (c.type === "Label") ds.push(p + "AutoSize = true;");
+      if (c.type === "CheckBox" || c.type === "RadioButton") { if (c.checked) ds.push(p + "Checked = true;"); }
+      if (c.type === "ComboBox" && c.items.length) ds.push(p + "Items.AddRange(new object[] { " + c.items.map(csStr).join(", ") + " });");
+      ds.push(p + "Location = new System.Drawing.Point(" + c.x + ", " + c.y + ");");
+      if (c.type === "TextBox" && c.multiline) ds.push(p + "Multiline = true;");
+      ds.push(p + "Name = " + csStr(c.name) + ";");
+      ds.push(p + "Size = new System.Drawing.Size(" + c.w + ", " + c.h + ");");
+      if (c.text !== "" || TYPES[c.type].txt) ds.push(p + "Text = " + csStr(c.text) + ";");
+      Object.keys(c.ev).forEach((ev) => ds.push(p + ev + " += new System.EventHandler(this." + c.ev[ev] + ");"));
+    });
+    ds.push("        //", "        // " + F, "        //", "        this.ClientSize = new System.Drawing.Size(" + FW + ", " + FH + ");");
+    D.ctrls.forEach((c) => ds.push("        this.Controls.Add(this." + c.name + ");"));
+    ds.push("        this.Name = " + csStr(F) + ";", "        this.Text = " + csStr(D.form.text) + ";");
+    Object.keys(D.form.ev).forEach((ev) => ds.push("        this." + ev + " += new System.EventHandler(this." + D.form.ev[ev] + ");"));
+    ds.push("    }");
+    if (D.ctrls.length) ds.push("");
+    D.ctrls.forEach((c) => ds.push("    private System.Windows.Forms." + c.type + " " + c.name + ";"));
+    ds.push("}");
+    $("dzCsN").textContent = F + ".cs – нашият код (F7)";
+    $("dzDesN").textContent = F + ".Designer.cs – генерира се от дизайнера";
+    $("dzCs").innerHTML = highlight(cs.join("\n"));
+    $("dzDes").innerHTML = highlight(ds.join("\n"));
+  }
+  function updLog() { const l = $("dzLog"); if (!l) return; l.innerHTML = logHtml(D.log); l.scrollTop = l.scrollHeight; }
+
+  function startRun() {
+    // „компилация“: обработчиците на готовите примери използват имена на контроли
+    const names = new Set(D.ctrls.map((c) => c.name));
+    const errs = [];
+    handlerList().forEach((h) => { const b = D.beh[h]; if (b) b.uses.forEach((u) => { if (!names.has(u)) errs.push("CS0103: The name '" + u + "' does not exist in the current context (в " + h + ")"); }); });
+    D.log = [];
+    if (errs.length) {
+      D.log.push({ c: "err", h: "Build failed:" });
+      errs.forEach((e) => D.log.push({ c: "err", h: esc(e) }));
+      D.log.push({ c: "info", h: "Преименувал си контрола, която се използва в кода. Върни името или поправи кода." });
+      updLog(); return;
+    }
+    D.run = true; D.sel = -1;
+    D.R = { form: JSON.parse(JSON.stringify(D.form)), ctrls: JSON.parse(JSON.stringify(D.ctrls)).map((c) => Object.assign(c, { selIdx: -1 })) };
+    D.log.push({ c: "info", h: "Build succeeded. Приложението е стартирано." });
+    updAll();
+    fire(-1, "Load");
+  }
+  function stopRun() {
+    D.run = false; D.R = null;
+    D.log.push({ c: "info", h: "Приложението е затворено. Промените по време на работа не се пазят в дизайна." });
+    if ($("dzSurf")) updAll();
+  }
+  function fire(i, ev) {
+    const o = i === -1 ? D.R.form : D.R.ctrls[i];
+    const who = (i === -1 ? D.form.name : o.name) + "." + ev;
+    const h = o.ev[ev];
+    const quiet = !["Click", "CheckedChanged", "SelectedIndexChanged"].includes(ev) || (ev === "Click" && i !== -1 && (o.type === "CheckBox" || o.type === "RadioButton"));
+    if (!h) { if (!quiet) D.log.push({ c: "none", h: esc(who) + " – няма обработчик, нищо не се изпълнява" }); updLog(); return; }
+    const b = D.beh[h];
+    if (!b) { D.log.push({ c: "ok", h: esc(who) + " → " + esc(h) + "(sender, e) <span style='color:#8C98AC'>// празен метод – напиши код в него</span>" }); updLog(); return; }
+    const ctx = {
+      get: (n) => { const c = D.R.ctrls.find((x) => x.name === n); return c ? c.text : ""; },
+      set: (n, t) => {
+        const k = D.R.ctrls.findIndex((x) => x.name === n); if (k < 0) return;
+        D.R.ctrls[k].text = t;
+        const el = $("dzSurf").querySelector('[data-r="' + k + '"]'); if (!el) return;
+        if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") el.value = t; else el.textContent = t;
+      }
+    };
+    const r = b.fn(ctx);
+    if (r && r.exc) { D.log.push({ c: "ok", h: esc(who) + " → " + esc(h) + "(sender, e)" }); D.log.push({ c: "err", h: esc(r.exc) }); }
+    else D.log.push({ c: "ok", h: esc(who) + " → " + esc(h) + "(sender, e) → " + esc(r) });
+    updLog();
+  }
+
+  function loadLab(p) {
+    openOp(p.op, p);
+    if (window.showTab) showTab("lab");
+    $("panel-lab").scrollIntoView({ block: "start" });
+  }
+
+  openOp("designer");
+
+  /* ================================================================
+     ТЕСТ
+     ================================================================ */
+  const Q = [
+    { p: "Какво е графичен потребителски интерфейс (GUI)?", code: "",
+      o: ["Потребителски интерфейс, в който елементите са графични контроли – прозорци, бутони, полета", "Команден ред, в който се пишат текстови команди", "Език за програмиране на Windows", "Програма за рисуване"],
+      e: "GUI е вид потребителски интерфейс (UI), в който потребителят работи с графични контроли: прозорци, формуляри, бутони, полета, списъци, менюта." },
+    { p: "Какво е Windows Forms?", code: "",
+      o: ["Платформа (UI framework) за прозоречен GUI, базирана на Windows API и .NET", "Нов език за програмиране", "Среда за разработка като Visual Studio", "Операционна система"],
+      e: "Windows Forms е платформа за създаване на прозоречни GUI приложения. Пишем на C# във Visual Studio." },
+    { p: "Коя технология се използва за GUI приложения под Android?", code: "",
+      o: ["Jetpack Compose", "AppKit", "Windows Forms", "Qt Designer за macOS"],
+      e: "Jetpack Compose и Android UI Views са за Android. AppKit е за macOS, Windows Forms – за Windows, Qt – най-често за Linux." },
+    { p: "От кое меню се отваря прозорецът Toolbox?", code: "",
+      o: ["View → Toolbox", "Debug → Toolbox", "File → Toolbox", "Build → Toolbox"],
+      e: "View → Toolbox (Ctrl+Alt+X). От Toolbox избираме контроли и ги пускаме във формата.",
+      lab: { op: "designer", preset: "empty" } },
+    { p: "С кой клавиш се показва C# кодът на формата?", code: "",
+      o: ["F7", "Shift+F7", "Ctrl+F5", "F2"],
+      e: "F7 показва кода, Shift+F7 – дизайнера. Ctrl+F5 стартира приложението, а F2 преименува файл в Solution Explorer." },
+    { p: "Как се стартира приложението без дебъгване?", code: "",
+      o: ["Ctrl+F5 (Debug → Start Without Debugging)", "F7", "Shift+F7", "Ctrl+Alt+X"],
+      e: "Debug → Start Without Debugging или Ctrl+F5.",
+      lab: { op: "designer", preset: "datetime" } },
+    { p: "Кое от тези е описателно име на бутон?", code: "",
+      o: ["buttonConfirm", "button1", "foo", "b"],
+      e: "Името трябва да отговаря на въпроса „За какво служи?“. button1, foo и b не казват нищо.",
+      lab: { op: "designer", preset: "empty" } },
+    { p: "Кое свойство на формата задава заглавието на прозореца?", code: "",
+      o: ["Text", "(Name)", "Title", "Caption"],
+      e: "Text е видимият текст: за формата това е заглавието в лентата на прозореца. (Name) е името на класа/контролата в кода." },
+    { p: "За какво служи свойството (Name) на една контрола?", code: "",
+      o: ["Това е името, с което контролата се използва в C# кода", "Това е текстът, който потребителят вижда върху нея", "Това е заглавието на формата", "Това е името на файла на проекта"],
+      e: "(Name) е името на променливата в кода, например buttonShowDateTime. Видимият надпис е в Text." },
+    { p: "Как се създава обработчик на събитието Click на бутон?", code: "",
+      o: ["Properties → ⚡ (събития) → двоен клик в празното поле до Click", "Properties → Text → двоен клик", "Toolbox → двоен клик върху Button", "Solution Explorer → Rename"],
+      e: "В прозореца Properties превключваме към събитията (⚡) и правим двоен клик до Click. Visual Studio създава метода и го свързва със събитието.",
+      lab: { op: "designer", preset: "empty" } },
+    { p: "Какво име ще даде Visual Studio на обработчика на Click за бутона buttonCalculate?", code: "",
+      o: ["buttonCalculate_Click", "Click_buttonCalculate", "OnClick", "buttonCalculate.Click"],
+      e: "Името е контрола_Събитие: buttonCalculate_Click(object sender, EventArgs e)." },
+    { p: "Какво ще се появи в textBoxSum, ако в полетата има 3 и 4?", code: String.raw`private void buttonCalculate_Click(object sender, EventArgs e)
+{
+    textBoxSum.Text = textBoxNum1.Text + textBoxNum2.Text;
+}`,
+      o: ["34", "7", "3 + 4", "Грешка при компилация"],
+      e: "Text е низ. + върху два низа ги слепва: \"3\" + \"4\" = \"34\". Затова първо парсваме към число.",
+      lab: { op: "summator" } },
+    { p: "Какво става, ако потребителят въведе abc и натисне Calculate?", code: String.raw`var num1 = decimal.Parse(this.textBoxNum1.Text);`,
+      o: ["Хвърля се FormatException – текстът не е число", "num1 става 0", "num1 става \"abc\"", "Нищо – Parse пропуска буквите"],
+      e: "decimal.Parse приема само текст, който е число. За abc хвърля FormatException и обработчикът спира.",
+      lab: { op: "summator" } },
+    { p: "Коя контрола е за избор на ЕДНА от няколко опции?", code: "",
+      o: ["RadioButton", "CheckBox", "Label", "TextBox"],
+      e: "Радиобутоните в един контейнер се изключват взаимно. CheckBox позволява да се изберат няколко опции.",
+      lab: { op: "other" } },
+    { p: "Кое свойство на CheckBox показва дали кутийката е отметната?", code: "",
+      o: ["Checked", "Text", "Items", "Selected"],
+      e: "Checked е true, когато кутийката е отметната. Същото свойство има и RadioButton.",
+      lab: { op: "other" } },
+    { p: "Кое свойство на ComboBox съдържа възможните стойности?", code: "",
+      o: ["Items", "Text", "Checked", "Lines"],
+      e: "Items е списъкът със стойности. Text е показваният (избраният) текст." },
+    { p: "Какво свойство на TextBox позволява въвеждане на няколко реда?", code: "",
+      o: ["Multiline", "Lines", "Text", "Rows"],
+      e: "Multiline = true превръща полето в многоредово. Lines съдържа въведените редове поотделно." },
+    { p: "Какво ще пише в labelResult, след като въведем 200 и натиснем Convert ДВА пъти?", code: String.raw`// в началото labelResult.Text е "Result: "
+this.labelResult.Text += $"{initialSum} BGN = {convertedSum:f2} EUR";`,
+      o: ["Result: 200 BGN = 102.26 EUR200 BGN = 102.26 EUR", "Result: 200 BGN = 102.26 EUR", "Result: 400 BGN = 204.52 EUR", "200 BGN = 102.26 EUR"],
+      e: "+= добавя нов текст към стария при всяко натискане. 200 / 1.95583 ≈ 102.2583, а :f2 дава 102.26.",
+      lab: { op: "converter" } }
+  ];
+
+  const LET = ["а", "б", "в", "г"];
+  let answered = 0, correct = 0;
+  $("total").textContent = Q.length;
+  $("qCount").textContent = Q.length;
+
+  function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+
+  function renderQuiz() {
+    answered = 0; correct = 0; updateScore();
+    $("final").hidden = true;
+    $("qs").innerHTML = "";
+    Q.forEach((q, qi) => {
+      const card = document.createElement("article");
+      card.className = "q";
+      const order = shuffle(q.o.map((t, k) => ({ t, ok: k === 0 })));
+      card.innerHTML = '<p class="qn">Въпрос ' + (qi + 1) + "</p>" +
+        '<p class="prompt">' + esc(q.p) + "</p>" +
+        (q.code ? '<pre class="code">' + highlight(q.code) + "</pre>" : "") +
+        '<div class="opts">' + order.map((o, k) => '<button type="button" class="opt" data-ok="' + (o.ok ? 1 : 0) + '"><span class="l">' + LET[k] + '</span><span class="t">' + esc(o.t) + "</span></button>").join("") + "</div>" +
+        '<div class="fb-slot"></div>';
+      card.querySelectorAll(".opt").forEach((btn) => btn.addEventListener("click", () => answer(card, btn, q)));
+      $("qs").appendChild(card);
+    });
+  }
+
+  function answer(card, btn, q) {
+    const ok = btn.dataset.ok === "1";
+    card.querySelectorAll(".opt").forEach((b) => {
+      b.disabled = true;
+      if (b.dataset.ok === "1") b.classList.add("right");
+    });
+    if (!ok) btn.classList.add("wrong");
+    answered++; if (ok) correct++;
+    const fb = document.createElement("div");
+    fb.className = "fb " + (ok ? "ok" : "no");
+    fb.innerHTML = "<p><strong>" + (ok ? "Вярно." : "Не точно.") + "</strong> " + esc(q.e) + "</p>";
+    if (q.lab) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn"; b.textContent = "Виж в лабораторията";
+      b.addEventListener("click", () => loadLab(q.lab));
+      fb.appendChild(b);
+    }
+    card.querySelector(".fb-slot").appendChild(fb);
+    updateScore();
+  }
+
+  function updateScore() {
+    $("answered").textContent = answered;
+    $("correct").textContent = correct;
+    $("barFill").style.width = (answered / Q.length * 100) + "%";
+    if (answered === Q.length) {
+      const pct = correct / Q.length;
+      $("final").hidden = false;
+      $("final").textContent = "Резултат: " + correct + " от " + Q.length + ". " +
+        (pct >= 0.87 ? "Отлично! Готов си за първите си GUI приложения." : pct >= 0.6 ? "Добре! Прегледай обясненията при грешните отговори и ги пробвай в лабораторията." : "Върни се на урока и пробвай примерите в лабораторията, после опитай пак.");
+    }
+  }
+  $("resetQuiz").addEventListener("click", () => { renderQuiz(); $("panel-quiz").scrollIntoView({ block: "start" }); });
+  renderQuiz();
+})();
+    </script>
+<!-- fullscreen-toggle: мини бутон горе вдясно за цял екран (виж README). В Moodle iframe-ът трябва да има allowfullscreen, иначе бутонът се скрива сам. -->
+<style>
+#fs-toggle{position:fixed;top:10px;right:10px;z-index:2147483000;width:34px;height:34px;padding:0;border:0;border-radius:8px;background:rgba(15,23,42,.55);color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;opacity:.75;transition:opacity .2s,background .2s}
+#fs-toggle:hover,#fs-toggle:focus-visible{opacity:1;background:rgba(15,23,42,.9)}
+#fs-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<button id="fs-toggle" type="button" title="Цял екран" aria-label="Цял екран"></button>
+<script>
+(function () {
+    var btn = document.getElementById('fs-toggle');
+    var root = document.documentElement;
+    var enter = root.requestFullscreen || root.webkitRequestFullscreen;
+    var exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (!btn || !enter || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) return;
+    var IN = '<svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>';
+    var OUT = '<svg viewBox="0 0 24 24"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></svg>';
+    function active() { return document.fullscreenElement || document.webkitFullscreenElement; }
+    function sync() {
+        btn.innerHTML = active() ? OUT : IN;
+        var t = active() ? 'Изход от цял екран' : 'Цял екран';
+        btn.title = t; btn.setAttribute('aria-label', t);
+    }
+    btn.addEventListener('click', function () {
+        try { active() ? exit.call(document) : enter.call(root); } catch (e) {}
+    });
+    document.addEventListener('fullscreenchange', sync);
+    document.addEventListener('webkitfullscreenchange', sync);
+    sync();
+    btn.style.display = 'inline-flex';
+})();
+</script>
+</body>
+</html>
