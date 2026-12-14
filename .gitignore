@@ -41,3 +41,6 @@ sets-app/src-tauri/target/
 # Claude AI
 CLAUDE.md
 .claude/
+
+# Обобщения за SchoolLibrary (само локално)
+summaries/

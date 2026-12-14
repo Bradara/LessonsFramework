@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Булев тип, булева алгебра и логически изрази - Образователен Портал</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="../../../libs/font-awesome/all.min.css">
+
+    <!-- markmap-embed (интерактивна мисловна карта, вградена по-долу в <script type="text/markdown" id="mindmap-src"> - пан/зуум + клик за разширяване на клонове) -->
+    <link rel="stylesheet" href="../../../libs/markmap-embed.css">
+
+    <style>
+        :root {
+            --bg: #F6F7FB;
+            --surface: #FFFFFF;
+            --ink: #1B2230;
+            --muted: #55627A;
+            --line: #DAE0EA;
+            --cell: #E9EEF5;
+            --accent: #764ba2;
+            --accent-soft: #EFE9F8;
+            --teal: #1D8073;
+            --teal-soft: #D6EFEB;
+            --red: #C23B4B;
+            --red-soft: #F8DDE0;
+            --code-bg: #1B2230;
+            --code-fg: #E4E9F2;
+            --code-kw: #F0B254;
+            --code-str: #9FD68A;
+            --code-num: #F5A877;
+            --code-com: #8C98AC;
+            --on-fill: #1B2230;
+            --b1: #F0B254; --b2: #5CC2B3; --b3: #9DB9EC; --b4: #F08F99;
+            --b5: #A9D691; --b6: #C3AEEA; --b7: #F5A877; --b8: #B7C2D2;
+            --f-code: "Cascadia Mono", Consolas, "Fira Code", "Courier New", monospace;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 2rem;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            overflow: clip;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .header-content { position: relative; z-index: 1; }
+        .header h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); line-height: 1.2; }
+        .header p { font-size: 1.1rem; font-weight: 300; opacity: 0.95; }
+        .hero-types { margin-top: 1.6rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+        .hero-types span { display: grid; justify-items: center; padding: 6px 12px; border-radius: 10px; background: rgba(255,255,255,.16); font-family: var(--f-code); font-size: 17px; font-weight: 600; line-height: 1.25; }
+        .hero-types span i { font-style: normal; font-size: 11px; font-weight: 400; opacity: .85; }
+        .hero-types span.real { background: rgba(255,255,255,.92); color: #4c3a8f; }
+
+        .content { padding: 3rem 2.5rem; }
+
+        /* Меню за превключване между активностите */
+        .activity-menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 2.5rem; }
+        .menu-btn {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            padding: 0.9rem 1.8rem;
+            border: 2px solid #e2e8f0; border-radius: 12px;
+            background: white; color: #555;
+            font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 600;
+            cursor: pointer; transition: all 0.25s ease;
+        }
+        .menu-btn:hover { border-color: #764ba2; color: #764ba2; }
+        .menu-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: transparent; color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; animation: slideIn 0.4s ease-out; }
+
+        .footer { background: #f8f9fa; padding: 2rem; text-align: center; color: #777; font-size: 0.9rem; }
+
+        /* ---------- Съдържание на урока ---------- */
+        h2, h3 { margin: 0; line-height: 1.25; }
+        h2 { font-size: 1.5rem; font-weight: 700; color: #4c3a8f; }
+        h3 { font-size: 1.15rem; font-weight: 600; }
+        code, .mono { font-family: var(--f-code); }
+        button { font: inherit; color: inherit; }
+        :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+        .sec-head { display: grid; gap: 8px; margin-bottom: 26px; max-width: 760px; }
+        .sec-head p { color: var(--muted); }
+
+        /* навигация по подтеми (хапчета) */
+        .lesson-pills { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; margin-bottom: 22px; background: #f5f3ff; border-radius: 24px; position: sticky; top: 8px; z-index: 5; }
+        .lesson-pills .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 2px solid transparent; background: #fff; color: #4c3a8a; font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.08); transition: all .2s; }
+        .lesson-pills .pill .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--pc); flex: none; }
+        .lesson-pills .pill:hover { border-color: var(--pc); transform: translateY(-1px); }
+        .lesson-pills .pill:focus-visible { outline: 3px solid #a78bfa; outline-offset: 2px; }
+        .lesson-pills .pill.active { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; box-shadow: 0 4px 12px rgba(102,126,234,.4); }
+        .lesson-pills .pill.active .dot { box-shadow: 0 0 0 2px #fff; }
+        .detail .detail-sub { color: var(--muted); margin-top: -8px; }
+        .lesson-pager { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; padding-top: 16px; border-top: 2px solid #f1edfa; }
+        .pager-btn { display: inline-flex; align-items: center; gap: 8px; border: 2px solid #764ba2; background: #fff; color: #764ba2; font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 999px; cursor: pointer; transition: all .2s; }
+        .pager-btn:hover:not(:disabled) { background: #764ba2; color: #fff; }
+        .pager-btn:disabled { opacity: .35; cursor: default; }
+        .pager-pos { font-size: .9rem; color: var(--muted); font-weight: 600; }
+        @media (max-width: 768px) { .lesson-pills { border-radius: 16px; position: static; } .lesson-pills .pill { font-size: .85rem; padding: 6px 12px; } }
+        .detail { display: grid; gap: 16px; padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 4px 18px rgba(0,0,0,.08); min-width: 0; }
+        .detail .chip { justify-self: start; padding: 4px 12px; border-radius: 999px; color: var(--on-fill); font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+        .detail ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+        .detail li::marker { color: var(--accent); }
+        .detail code, .why code, .note code { background: #eef0fb; color: #4c3a8f; padding: .05rem .35rem; border-radius: 5px; font-size: .9em; }
+        pre.code { margin: 0; padding: 16px 18px; border-radius: 12px; background: var(--code-bg); color: var(--code-fg); font-family: var(--f-code); font-size: 14px; line-height: 1.6; overflow-x: auto; }
+        .k { color: var(--code-kw); } .s { color: var(--code-str); } .c { color: var(--code-com); } .n { color: var(--code-num); }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; border: 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; font-weight: 600; font-size: .95rem; cursor: pointer; justify-self: start; transition: transform .15s, box-shadow .15s; }
+        .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(102,126,234,.4); }
+        .mindmap-wrapper { border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.15); padding: 1rem; background: #fafafa; }
+        .mindmap-hint { margin: 0 0 .75rem; font-size: .85rem; color: #666; }
+        .mindmap-hint i { color: #764ba2; }
+
+        /* таблица с диапазоните */
+        .rtable { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .rtable th, .rtable td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+        .rtable th { font-size: 12px; color: var(--muted); font-weight: 700; }
+        .rtable td:first-child { font-family: var(--f-code); font-weight: 700; color: #4c3a8f; }
+        .rtable td.num { font-family: var(--f-code); font-variant-numeric: tabular-nums; word-break: break-all; }
+        .table-scroll { overflow-x: auto; }
+        .note { padding: 10px 14px; border-radius: 10px; background: #fffbea; border-left: 4px solid #E8A33D; font-size: .92rem; }
+
+        .rtable td .yes { color: var(--teal); } .rtable td .no { color: var(--red); }
+        .detail code.pre { white-space: pre; }
+
+        /* таблици за истинност */
+        .tt { border-collapse: collapse; font-family: var(--f-code); font-size: 15px; background: #fff; }
+        .tt th, .tt td { padding: 6px 14px; border: 1px solid var(--line); text-align: center; white-space: nowrap; }
+        .tt th { background: var(--accent-soft); color: #4c3a8f; font-weight: 700; }
+        .tt .v { background: #F1F4F9; }
+        .tt td.t { background: var(--teal-soft); color: #14594F; font-weight: 700; }
+        .tt td.f { background: #FDF1F2; color: #96303D; }
+        .tt th.hot { background: #764ba2; color: #fff; }
+        .tt td.hot { border-left: 3px solid #764ba2; border-right: 3px solid #764ba2; }
+        .tt tr.diff td { box-shadow: inset 0 2px 0 var(--red), inset 0 -2px 0 var(--red); }
+        .tt-grid { display: flex; flex-wrap: wrap; gap: 18px 24px; align-items: flex-start; }
+        .tt-grid figcaption { margin-top: 6px; font-size: .88rem; font-weight: 600; color: var(--muted); text-align: center; }
+        .flow svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; font-family: inherit; }
+
+        /* булеви превключватели и резултати */
+        .sw { padding: 9px 16px; border-radius: 999px; border: 2px solid var(--red); background: var(--red-soft); color: #7d2430; font-family: var(--f-code); font-size: 15px; font-weight: 700; cursor: pointer; transition: all .2s; }
+        .sw.on { border-color: var(--teal); background: var(--teal-soft); color: #14594F; }
+        .live { display: grid; gap: 12px; padding: 16px; border-radius: 14px; background: #fafafa; border: 2px solid #e5e1f7; }
+        .live-in, .live-out { display: flex; flex-wrap: wrap; gap: 10px; }
+        .res { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 10px; font-family: var(--f-code); font-weight: 700; }
+        .res.t { background: var(--teal-soft); color: #14594F; }
+        .res.f { background: var(--red-soft); color: #7d2430; }
+        .cond code { font-family: var(--f-code); font-size: 15px; }
+
+        /* lab */
+        .lab { display: grid; gap: 20px; padding: 24px; border-radius: 20px; background: #fafafa; box-shadow: 0 4px 18px rgba(0,0,0,.1); }
+        .lab-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+        .field { display: grid; gap: 6px; }
+        .field label, .lbl { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .03em; }
+        input[type="text"], input[type="number"], select { width: 100%; padding: 10px 14px; border-radius: 10px; border: 2px solid var(--line); background: #fff; color: var(--ink); font-family: var(--f-code); font-size: 17px; }
+        input:focus, select:focus { border-color: var(--accent); outline: none; }
+        .ops { display: flex; flex-wrap: wrap; gap: 8px; }
+        .ops button { padding: 8px 14px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s; }
+        .ops button:hover { border-color: var(--accent); }
+        .ops button[aria-pressed="true"] { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; border-color: transparent; }
+        .ops.small button { padding: 5px 11px; font-size: 13px; font-family: var(--f-code); font-weight: 400; }
+        .params { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: end; }
+        .params .wide { grid-column: 1 / -1; }
+        .out { display: grid; gap: 14px; align-content: start; padding: 20px; border-radius: 16px; background: #fff; border: 2px solid #e5e1f7; min-width: 0; }
+        .out .expr { margin: 0; font-family: var(--f-code); font-size: 14px; padding: 10px 14px; border-radius: 10px; background: var(--code-bg); color: var(--code-fg); overflow-x: auto; white-space: pre; line-height: 1.55; }
+        .out .val { font-family: var(--f-code); font-size: 24px; font-weight: 600; word-break: break-all; line-height: 1.3; }
+        .out .val.err { font-size: 18px; color: var(--red); }
+        .out .why { color: var(--muted); font-size: .95rem; }
+        .console { margin: 0; padding: 12px 16px; border-radius: 10px; background: #0c0c0c; color: #CCCCCC; font-family: var(--f-code); font-size: 15px; line-height: 1.55; overflow-x: auto; white-space: pre; }
+        .console .hot { color: #F5A877; font-weight: 700; }
+        .console .bad { color: #F08F99; font-weight: 700; }
+        .console .in { color: #9FD68A; }
+        .kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; align-items: baseline; }
+        .kv dt { font-size: 13px; font-weight: 700; color: var(--muted); }
+        .kv dd { font-family: var(--f-code); font-size: 15px; word-break: break-all; }
+        .kv dd.big { font-size: 20px; font-weight: 600; }
+        .kv dd.bad { color: var(--red); font-weight: 600; }
+        .kv dd.ok { color: var(--teal); font-weight: 600; }
+        .bits { display: flex; flex-wrap: wrap; gap: 3px; }
+        .bits b { display: grid; place-items: center; width: 22px; height: 28px; border-radius: 5px; background: var(--cell); font-family: var(--f-code); font-size: 14px; }
+        .bits b.one { background: var(--accent); color: #fff; }
+        .bits b.sign { box-shadow: inset 0 0 0 2px var(--red); }
+        .bits b.gap { width: 6px; background: transparent; }
+        .hint { font-size: 14px; color: var(--muted); }
+
+        .lab-row > .field, .params { align-content: start; }
+        .header h1 { text-wrap: balance; }
+        .pager-pos { white-space: nowrap; }
+        @media (max-width: 480px) { .lesson-pager { gap: 8px; } .pager-btn { padding: 8px 12px; font-size: .88rem; } }
+        .why code { white-space: nowrap; }
+        .vars { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; align-items: end; }
+        .vars input { padding: 8px 10px; font-size: 15px; }
+        .out .val.t { color: var(--teal); } .out .val.f { color: var(--red); }
+        .trace { margin: 0; padding-left: 26px; display: grid; gap: 6px; font-size: 14px; }
+        .trace li::marker { color: var(--muted); font-weight: 700; }
+        .trace code { font-size: 14.5px; word-break: break-word; }
+        .trace mark { background: #FFE39A; color: inherit; padding: 2px 3px; border-radius: 4px; }
+        .trace .to { font-family: var(--f-code); font-weight: 700; color: #4c3a8f; white-space: nowrap; }
+        .trace .to.bad { color: var(--red); }
+        .trace small { display: block; color: var(--muted); }
+        .prog span.hit, .prog span.skip { display: block; padding: 0 8px; border-left: 4px solid transparent; }
+        .prog span.hit { border-left-color: #5CC2B3; background: rgba(92,194,179,.16); }
+        .prog span.skip { opacity: .42; }
+        .axis { display: flex; flex-wrap: wrap; gap: 5px; }
+        .axis button { width: 40px; height: 38px; border-radius: 8px; border: 2px solid var(--line); background: #fff; color: var(--muted); font-family: var(--f-code); font-size: 14px; font-weight: 700; cursor: pointer; }
+        .axis .t { background: var(--teal); border-color: var(--teal); color: #fff; }
+        .axis .e { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+        .axis .sel { box-shadow: 0 0 0 3px #a78bfa; }
+
+        /* ---------- Упражнения (всичко е под .ex-app, за да не се бие с обвивката) ---------- */
+        .ex-app{
+          --navy:#4c3a8a; --navy2:#5b3d99; --cream:#F7F5EF; --paper:#FFFDF8; --line:#E4DFD3;
+          --orange:#a78bfa; --orange-d:#B4501A; --teal:#1F7A70; --teal-l:#EAF3F1; --teal-b:#B9D8D1;
+          --text2:#3D4A5C; --muted:#5A6475; --ok-bg:#E3F1EE; --bad-bg:#FCE6D6; --yellow:#FFF1CC;
+        }
+        .ex-app [hidden]{display:none !important}
+        .ex-app .total{background:var(--orange);color:var(--navy);font-weight:800;border-radius:999px;padding:8px 16px;white-space:nowrap}
+        .ex-app .ex-nav{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 0;border-bottom:2px solid var(--line);max-width:1132px;margin:0 auto}
+        .ex-app .ex-nav button{border:2px solid var(--line);border-bottom:none;background:var(--paper);border-radius:12px 12px 0 0;padding:10px 14px;cursor:pointer;font-weight:700;color:var(--text2);display:flex;gap:8px;align-items:center}
+        .ex-app .ex-nav button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+        .ex-app .ex-nav button:focus-visible,.ex-app .btn:focus-visible,.ex-app .tg:focus-visible,.ex-app .opt:focus-visible,.ex-app select:focus-visible,.ex-app input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+        .ex-app .tscore{font-size:.8rem;background:var(--teal-l);color:var(--teal);border-radius:999px;padding:1px 8px}
+        .ex-app .ex-nav button[aria-selected="true"] .tscore{background:var(--navy2);color:#9FD3C7}
+        .ex-app .ex-main{max-width:1132px;margin:0 auto;padding:20px 16px 28px}
+        .ex-app .ex-panel .ex-title{margin:0 0 4px;font-size:1.5rem}
+        .ex-app .intro{margin:0 0 16px;color:var(--text2)}
+        .ex-app .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+        .ex-app .btn{border:2px solid var(--navy);background:var(--navy);color:var(--cream);border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer}
+        .ex-app .btn.sec{background:transparent;color:var(--navy)}
+        .ex-app .feedback{margin-top:14px;padding:12px 16px;border-radius:12px;font-weight:600}
+        .ex-app .feedback:empty{display:none}
+        .ex-app .feedback.good{background:var(--ok-bg);border-left:6px solid var(--teal)}
+        .ex-app .feedback.try{background:var(--bad-bg);border-left:6px solid var(--orange-d)}
+        .ex-app .feedback.info{background:var(--teal-l);border-left:6px solid var(--navy)}
+        .ex-app select{border:2px solid var(--line);border-radius:8px;padding:6px 8px;background:#FFFEFA;width:100%}
+        .ex-app select.ok{border-color:var(--teal);background:var(--ok-bg)}
+        .ex-app select.bad{border-color:var(--orange-d);background:var(--bad-bg)}
+        .ex-app .mark{font-weight:800;width:1.2em;text-align:center}
+        .ex-app .mark.ok{color:var(--teal)}
+        .ex-app .mark.bad{color:var(--orange-d)}
+        .ex-app .hint{margin:4px 0 0;font-size:.92rem;color:var(--teal);font-weight:600}
+        .ex-app .card{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:14px}
+        .ex-app .card h3{margin:0 0 10px;font-size:1.08rem}
+        .ex-app .two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+
+        /* Съпоставяне с падащо меню (упр. 1, 2, 5) */
+        .ex-app .zq{display:grid;grid-template-columns:1fr 260px auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+        .ex-app .zq:first-child{border-top:none}
+        .ex-app .zq .hint{grid-column:1/-1;margin:0}
+        .ex-app .urow{display:grid;grid-template-columns:150px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+        .ex-app .urow:first-child{border-top:none}
+        .ex-app .code{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.95rem;font-weight:700;word-break:break-word}
+
+        /* Правилно/грешно и сигурна/слаба (упр. 3, 4) */
+        .ex-app .vs{display:flex;flex-direction:column;gap:10px}
+        .ex-app .vrow{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center}
+        .ex-app .vrow .name{font-weight:600}
+        .ex-app .vrow .name.mono{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:1.05rem;background:var(--yellow);padding:2px 8px;border-radius:6px;justify-self:start;word-break:break-all}
+        .ex-app .vrow .hint{grid-column:1/-1;margin:2px 0 0}
+        .ex-app .tg{border:2px solid var(--navy);background:transparent;border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:700;min-width:110px}
+        .ex-app .tg[aria-pressed="true"]{background:var(--navy);color:var(--cream)}
+        .ex-app .tg.ok{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-b)}
+        .ex-app .tg.ok::after{content:" ✓"}
+        .ex-app .tg.bad{border-color:var(--orange-d);background:var(--bad-bg);color:var(--orange-d)}
+        .ex-app .tg.bad::after{content:" ✗"}
+
+        /* Тест (упр. 6) */
+        .ex-app .quiz{display:flex;flex-direction:column;gap:14px}
+        .ex-app .q{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:14px}
+        .ex-app .q h3{margin:0 0 10px;font-size:1.05rem}
+        .ex-app .q h3 .letter{color:var(--teal);font-weight:800;margin-right:6px}
+        .ex-app .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+        .ex-app .opt{text-align:left;border:2px solid var(--line);background:#FFFEFA;border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:600}
+        .ex-app .opt[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:var(--cream)}
+        .ex-app .opt.ok{border-color:var(--teal);background:var(--ok-bg);color:var(--navy)}
+        .ex-app .opt.ok::after{content:" ✓";color:var(--teal)}
+        .ex-app .opt.bad{border-color:var(--orange-d);background:var(--bad-bg);color:var(--orange-d)}
+        .ex-app .opt.bad::after{content:" ✗"}
+        .ex-app .q .hint{margin-top:8px}
+
+        @media (max-width:820px){
+          .ex-app .two,.ex-app .opts{grid-template-columns:1fr}
+          .ex-app .vrow{grid-template-columns:1fr 1fr}
+          .ex-app .vrow .name{grid-column:1/-1}
+          .ex-app .zq{grid-template-columns:1fr auto}
+          .ex-app .zq .zl{grid-column:1/-1}
+          .ex-app .urow{grid-template-columns:1fr auto}
+          .ex-app .urow .code{grid-column:1/-1}
+        }
+        .ex-app{font-family:'Montserrat',sans-serif;font-size:16px;line-height:1.45;color:var(--navy);background:var(--cream);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.15);overflow:hidden}
+        .ex-app *{box-sizing:border-box}
+        .ex-app button,.ex-app select{font:inherit;color:inherit}
+        .ex-app .ex-head{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+        .ex-app .ex-head h2{margin:0;font-size:1.25rem;color:#fff}
+        .ex-app .total{background:#fff;color:#4c3a8a}
+        .ex-app .ex-nav,.ex-app .ex-main{max-width:none}
+        /* Упражнение „подреди стъпките“ */
+        .ex-app .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+        .ex-app .step{display:grid;grid-template-columns:2.2em 1fr auto auto;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:9px 12px}
+        .ex-app .step .num{font-weight:800;color:var(--teal);text-align:center}
+        .ex-app .step .txt b{font-family:ui-monospace,Consolas,"Courier New",monospace;font-weight:700;background:var(--yellow);padding:0 4px;border-radius:4px}
+        .ex-app .step.ok{background:var(--ok-bg);border-color:var(--teal)}
+        .ex-app .step.bad{background:var(--bad-bg);border-color:var(--orange-d)}
+        .ex-app .step.moved{animation:flash .5s ease}
+        @keyframes flash{from{box-shadow:0 0 0 4px var(--orange)}to{box-shadow:0 0 0 0 transparent}}
+        .ex-app .mv{border:2px solid var(--navy);background:transparent;border-radius:8px;width:36px;height:34px;cursor:pointer;font-weight:900}
+        .ex-app .mv:disabled{opacity:.3;cursor:default}
+        .ex-app .mv:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+        @media (max-width:820px){ .ex-app .step{grid-template-columns:2em 1fr auto auto;font-size:.95rem} }
+
+        /* въпроси с код: първият ред е въпросът, останалото е кодът */
+        .ex-app .q h3 { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--f-code); font-size: .95rem; }
+        .ex-app .q h3::first-line { font-family: Montserrat, sans-serif; font-size: 1.05rem; }
+        @media (min-width: 821px) {
+            .ex-app .urow { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) 1.4em; }
+            .ex-app .zq { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 1.4em; }
+        }
+
+        @media (max-width: 900px) {
+            .lab-row { grid-template-columns: minmax(0, 1fr); }
+            .detail { position: static; }
+        }
+        @media (max-width: 768px) {
+            body { padding: 1rem; }
+            .header h1 { font-size: 2rem; }
+            .header p { font-size: 1rem; }
+            .content { padding: 2rem 1.2rem; }
+            .menu-btn { padding: 0.75rem 1.1rem; font-size: 0.9rem; }
+        }
+        @media (max-width: 640px) {
+            .lab, .detail { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-code-branch"></i> Булев тип, булева алгебра и логически изрази</h1>
+                <p>Информатика - 9 клас</p>
+                <div class="hero-types" aria-hidden="true">
+                    <span class="real">true<i>вярно</i></span>
+                    <span class="real">false<i>невярно</i></span>
+                    <span>==<i>равно</i></span>
+                    <span>!=<i>различно</i></span>
+                    <span>&amp;&amp;<i>и</i></span>
+                    <span>||<i>или</i></span>
+                    <span>!<i>не</i></span>
+                    <span>if<i>ако</i></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <div class="activity-menu">
+                <button class="menu-btn active" data-tab="lesson" onclick="showTab('lesson')">
+                    <i class="fas fa-book-open"></i> Урок
+                </button>
+                <button class="menu-btn" data-tab="mindmap" onclick="showTab('mindmap')">
+                    <i class="fas fa-diagram-project"></i> Мисловна карта
+                </button>
+                <button class="menu-btn" data-tab="lab" onclick="showTab('lab')">
+                    <i class="fas fa-flask"></i> Лаборатория
+                </button>
+                <button class="menu-btn" data-tab="exercise" onclick="showTab('exercise')">
+                    <i class="fas fa-pen-to-square"></i> Упражнения
+                </button>
+            </div>
+
+            <!-- Урок -->
+            <div id="panel-lesson" class="tab-panel active">
+                <div class="sec-head">
+                    <h2>Урок: вярно, невярно и как програмата взима решения</h2>
+                    <p>Избери подтема от лентата отгоре, за да видиш правилата и пример с код. Бутонът под примера отваря същия случай в лабораторията.</p>
+                </div>
+                <nav class="lesson-pills" id="lessonPills" aria-label="Подтеми на урока"></nav>
+                <article class="detail" id="detail" aria-live="polite"></article>
+                <div class="lesson-pager">
+                    <button type="button" class="pager-btn" id="secPrev"><i class="fas fa-arrow-left"></i> Предишна</button>
+                    <span class="pager-pos" id="secPos" aria-live="polite"></span>
+                    <button type="button" class="pager-btn" id="secNext">Следваща <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Мисловна карта (интерактивна; изходният mermaid mindmap е в <script id="mindmap-src"> по-долу, рендира се чрез markmap-embed) -->
+            <div id="panel-mindmap" class="tab-panel">
+                <div class="mindmap-wrapper">
+                    <p class="mindmap-hint"><i class="fas fa-circle-info"></i> Кликни върху възел, за да разгънеш/свиеш клона му. Плъзгай за преместване, скрол/бутоните долу вдясно за мащаб.</p>
+                    <div class="markmap-host">
+                        <svg id="mindmap-svg"></svg>
+                        <div class="markmap-toolbar-host"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Лаборатория -->
+            <div id="panel-lab" class="tab-panel">
+                <div class="sec-head">
+                    <h2>Лаборатория</h2>
+                    <p>Избери опит, промени израза или стойностите и виж какво би направил C#.</p>
+                </div>
+                <div class="lab">
+                    <div class="ops" id="ops" role="group" aria-label="Опит"></div>
+                    <div class="lab-row">
+                        <div class="field" style="gap:14px">
+                            <p class="lbl" id="opTitle"></p>
+                            <div class="params" id="params"></div>
+                            <p class="hint" id="opHint"></p>
+                        </div>
+                        <div class="out" id="out" aria-live="polite"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Упражнения (интерактивни, с точки) -->
+            <div id="panel-exercise" class="tab-panel">
+                <div class="ex-app">
+                    <div class="ex-head">
+                        <h2><i class="fas fa-pen-to-square"></i> Упражнения</h2>
+                        <div class="total" id="total" aria-live="polite">Общо: 0 / 0 точки</div>
+                    </div>
+<div class="ex-nav" role="tablist" aria-label="Упражнения" id="exNav"></div>
+<div class="ex-main" id="exMain"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2026 Образователен Портал | Създадено с ❤️ за ученето</p>
+            <p style="margin-top:.4rem;font-size:.85rem">По уроци 30 и 31 от учебника по информатика и презентациите „C# bool“, „Булева алгебра“ и „Логически проверки“ (Обучение за ИТ кариера, CC-BY-NC-SA).</p>
+        </div>
+    </div>
+
+    <!-- Изходен код на мисловната карта (mermaid mindmap) - вграден, за да е урокът в един файл -->
+    <script type="text/markdown" id="mindmap-src">
+```mermaid
+mindmap
+  root((Булев тип и логически изрази))
+    Тип bool
+      Две стойности – true и false
+      Заема 1 байт
+      В кода true, на екрана True
+      От низ – bool.Parse
+    Сравняване
+      == равно, != различно
+      > по-голямо, >= по-голямо или равно
+      < по-малко, <= по-малко или равно
+      char – по кода в Unicode
+      string – само == и !=
+      = е присвояване, не сравнение
+    Булева алгебра
+      ¬ отрицание – не
+      ∧ конюнкция – и
+      ∨ дизюнкция – или
+      → импликация – ако, то
+      Таблици за истинност – 1 и 0
+    Логически операции в C#
+      ! отрицание
+      && и
+      || или
+      ^ изключващо или
+      Съкратено изчисляване
+        && и || може да прескочат дясната страна
+        & и | винаги смятат и двете страни
+    Логически изрази
+      Приоритет
+        1 – отрицание
+        2 – аритметика
+        3 – сравнения
+        4 – &&
+        5 – ||
+      В интервал – x >= 1 && x <= 5
+      Извън интервал – x < 1 || x > 5
+    Закони на де Морган
+      Отрицание на „x и y“ – „не x или не y“
+      Отрицание на „x или y“ – „не x и не y“
+      Отрицание на > е <=
+    Условен оператор
+      if – когато условието е вярно
+      else – когато не е вярно
+      Условието е в кръгли скоби
+      Блок – къдрави скоби
+      Променлива от блока живее само в него
+      Проверка на входните данни
+      Свойство Checked е bool
+```
+    </script>
+
+    <script>
+        // Случаен фон на страницата от папка backgrounds/
+        (function () {
+            const backgrounds = [
+                '../../../backgrounds/IT.jpg',
+                '../../../backgrounds/Informatics.jpg',
+                '../../../backgrounds/Lessons.jpg',
+                '../../../backgrounds/Malta.jpg',
+                '../../../backgrounds/Modul1.jpg',
+                '../../../backgrounds/Modul2.jpg',
+                '../../../backgrounds/Modul2.png',
+                '../../../backgrounds/Modul3.jpg',
+                '../../../backgrounds/Modul4.jpg',
+                '../../../backgrounds/Other.jpg',
+                '../../../backgrounds/Start.jpg'
+            ];
+            const pick = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+            document.body.style.backgroundImage =
+                `linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.45)), url('${pick}')`;
+        })();
+
+        // Превключване между табовете
+        const mindmapInitialized = { mindmap: false };
+
+        function showTab(name) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('panel-' + name).classList.add('active');
+            document.querySelector(`.menu-btn[data-tab="${name}"]`).classList.add('active');
+
+            // markmap измерва размера при инициализация, затова панелът първо става
+            // видим (класът "active"), и чак тогава се рисува; веднъж не се пресъздава.
+            if (name === 'mindmap' && !mindmapInitialized.mindmap) {
+                mindmapInitialized.mindmap = true;
+                // markmap-embed.js чете .md чрез fetch() - подаваме вградения текст като data: URL
+                const mindmapSource = document.getElementById('mindmap-src').textContent;
+                renderMermaidMindmap('mindmap-svg', 'data:text/markdown;charset=utf-8,' + encodeURIComponent(mindmapSource));
+            }
+            window.dispatchEvent(new Event('resize'));
+        }
+    </script>
+    <script src="../../../libs/markmap-embed.js"></script>
+
+    <script>
+(function () {
+  "use strict";
+
+  /* ---------- helpers ---------- */
+  const $ = (id) => document.getElementById(id);
+  const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const KW = /^(int|double|char|bool|string|var|if|else|true|false|sizeof|new)$/;
+
+  function highlight(code) {
+    const re = /(\/\/[^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])')|(\d+(?:\.\d+)?)|([A-Za-z_]\w*)/g;
+    let out = "", last = 0, m;
+    while ((m = re.exec(code)) !== null) {
+      out += esc(code.slice(last, m.index));
+      if (m[1]) out += '<span class="c">' + esc(m[1]) + "</span>";
+      else if (m[2]) out += '<span class="s">' + esc(m[2]) + "</span>";
+      else if (m[3]) out += '<span class="n">' + esc(m[3]) + "</span>";
+      else out += KW.test(m[4]) ? '<span class="k">' + esc(m[4]) + "</span>" : esc(m[4]);
+      last = re.lastIndex;
+    }
+    return out + esc(code.slice(last));
+  }
+  // `код` в текста → <code>код</code> (с екраниране на <, >, &)
+  const md = (t) => t.replace(/`([^`]+)`/g, (_, c) => "<code>" + esc(c) + "</code>");
+  const TF = (v) => (v ? "True" : "False");
+
+  /* ---------- логически изрази по правилата на C# (pure) ---------- */
+  // Лексеми: числа, true/false, 'c', "низ", имена, операции. Приемат се и знаците от булевата алгебра ∧ ∨ ¬ →
+  const SYM = { "∧": "&&", "∨": "||", "¬": "!", "→": "→", "≤": "<=", "≥": ">=", "≠": "!=" };
+  function tokenize(src) {
+    const re = /\s+|(\d+\.\d+|\d+)|("(?:[^"\\])*")|('(?:[^'\\])')|([A-Za-zА-Яа-я_][A-Za-zА-Яа-я_0-9]*)|(&&|\|\||==|!=|<=|>=|->|[<>!&|^+\-*\/%()=∧∨¬→≤≥≠])|(.)/gu;
+    const out = []; let m;
+    while ((m = re.exec(src)) !== null) {
+      if (m[1]) out.push({ t: "num", s: m[1] });
+      else if (m[2]) out.push({ t: "str", s: m[2] });
+      else if (m[3]) out.push({ t: "chr", s: m[3] });
+      else if (m[4]) out.push({ t: "id", s: m[4] });
+      else if (m[5]) out.push({ t: "op", s: m[5] === "->" ? "→" : (SYM[m[5]] || m[5]) });
+      else if (m[6]) throw new Error("Непознат знак: " + m[6]);
+    }
+    return out;
+  }
+  const PREC = { "→": 0, "||": 1, "&&": 2, "|": 3, "^": 4, "&": 5, "==": 6, "!=": 6, "<": 7, ">": 7, "<=": 7, ">=": 7, "+": 8, "-": 8, "*": 9, "/": 9, "%": 9 };
+  const lit = (type, v) => ({ k: "lit", type, v });
+
+  function parse(src) {
+    const tk = tokenize(src); let i = 0;
+    if (!tk.length) throw new Error("Напиши израз.");
+    const isOp = (s) => tk[i] && tk[i].t === "op" && tk[i].s === s;
+    function bin(min) {
+      let l = unary();
+      while (tk[i]) {
+        if (isOp("=")) throw new Error("Един знак = е присвояване, а не сравнение. За проверка за равенство пиши ==.");
+        const o = tk[i].t === "op" ? tk[i].s : null;
+        if (o === null || !(o in PREC) || PREC[o] < min) break;
+        i++;
+        l = { k: "bin", op: o, l, r: bin(o === "→" ? 0 : PREC[o] + 1) };
+      }
+      return l;
+    }
+    function unary() {
+      const t = tk[i];
+      if (!t) throw new Error("Изразът е незавършен – липсва стойност накрая.");
+      if (isOp("!") || isOp("-")) { i++; return { k: "un", op: t.s, e: unary() }; }
+      if (isOp("(")) {
+        i++; const e = bin(0);
+        if (!isOp(")")) throw new Error("Липсва затваряща скоба ).");
+        i++; return { k: "par", e };
+      }
+      i++;
+      if (t.t === "num") {
+        if (t.s.indexOf(".") >= 0) return lit("double", Number(t.s));
+        if (Number(t.s) > 2147483647) throw new Error("Числото " + t.s + " не се побира в int.");
+        return lit("int", Number(t.s));
+      }
+      if (t.t === "str") return lit("string", t.s.slice(1, -1));
+      if (t.t === "chr") return lit("char", t.s.slice(1, -1));
+      if (t.t === "id") {
+        if (t.s === "true" || t.s === "false") return lit("bool", t.s === "true");
+        if (/^(true|false)$/i.test(t.s)) throw new Error("В кода се пише с малка буква: " + t.s.toLowerCase() + ". C# не познава " + t.s + ".");
+        return { k: "var", name: t.s };
+      }
+      throw new Error("Неочакван знак: " + t.s);
+    }
+    const e = bin(0);
+    if (tk[i]) throw new Error(tk[i].s === ")" ? "Има затваряща скоба без отваряща." : "Неочаквано: " + tk[i].s + ". Вероятно липсва операция.");
+    return e;
+  }
+
+  const isNum = (t) => t === "int" || t === "double" || t === "char";
+  // Проверка на типовете – това, което прави компилаторът
+  function typeOf(n, types) {
+    if (n.k === "lit") return n.type;
+    if (n.k === "par") return typeOf(n.e, types);
+    if (n.k === "var") {
+      if (!Object.prototype.hasOwnProperty.call(types, n.name)) throw new Error("Няма променлива с име " + n.name + ".");
+      return types[n.name];
+    }
+    const bad = (a, b) => {
+      let h = "";
+      if (a === "bool" && /[<>]/.test(n.op)) h = " Двойно сравнение като 1 <= x <= 5 не работи в C# – пиши x >= 1 && x <= 5.";
+      else if (a === "string" && b === "string" && /[<>]/.test(n.op)) h = " Низовете се сравняват само с == и !=.";
+      else if ((n.op === "&&" || n.op === "||") && (a !== "bool" || b !== "bool")) h = " От двете страни на " + n.op + " трябва да има bool, например x >= 1 && x <= 5.";
+      return new Error("Операцията " + n.op + " не може да се приложи към " + a + (b ? " и " + b : "") + "." + h);
+    };
+    if (n.k === "un") {
+      const t = typeOf(n.e, types);
+      if (n.op === "!") {
+        if (t !== "bool") throw new Error("Операцията ! работи само с bool, а тук стойността е " + t + ". Сложи сравнението в скоби: !(a > b).");
+        return "bool";
+      }
+      if (!isNum(t)) throw bad(t);
+      return t === "double" ? "double" : "int";
+    }
+    const a = typeOf(n.l, types), b = typeOf(n.r, types), o = n.op;
+    if (o === "→" || o === "&&" || o === "||") { if (a !== "bool" || b !== "bool") throw bad(a, b); return "bool"; }
+    if (o === "&" || o === "|" || o === "^") {
+      if (a === "bool" && b === "bool") return "bool";
+      const int = (t) => t === "int" || t === "char";
+      if (int(a) && int(b)) return "int";
+      throw bad(a, b);
+    }
+    if (o === "==" || o === "!=") { if ((isNum(a) && isNum(b)) || (a === b)) return "bool"; throw bad(a, b); }
+    if (/[<>]/.test(o)) { if (isNum(a) && isNum(b)) return "bool"; throw bad(a, b); }
+    if (!isNum(a) || !isNum(b)) throw bad(a, b);
+    if ((o === "/" || o === "%") && n.r.k === "lit" && n.r.type === "int" && n.r.v === 0 && a !== "double") throw new Error("Деление на константата 0 – компилаторът не го допуска (CS0020).");
+    return a === "double" || b === "double" ? "double" : "int";
+  }
+
+  function apply(op, l, r) {
+    const num = (x) => (x.type === "char" ? x.v.charCodeAt(0) : x.v);
+    const B = (v) => lit("bool", v);
+    const bools = l.type === "bool" && r.type === "bool";
+    switch (op) {
+      case "→": return B(!l.v || r.v);
+      case "&&": return B(l.v && r.v);
+      case "||": return B(l.v || r.v);
+      case "&": return bools ? B(l.v && r.v) : lit("int", num(l) & num(r));
+      case "|": return bools ? B(l.v || r.v) : lit("int", num(l) | num(r));
+      case "^": return bools ? B(l.v !== r.v) : lit("int", num(l) ^ num(r));
+    }
+    const a = isNum(l.type) ? num(l) : l.v, b = isNum(r.type) ? num(r) : r.v;
+    switch (op) {
+      case "==": return B(a === b);
+      case "!=": return B(a !== b);
+      case "<": return B(a < b);
+      case ">": return B(a > b);
+      case "<=": return B(a <= b);
+      case ">=": return B(a >= b);
+    }
+    const dbl = l.type === "double" || r.type === "double";
+    if (dbl) return lit("double", op === "+" ? a + b : op === "-" ? a - b : op === "*" ? a * b : op === "/" ? a / b : a % b);
+    if ((op === "/" || op === "%") && b === 0) { const e = new Error("DivideByZeroException"); e.runtime = true; throw e; }
+    return lit("int", op === "+" ? (a + b) | 0 : op === "-" ? (a - b) | 0 : op === "*" ? Math.imul(a, b) : op === "/" ? (a / b) | 0 : (a % b) | 0);
+  }
+
+  const showLit = (n) => n.type === "bool" ? String(n.v) : n.type === "string" ? '"' + n.v + '"' : n.type === "char" ? "'" + n.v + "'" : n.type === "double" && Number.isInteger(n.v) ? n.v + ".0" : String(n.v);
+  // mark – възелът, който ще се пресмята на тази стъпка (огражда се със знаците \u0001 и \u0002)
+  function show(n, mark) {
+    let s;
+    if (n.k === "lit") s = showLit(n);
+    else if (n.k === "var") s = n.name;
+    else if (n.k === "par") s = "(" + show(n.e, mark) + ")";
+    else if (n.k === "un") s = n.op + show(n.e, mark);
+    else s = show(n.l, mark) + " " + n.op + " " + show(n.r, mark);
+    return n === mark ? "\u0001" + s + "\u0002" : s;
+  }
+  function subst(n, env) {
+    if (n.k === "var") return env[n.name];
+    if (n.k === "par") return { k: "par", e: subst(n.e, env) };
+    if (n.k === "un") return { k: "un", op: n.op, e: subst(n.e, env) };
+    if (n.k === "bin") return { k: "bin", op: n.op, l: subst(n.l, env), r: subst(n.r, env) };
+    return n;
+  }
+  const unwrap = (n) => (n.k === "par" && n.e.k === "lit" ? n.e : n);
+  // Следващата операция, която C# ще изпълни: отляво надясно, със съкратено изчисляване при && и ||
+  function next(n) {
+    if (n.k === "lit") return null;
+    if (n.k === "par") return next(n.e);
+    if (n.k === "un") return next(n.e) || { node: n, res: () => n.op === "!" ? lit("bool", !n.e.v) : lit(n.e.type === "double" ? "double" : "int", -(n.e.type === "char" ? n.e.v.charCodeAt(0) : n.e.v)) };
+    const l = next(n.l); if (l) return l;
+    if ((n.op === "&&" && n.l.v === false) || (n.op === "||" && n.l.v === true)) return { node: n, res: () => lit("bool", n.l.v), skip: n.r.k === "lit" ? null : show(n.r), short: true };
+    const r = next(n.r); if (r) return r;
+    return { node: n, res: () => apply(n.op, n.l, n.r) };
+  }
+  function replace(n, a, b) {
+    if (n === a) return b;
+    if (n.k === "par") return unwrap({ k: "par", e: replace(n.e, a, b) });
+    if (n.k === "un") return { k: "un", op: n.op, e: replace(n.e, a, b) };
+    if (n.k === "bin") return { k: "bin", op: n.op, l: replace(n.l, a, b), r: replace(n.r, a, b) };
+    return n;
+  }
+  function strip(n) { // маха скобите около готови стойности
+    if (n.k === "par") return unwrap({ k: "par", e: strip(n.e) });
+    if (n.k === "un") return { k: "un", op: n.op, e: strip(n.e) };
+    if (n.k === "bin") return { k: "bin", op: n.op, l: strip(n.l), r: strip(n.r) };
+    return n;
+  }
+  // Пълно пресмятане със стъпки: { type, steps: [{expr, note}], value } или { error } при изключение
+  function evaluate(src, env) {
+    const types = {}; Object.keys(env).forEach((k) => { types[k] = env[k].type; });
+    const ast = parse(src), type = typeOf(ast, types);
+    let cur = strip(subst(ast, env));
+    const steps = [];
+    for (let guard = 0; guard < 300; guard++) {
+      const s = next(cur);
+      if (!s) return { type, steps, value: cur };
+      const expr = show(cur, s.node);
+      let v;
+      try { v = s.res(); } catch (e) {
+        if (!e.runtime) throw e;
+        steps.push({ expr, note: "деление на 0" });
+        return { type, steps, error: e.message };
+      }
+      steps.push({ expr, note: s.short ? (s.skip ? "дясната страна не се изчислява" : "лявата страна е достатъчна") : "", res: showLit(v) });
+      cur = replace(cur, s.node, v);
+    }
+    throw new Error("Изразът е твърде дълъг.");
+  }
+
+  // Булева алгебра: променливи, таблица за истинност
+  function varsOf(n, set) {
+    set = set || new Set();
+    if (n.k === "var") set.add(n.name);
+    else if (n.k === "par" || n.k === "un") varsOf(n.e, set);
+    else if (n.k === "bin") { varsOf(n.l, set); varsOf(n.r, set); }
+    return set;
+  }
+  function boolVal(n, env) {
+    if (n.k === "lit") return n.v;
+    if (n.k === "var") return env[n.name];
+    if (n.k === "par") return boolVal(n.e, env);
+    if (n.k === "un") return !boolVal(n.e, env);
+    return apply(n.op === "==" || n.op === "!=" ? n.op : n.op, lit("bool", boolVal(n.l, env)), lit("bool", boolVal(n.r, env))).v;
+  }
+  function boolRows(vars) {
+    const rows = [];
+    for (let i = 0; i < 1 << vars.length; i++) {
+      const env = {}; vars.forEach((v, j) => { env[v] = !!((i >> (vars.length - 1 - j)) & 1); });
+      rows.push(env);
+    }
+    return rows;
+  }
+  function parseBool(src) {
+    const ast = parse(src), vars = Array.from(varsOf(ast)).sort();
+    if (vars.length > 4) throw new Error("Най-много 4 променливи – иначе таблицата става твърде голяма.");
+    const types = {}; vars.forEach((v) => { types[v] = "bool"; });
+    if (typeOf(ast, types) !== "bool") throw new Error("Резултатът трябва да е bool.");
+    return { ast, vars };
+  }
+  function subExprs(n, out) {
+    out = out || [];
+    const add = (x) => { const s = show(x); if (!out.some((o) => o.s === s)) out.push({ s, n: x }); };
+    if (n.k === "par") subExprs(n.e, out);
+    else if (n.k === "un") { subExprs(n.e, out); add(n); }
+    else if (n.k === "bin") { subExprs(n.l, out); subExprs(n.r, out); add(n); }
+    return out;
+  }
+  /* ---------- край на логиката ---------- */
+  // HTML таблица за истинност; cols – [{s: надпис, n: израз}], hot – индекс на открояваната колона
+  function truthTable(vars, cols, hot) {
+    return '<div class="table-scroll"><table class="tt"><thead><tr>' +
+      vars.map((v) => '<th class="v">' + esc(v) + "</th>").join("") +
+      cols.map((c, i) => "<th" + (hot === i ? ' class="hot"' : "") + ">" + esc(c.s) + "</th>").join("") + "</tr></thead><tbody>" +
+      boolRows(vars).map((env) => "<tr>" + vars.map((v) => '<td class="v">' + (env[v] ? 1 : 0) + "</td>").join("") +
+        cols.map((c, i) => { const r = boolVal(c.n, env); return '<td class="' + (r ? "t" : "f") + (hot === i ? " hot" : "") + '">' + (r ? 1 : 0) + "</td>"; }).join("") + "</tr>").join("") +
+      "</tbody></table></div>";
+  }
+  function tt(src, labels) {
+    const list = src.map((s) => parse(s));
+    const vars = Array.from(list.reduce((set, a) => varsOf(a, set), new Set())).sort();
+    return truthTable(vars, list.map((n, i) => ({ s: labels ? labels[i] : show(n), n })));
+  }
+
+  /* ---------- подтеми на урока ---------- */
+  const BR = [
+    { t: "Типът bool", sub: "само две стойности: true и false", col: "--b1",
+      pts: ["За да <b>вземе решение</b> накъде да продължи, програмата проверява <b>логическо условие</b> – израз, който е или верен, или неверен.",
+        "Типът `bool` пази точно такава стойност: `true` (вярно) или `false` (невярно). Други стойности няма.",
+        "Декларира се като всеки друг тип: `bool b;` или няколко наведнъж: `bool check, flag1, flag2;`",
+        "В кода пишем с <b>малка</b> буква (`true`), а на екрана се появява с <b>главна</b> (`True`). Ако напишеш `True` в кода, компилаторът дава грешка.",
+        "В паметта `bool` заема <b>1 байт</b>, макар че за две стойности би стигнал и 1 бит.",
+        "Низ се превръща в `bool` с `bool.Parse`. Главните и малките букви нямат значение: `bool.Parse(\"TRUE\")` е `true`."],
+      code: String.raw`bool flag1 = true, flag2 = false;
+Console.WriteLine(flag1 + " " + flag2);   // True False
+Console.WriteLine(sizeof(bool));          // 1
+
+bool parsed = bool.Parse("TRUE");
+Console.WriteLine(parsed);                // True`,
+      note: "Добрите имена на булеви променливи звучат като въпрос с отговор „да“ или „не“: `isOpen`, `canVote`, `hasTicket`.",
+      lab: { op: "eval", src: "p && !q" } },
+
+    { t: "Сравняване", sub: "==  !=  >  >=  <  <=", col: "--b2",
+      pts: ["Най-простият начин да получим `bool` е да <b>сравним</b> две стойности.",
+        "Двете страни могат да бъдат и изрази: `a + b >= c`. Първо се пресмята сборът, после се сравнява.",
+        "Резултатът може да се запази в променлива: `bool flag = a > b;`",
+        "<b>Внимание:</b> `=` <b>присвоява</b> стойност, а `==` <b>сравнява</b>. `if (a = 5)` е грешка при компилация."],
+      extra: () => '<div class="table-scroll"><table class="rtable"><thead><tr><th>Операция</th><th>Значение</th><th>В математиката</th><th>Пример при a = 12, b = 6</th></tr></thead><tbody>' +
+        [["==", "равно на", "=", "a == 2 * b", true], ["!=", "различно от", "≠", "a != b", true], [">", "по-голямо", ">", "a > b", true], [">=", "по-голямо или равно", "≥", "a + b >= 20", false], ["<", "по-малко", "<", "a < a", false], ["<=", "по-малко или равно", "≤", "a <= 12", true]]
+          .map((r) => "<tr><td>" + esc(r[0]) + "</td><td>" + r[1] + "</td><td>" + esc(r[2]) + "</td><td><code>" + esc(r[3]) + '</code> → <b class="' + (r[4] ? "yes" : "no") + '">' + TF(r[4]) + "</b></td></tr>").join("") + "</tbody></table></div>",
+      code: String.raw`int a = 12, b = 6, c = 20;
+bool flag;
+flag = a > b;                    // 12 > 6
+Console.WriteLine(flag);         // True
+flag = (a + b) >= c;             // 18 >= 20
+Console.WriteLine(flag);         // False
+Console.WriteLine(a == 2 * b);   // True`,
+      note: "В Excel „равно“ се пише `=`, а „различно“ – `<>`. В C# те са `==` и `!=`. Останалите четири знака са същите.",
+      lab: { op: "eval", src: "(a + b) >= c", a: 12, b: 6, c: 20 } },
+
+    { t: "Символи и низове", sub: "char се сравнява като число, string – само с == и !=", col: "--b7",
+      pts: ["Символите (`char`) се сравняват по <b>кодовете</b> си в Unicode: `'A' < 'a'` е `true`, защото 65 < 97.".replace("65 < 97", "65 &lt; 97"),
+        "Това е удобно за проверки като „цифра ли е символът“: `ch >= '0' && ch <= '9'`.",
+        "Низовете (`string`) могат да участват само в `==` и `!=`. Главните и малките букви са различни символи.",
+        "`\"a\" < \"b\"` е грешка при компилация. За азбучен ред се ползва методът `string.Compare`: резултат под 0 означава, че първият низ е по-напред.",
+        "Число и низ не се сравняват: `5 == \"5\"` също е грешка при компилация."],
+      code: String.raw`Console.WriteLine('A' < 'a');                // True  (65 < 97)
+char ch = '7';
+Console.WriteLine(ch >= '0' && ch <= '9');   // True – цифра е
+
+Console.WriteLine("One" == "One");           // True
+Console.WriteLine("One" == "one");           // False
+Console.WriteLine("red" != "blue");          // True
+
+int order = string.Compare("ананас", "банан");
+Console.WriteLine(order < 0);                // True – „ананас“ е по-напред`,
+      lab: { op: "eval", src: "'A' < 'a' && \"One\" != \"one\"" } },
+
+    { t: "Булева алгебра", sub: "¬ ∧ ∨ → и таблици за истинност", col: "--b6",
+      pts: ["<b>Булевата алгебра</b> е дял от математиката, в който се смята с две стойности: <b>1</b> (вярно) и <b>0</b> (невярно).",
+        "<b>Отрицание</b> ¬a („не“) – обръща стойността.",
+        "<b>Конюнкция</b> a ∧ b („и“) – вярна е само когато <b>и двете</b> са верни.",
+        "<b>Дизюнкция</b> a ∨ b („или“) – невярна е само когато <b>и двете</b> са неверни.",
+        "<b>Импликация</b> a → b („ако a, то b“) – невярна е само когато a е вярно, а b не е.",
+        "<b>Приоритет:</b> първо отрицанието, после конюнкцията, после дизюнкцията."],
+      extra: () => '<div class="tt-grid">' +
+        "<figure>" + tt(["!a"], ["¬a"]) + "<figcaption>Отрицание</figcaption></figure>" +
+        "<figure>" + tt(["a && b"], ["a ∧ b"]) + "<figcaption>Конюнкция</figcaption></figure>" +
+        "<figure>" + tt(["a || b"], ["a ∨ b"]) + "<figcaption>Дизюнкция</figcaption></figure>" +
+        "<figure>" + tt(["a → b"], ["a → b"]) + "<figcaption>Импликация</figcaption></figure></div>",
+      code: String.raw`// Обещание: „Ако вали, взимам чадър.“
+bool raining = true, umbrella = false;
+
+// В C# няма знак за импликация: a → b се пише !a || b
+bool promiseKept = !raining || umbrella;
+Console.WriteLine(promiseKept);   // False – вали, а няма чадър`,
+      note: "Защо при невярно a импликацията е вярна? Ако не вали, обещанието „Ако вали, взимам чадър“ не е нарушено – със или без чадър.",
+      lab: { op: "table", src: "a → b" } },
+
+    { t: "Операции && || !", sub: "„и“, „или“, „не“ в C#", col: "--b5",
+      pts: ["`&&` („и“) – `true` само ако <b>и двете</b> страни са `true`.",
+        "`||` („или“) – `true`, ако <b>поне едната</b> страна е `true`.",
+        "`!` („не“) – прави `false` от `true` и обратно. Има само един операнд.",
+        "Операндите са винаги булеви. `5 && 3` е грешка в C#."],
+      extra: () => '<div class="live" id="live"><p class="lbl">Пробвай: щракни върху x и y</p><div class="live-in"><button type="button" class="sw" data-v="x"></button><button type="button" class="sw" data-v="y"></button></div><div class="live-out" id="liveOut" aria-live="polite"></div></div>',
+      init: initLive,
+      code: String.raw`bool hasTicket = true, isAdult = false;
+Console.WriteLine(hasTicket && isAdult);   // False – трябват и двете
+Console.WriteLine(hasTicket || isAdult);   // True  – стига едното
+Console.WriteLine(!isAdult);               // True
+
+int a = 7;
+Console.WriteLine(a >= 0 && a <= 10);      // True  – в интервала е
+Console.WriteLine(a < 0 || a > 10);        // False – не е извън него`,
+      lab: { op: "table", src: "x && y" } },
+
+    { t: "& | ^ и съкратено изчисляване", sub: "кога дясната страна изобщо не се смята", col: "--b4",
+      pts: ["При `&&` и `||` изчисляването е <b>съкратено</b>: ако лявата страна вече решава отговора, дясната <b>не се изчислява</b>.",
+        "`false && …` е винаги `false`, а `true || …` е винаги `true`.",
+        "`&` и `|` дават същия резултат, но <b>винаги</b> изчисляват и двете страни.",
+        "`^` е <b>изключващо или</b> (XOR): `true`, когато точно <b>едната</b> страна е `true`. За `bool` е същото като `!=`.",
+        "Съкратеното изчисляване пази от грешки: `a != 0 && 10 / a > 2` е безопасно, а с `&` програмата спира при a = 0."],
+      extra: () => tt(["x & y", "x | y", "x ^ y"]),
+      code: String.raw`int a = 0;
+Console.WriteLine(a != 0 && 10 / a > 2);   // False – делението се прескача
+
+Console.WriteLine(true ^ true);            // False
+Console.WriteLine(true ^ false);           // True
+Console.WriteLine(false ^ false);          // False
+
+Console.WriteLine(a != 0 & 10 / a > 2);    // DivideByZeroException`,
+      lab: { op: "eval", src: "a != 0 && 10 / a > 2", a: 0 } },
+
+    { t: "Логически изрази", sub: "приоритет и интервали", col: "--b3",
+      pts: ["<b>Логически израз</b> е израз, в който участват булеви стойности (например от сравнения) и логически операции. Резултатът му е `bool`.",
+        "Сравненията имат <b>по-висок</b> приоритет от `&&` и `||`, затова `a >= 0 && a <= 10` не се нуждае от скоби.",
+        "`&&` се изпълнява <b>преди</b> `||`: `true || false && false` е `true`.",
+        "„x е от 1 до 5“ се записва с <b>две</b> сравнения: `x >= 1 && x <= 5`. Записът `1 <= x <= 5` от математиката не работи в C#.",
+        "Когато се колебаеш, сложи скоби. Те не пречат и правят кода по-ясен."],
+      extra: () => '<div class="table-scroll"><table class="rtable"><thead><tr><th>Ред</th><th>Операции</th><th>Какво правят</th></tr></thead><tbody>' +
+        [["!   -x", "отрицание, знак минус"], ["*   /   %", "умножение, деление, остатък"], ["+   -", "събиране, изваждане"], ["<   >   <=   >=", "сравнения"], ["==   !=", "равно, различно"], ["&   ^   |", "пълно „и“, изключващо „или“, пълно „или“ – в този ред"], ["&&", "„и“"], ["||", "„или“"]]
+          .map((r, i) => "<tr><td>" + (i + 1) + '</td><td><code class="pre">' + esc(r[0]) + "</code></td><td>" + r[1] + "</td></tr>").join("") + "</tbody></table></div>",
+      code: String.raw`int a = 7;
+bool inside  = a >= 0 && a <= 10;       // в интервала [0; 10]
+bool same    = !(a < 0 || a > 10);      // същото, казано с отрицание
+bool outside = a < 0 || a > 10;         // извън интервала
+Console.WriteLine(inside + " " + same + " " + outside);   // True True False
+
+Console.WriteLine(true || false && false);     // True
+Console.WriteLine((true || false) && false);   // False`,
+      lab: { op: "axis", src: "x >= 1 && x <= 5" } },
+
+    { t: "Закони на де Морган", sub: "как се отрича сложно условие", col: "--b1",
+      pts: ["<b>Август де Морган</b> (1806 – 1871) е английски математик, работил в областта на логиката.",
+        "<b>Първи закон:</b> ¬(x ∧ y) = ¬x ∨ ¬y. В C# `!(x && y)` е същото като `!x || !y`.",
+        "<b>Втори закон:</b> ¬(x ∨ y) = ¬x ∧ ¬y. В C# `!(x || y)` е същото като `!x && !y`.",
+        "<b>Правило:</b> махаме скобите, отричаме всяка част и <b>сменяме</b> `&&` с `||` и обратно.",
+        "Сравненията също се обръщат: `!(a > b)` е `a <= b`, `!(a >= b)` е `a < b`, `!(a == b)` е `a != b`."],
+      extra: () => tt(["!(x && y)", "!x || !y", "!(x || y)", "!x && !y"]),
+      code: String.raw`int a = 15;
+// „Не е вярно, че a е от 0 до 10“
+Console.WriteLine(!(a >= 0 && a <= 10));   // True
+// след закона на де Морган:
+Console.WriteLine(a < 0 || a > 10);        // True
+
+// Честа грешка – && не е сменено с ||:
+Console.WriteLine(a < 0 && a > 10);        // False – винаги! Няма такова число`,
+      lab: { op: "equiv", src: "!(x && y)", src2: "!x || !y" } },
+
+    { t: "Проверка с if-else", sub: "ако … иначе …", col: "--b5",
+      pts: ["<b>Условният оператор</b> `if` изпълнява код само когато условието е `true`.",
+        "Частта `else` („иначе“) се изпълнява, когато условието е `false`. Тя <b>може да липсва</b>.",
+        "Условието винаги е в <b>кръгли скоби</b>: `if (a > 15)`, `if (c < 10 || a > b)`.",
+        "Изпълнява се <b>точно един</b> от двата блока, никога и двата.",
+        "След `if (…)` <b>няма</b> точка и запетая."],
+      extra: () => '<div class="flow"><svg viewBox="0 0 520 210" role="img" aria-label="Блок-схема: при true се изпълнява блокът след if, при false – блокът след else, после програмата продължава"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#55627A"/></marker></defs><g fill="none" stroke="#55627A" stroke-width="2"><path d="M260 2V20" marker-end="url(#ar)"/><path d="M180 60H95V96" marker-end="url(#ar)"/><path d="M340 60H425V96" marker-end="url(#ar)"/><path d="M95 140V182H196" marker-end="url(#ar)"/><path d="M425 140V182H324" marker-end="url(#ar)"/></g><path d="M260 22L340 60L260 98L180 60Z" fill="#EFE9F8" stroke="#764ba2" stroke-width="2"/><rect x="15" y="98" width="160" height="42" rx="8" fill="#D6EFEB" stroke="#1D8073" stroke-width="2"/><rect x="345" y="98" width="160" height="42" rx="8" fill="#F8DDE0" stroke="#C23B4B" stroke-width="2"/><rect x="198" y="163" width="124" height="38" rx="19" fill="#E9EEF5" stroke="#55627A" stroke-width="2"/><g font-size="14" font-weight="600" text-anchor="middle" fill="#1B2230"><text x="260" y="65">условие?</text><text x="95" y="124">блокът след if</text><text x="425" y="124">блокът след else</text><text x="260" y="187">продължава</text><text x="137" y="52" fill="#1D8073">true</text><text x="383" y="52" fill="#C23B4B">false</text></g></svg></div>',
+      code: String.raw`double grade = double.Parse(Console.ReadLine());
+if (grade >= 5.50)
+{
+    Console.WriteLine("Excellent!");
+}
+else
+{
+    Console.WriteLine("Not excellent.");
+}`,
+      lab: { op: "if", prog: "grade" } },
+
+    { t: "Скоби { } и обхват", sub: "блок от команди и живот на променлива", col: "--b7",
+      pts: ["Къдравите скоби `{ }` събират няколко команди в <b>блок</b>.",
+        "Без скоби към `if` (или `else`) принадлежи <b>само следващата</b> команда. Отстъпът в кода не променя това.",
+        "Затова пиши скобите винаги, дори за една команда.",
+        "<b>Обхват</b> (живот) на променлива: тя съществува само в блока, в който е декларирана.",
+        "Ако ти трябва след `if`, декларирай я <b>преди</b> него."],
+      code: String.raw`string color = "red";
+if (color == "red")
+    Console.WriteLine("tomato");
+else
+    Console.WriteLine("banana");
+Console.WriteLine("bye");        // извън if-else – изпълнява се винаги
+
+int account = 100, day = 12;
+if (day >= 10)
+{
+    int salary = 900;            // живее само между { и }
+    account = account + salary;
+}
+Console.WriteLine(account);      // 1000
+// Console.WriteLine(salary);    // грешка: salary не съществува тук`,
+      lab: { op: "if", prog: "color" } },
+
+    { t: "Проверка на входа", sub: "програма, която не се доверява сляпо на данните", col: "--b2",
+      pts: ["Добрата програма проверява <b>входните данни</b> и смята само ако са коректни. Иначе извежда съобщение.",
+        "Пример: страната на квадрат трябва да е положителна. <b>Ако</b> a е по-голямо от 0, намираме периметъра и лицето, <b>иначе</b> съобщаваме за грешен вход.",
+        "В приложенията с прозорци `RadioButton` и `CheckBox` имат свойство `Checked` от тип `bool`. То може да стои направо в условието: `if (radioButton1.Checked)`.",
+        "От група радиобутони е избран <b>само един</b>, а от кутиите за отметка може да са избрани няколко или нито една.",
+        "Не е нужно да пишеш `== true`: `if (isOpen)` е достатъчно, а обратното е `if (!isOpen)`."],
+      code: String.raw`int a = int.Parse(Console.ReadLine());
+if (a > 0)
+{
+    Console.WriteLine("Периметърът е " + 4 * a);
+    Console.WriteLine("Лицето е " + a * a);
+}
+else
+{
+    Console.WriteLine("Грешно въведена страна!");
+}`,
+      lab: { op: "if", prog: "square" } }
+  ];
+
+  /* ---------- навигация по подтеми (хапчета) ---------- */
+  const pillsNav = $("lessonPills");
+  const pills = BR.map((b, k) => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "pill"; btn.title = b.sub;
+    btn.style.setProperty("--pc", "var(" + b.col + ")");
+    btn.setAttribute("aria-pressed", "false");
+    btn.innerHTML = '<span class="dot"></span>' + esc(b.t);
+    btn.addEventListener("click", () => select(k));
+    pillsNav.appendChild(btn);
+    return btn;
+  });
+  let current = 0;
+  function setActive(k) {
+    current = k;
+    pills.forEach((p, j) => { p.classList.toggle("active", j === k); p.setAttribute("aria-pressed", String(j === k)); });
+    $("secPrev").disabled = k === 0;
+    $("secNext").disabled = k === BR.length - 1;
+    $("secPos").textContent = (k + 1) + " / " + BR.length;
+  }
+  function step(d) { select(current + d); pillsNav.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+  $("secPrev").addEventListener("click", () => step(-1));
+  $("secNext").addEventListener("click", () => step(1));
+
+  function select(k) {
+    const b = BR[k];
+    setActive(k);
+    $("detail").innerHTML =
+      '<span class="chip" style="background:var(' + b.col + ')">' + (k + 1) + " от " + BR.length + "</span>" +
+      "<h3>" + esc(b.t) + "</h3>" + '<p class="detail-sub">' + esc(b.sub) + "</p>" +
+      "<ul>" + b.pts.map((p) => "<li>" + md(p) + "</li>").join("") + "</ul>" +
+      (b.extra ? b.extra() : "") +
+      '<pre class="code">' + highlight(b.code) + "</pre>" +
+      (b.note ? '<p class="note">' + md(b.note) + "</p>" : "") +
+      '<button class="btn" type="button" id="tryBranch"><i class="fas fa-flask"></i> Пробвай в лабораторията</button>';
+    if (b.init) b.init();
+    $("tryBranch").addEventListener("click", () => loadLab(b.lab));
+  }
+
+  // малка демонстрация в „Операции && || !“
+  function initLive() {
+    const v = { x: true, y: false };
+    const draw = () => {
+      $("live").querySelectorAll(".sw").forEach((b) => { const on = v[b.dataset.v]; b.textContent = b.dataset.v + " = " + on; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+      $("liveOut").innerHTML = [["x && y", v.x && v.y], ["x || y", v.x || v.y], ["!x", !v.x], ["!y", !v.y]].map((r) => '<span class="res ' + (r[1] ? "t" : "f") + '"><code>' + esc(r[0]) + "</code> " + TF(r[1]) + "</span>").join("");
+    };
+    $("live").querySelectorAll(".sw").forEach((b) => b.addEventListener("click", () => { v[b.dataset.v] = !v[b.dataset.v]; draw(); }));
+    draw();
+  }
+
+  /* ---------- лаборатория ---------- */
+  const OPS = [
+    { id: "eval", label: "Стъпка по стъпка", hint: "Напиши израз с числата a, b, c, x и булевите p и q. Ще видиш в какъв ред го пресмята C#. В жълто е операцията, която се изпълнява на тази стъпка." },
+    { id: "table", label: "Таблица за истинност", hint: "Всички имена в израза са булеви променливи (най-много 4). Освен && || ! можеш да пишеш и ∧ ∨ ¬ →. 1 е true, 0 е false." },
+    { id: "equiv", label: "Еднакви ли са?", hint: "Сравни два израза за всички възможни стойности. Провери законите на де Морган, а после намери грешката в последния пример." },
+    { id: "axis", label: "Числова ос", hint: "Напиши условие за цялото число x. Оцветяват се числата от −10 до 10, за които то е вярно. Щракни върху число, за да видиш проверката." },
+    { id: "if", label: "if-else на живо", hint: "Промени входа и виж кои редове изпълнява програмата. Бледите редове се прескачат." }
+  ];
+  const st = { op: "eval", a: 3, b: 2, c: 4, x: 7, p: true, q: false, prog: "grade", sel: 3 };
+  const SRC = { eval: "a >= 0 && a <= 10", table: "a && b || !c", equiv: "!(x && y)", axis: "x >= 1 && x <= 5" };
+  let src2 = "!x || !y";
+
+  const PRE = {
+    eval: ["a < b && 3 < 0", "a < b || 3 < 0", "!((a - b) > c)", "a >= 0 && a <= 10", "a != 0 && 10 / a > 2", "a != 0 & 10 / a > 2", "true || false && false", "(true || false) && false", "p ^ q", "x % 2 == 0", "'A' < 'a'", "\"red\" == \"Red\"", "1 <= x <= 5"],
+    table: ["!a", "a && b", "a || b", "a ^ b", "a → b", "¬a ∨ b", "a && b || !c", "(a || b) && c", "a || !a", "a && !a"],
+    equiv: ["!(x && y)  ?  !x || !y", "!(x || y)  ?  !x && !y", "x → y  ?  !x || y", "!!x  ?  x", "x ^ y  ?  x != y", "x && (y || z)  ?  x && y || x && z", "!(x && y)  ?  !x && !y"],
+    axis: ["x >= 1 && x <= 5", "!(x >= 1) && !(x <= 5)", "!(x >= 1) && !(x >= 5)", "x >= 1 && x <= -5", "x < 0 || x > 5", "!(x < 0 || x > 5)", "x % 2 == 0", "x != 0"]
+  };
+
+  const readInt = (s) => { const t = String(s).trim(); return /^[+-]?\d+$/.test(t) && Math.abs(Number(t)) <= 2147483647 ? Number(t) : null; };
+  const readDouble = (s) => { const t = String(s).trim().replace(",", "."); return /^[+-]?\d+(\.\d+)?$/.test(t) ? Number(t) : null; };
+  // Програми за „if-else на живо“. run връща { hit: изпълнени редове, out: конзола, cond: проверката, val, tip } или { err, hit }
+  const PROGS = {
+    grade: { name: "Отлична оценка", inputs: [["grade", "Оценка", "5.75"]], pre: ["6", "5.50", "5.49", "3"],
+      code: ["double grade = double.Parse(Console.ReadLine());", "if (grade >= 5.50)", "{", "    Console.WriteLine(\"Excellent!\");", "}", "else", "{", "    Console.WriteLine(\"Not excellent.\");", "}"],
+      run(v) {
+        const g = readDouble(v.grade); if (g === null) return { err: 1, hit: [0] };
+        const c = g >= 5.5;
+        return { hit: c ? [0, 1, 2, 3, 4] : [0, 1, 5, 6, 7, 8], out: [c ? "Excellent!" : "Not excellent."], cond: g + " >= 5.50", val: c };
+      } },
+    even: { name: "Четно или нечетно", inputs: [["num", "Цяло число", "42"]], pre: ["7", "0", "-3", "-8"],
+      code: ["int num = int.Parse(Console.ReadLine());", "if (num % 2 == 0)", "{", "    Console.WriteLine(\"even\");", "}", "else", "{", "    Console.WriteLine(\"odd\");", "}"],
+      run(v) {
+        const n = readInt(v.num); if (n === null) return { err: 1, hit: [0] };
+        const r = (n % 2) | 0, c = r === 0;
+        return { hit: c ? [0, 1, 2, 3, 4] : [0, 1, 5, 6, 7, 8], out: [c ? "even" : "odd"], cond: n + " % 2 == 0, тоест " + r + " == 0", val: c, tip: r < 0 ? "Остатъкът на отрицателно нечетно число е -1, а не 1. Затова num % 2 == 1 не е сигурна проверка за нечетност." : "" };
+      } },
+    bigger: { name: "По-голямото число", inputs: [["num1", "Първо число", "8"], ["num2", "Второ число", "15"]], pre: [],
+      code: ["int num1 = int.Parse(Console.ReadLine());", "int num2 = int.Parse(Console.ReadLine());", "if (num1 > num2)", "{", "    Console.WriteLine(\"Greater number: \" + num1);", "}", "else", "{", "    Console.WriteLine(\"Greater number: \" + num2);", "}"],
+      run(v) {
+        const a = readInt(v.num1), b = readInt(v.num2);
+        if (a === null) return { err: 1, hit: [0] };
+        if (b === null) return { err: 1, hit: [0, 1] };
+        const c = a > b;
+        return { hit: c ? [0, 1, 2, 3, 4, 5] : [0, 1, 2, 6, 7, 8, 9], out: ["Greater number: " + (c ? a : b)], cond: a + " > " + b, val: c, tip: a === b ? "Числата са равни, а програмата пак печата Greater number. Как би проверил и този случай?" : "" };
+      } },
+    square: { name: "Квадрат с проверка", inputs: [["a", "Страна a", "5"]], pre: ["1", "0", "-4"],
+      code: ["int a = int.Parse(Console.ReadLine());", "if (a > 0)", "{", "    Console.WriteLine(\"Периметърът е \" + 4 * a);", "    Console.WriteLine(\"Лицето е \" + a * a);", "}", "else", "{", "    Console.WriteLine(\"Грешно въведена страна!\");", "}"],
+      run(v) {
+        const a = readInt(v.a); if (a === null) return { err: 1, hit: [0] };
+        const c = a > 0;
+        return { hit: c ? [0, 1, 2, 3, 4, 5] : [0, 1, 6, 7, 8, 9], out: c ? ["Периметърът е " + Math.imul(4, a), "Лицето е " + Math.imul(a, a)] : ["Грешно въведена страна!"], cond: a + " > 0", val: c, tip: a > 46340 ? "Внимание: a * a не се побира в int и се получава препълване." : "" };
+      } },
+    color: { name: "Без скоби { }", inputs: [["color", "Цвят", "red"]], pre: ["red", "yellow", "Red"],
+      code: ["string color = Console.ReadLine();", "if (color == \"red\")", "    Console.WriteLine(\"tomato\");", "else", "    Console.WriteLine(\"banana\");", "Console.WriteLine(\"bye\");"],
+      run(v) {
+        const c = v.color === "red";
+        return { hit: c ? [0, 1, 2, 5] : [0, 1, 3, 4, 5], out: [c ? "tomato" : "banana", "bye"], cond: "\"" + v.color + "\" == \"red\"", val: c, tip: "Редът с bye не е част от else, затова се изпълнява винаги." + (/^red$/i.test(v.color.trim()) && !c ? " Главните букви и интервалите имат значение при сравняване на низове." : "") };
+      } }
+  };
+  const inp = {};
+  Object.keys(PROGS).forEach((k) => { inp[k] = {}; PROGS[k].inputs.forEach((i) => { inp[k][i[0]] = i[2]; }); });
+
+  const opsEl = $("ops");
+  OPS.forEach((o) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = o.label; b.dataset.op = o.id;
+    b.addEventListener("click", () => { st.op = o.id; buildParams(); run(); });
+    opsEl.appendChild(b);
+  });
+  const field = (id, label, val, type, wide) => '<div class="field' + (wide ? " wide" : "") + '"><label for="' + id + '">' + esc(label) + '</label><input type="' + (type || "text") + '" id="' + id + '" value="' + esc(val) + '" autocomplete="off" spellcheck="false"></div>';
+  const presets = (list) => list.length ? '<div class="field wide"><p class="lbl">Бързи примери</p><div class="ops small" id="presets">' + list.map((v, i) => '<button type="button" data-i="' + i + '">' + esc(v) + "</button>").join("") + "</div></div>" : "";
+
+  function buildParams() {
+    opsEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.op === st.op ? "true" : "false"));
+    const op = OPS.find((o) => o.id === st.op);
+    $("opTitle").textContent = op.label;
+    $("opHint").textContent = op.hint;
+    let h = "", list = PRE[st.op];
+    if (st.op === "if") {
+      const P = PROGS[st.prog]; list = P.pre;
+      h = '<div class="field wide"><label for="fProg">Програма</label><select id="fProg">' + Object.keys(PROGS).map((k) => '<option value="' + k + '"' + (k === st.prog ? " selected" : "") + ">" + PROGS[k].name + "</option>").join("") + "</select></div>" +
+        P.inputs.map((i) => field("in_" + i[0], i[1], inp[st.prog][i[0]])).join("");
+    } else {
+      h = field("fSrc", st.op === "equiv" ? "Първи израз" : "Израз", SRC[st.op], "text", true);
+      if (st.op === "equiv") h += field("fSrc2", "Втори израз", src2, "text", true);
+      if (st.op === "eval") h += '<div class="vars wide">' + ["a", "b", "c", "x"].map((v) => field("v_" + v, "int " + v, st[v], "number")).join("") +
+        ["p", "q"].map((v) => '<div class="field"><span class="lbl">bool ' + v + '</span><button type="button" class="sw" id="v_' + v + '"></button></div>').join("") + "</div>";
+    }
+    $("params").innerHTML = h + presets(list);
+
+    const on = (id, f) => { const e = $(id); if (e) e.addEventListener("input", () => { f(e.value); run(); }); };
+    on("fSrc", (v) => { SRC[st.op] = v; });
+    on("fSrc2", (v) => { src2 = v; });
+    ["a", "b", "c", "x"].forEach((v) => on("v_" + v, (t) => { const n = readInt(t); st[v] = n === null ? 0 : n; }));
+    ["p", "q"].forEach((v) => {
+      const e = $("v_" + v); if (!e) return;
+      const draw = () => { e.textContent = String(st[v]); e.classList.toggle("on", st[v]); e.setAttribute("aria-pressed", String(st[v])); e.setAttribute("aria-label", "bool " + v + " = " + st[v]); };
+      e.addEventListener("click", () => { st[v] = !st[v]; draw(); run(); });
+      draw();
+    });
+    if (st.op === "if") {
+      $("fProg").addEventListener("change", (e) => { st.prog = e.target.value; buildParams(); run(); $("fProg").focus(); });
+      PROGS[st.prog].inputs.forEach((i) => on("in_" + i[0], (v) => { inp[st.prog][i[0]] = v; }));
+    }
+    if ($("presets")) $("presets").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      const v = list[Number(b.dataset.i)];
+      if (st.op === "if") { const k = PROGS[st.prog].inputs[0][0]; inp[st.prog][k] = v; $("in_" + k).value = v; }
+      else if (st.op === "equiv") { const two = v.split("  ?  "); SRC.equiv = two[0]; src2 = two[1]; $("fSrc").value = two[0]; $("fSrc2").value = two[1]; }
+      else {
+        SRC[st.op] = v; $("fSrc").value = v;
+        if (st.op === "eval" && v.indexOf("10 / a") >= 0) { st.a = 0; $("v_a").value = 0; }   // за да се види разликата между && и &
+      }
+      run();
+    });
+  }
+
+  const lbl = (t) => '<p class="lbl">' + t + "</p>";
+  const why = (t) => '<p class="why">' + t + "</p>";
+  const con = (lines) => lbl("Конзола") + '<pre class="console">' + lines.join("\n") + "</pre>";
+  const cell = (v) => '<td class="' + (v ? "t" : "f") + '">' + (v ? 1 : 0) + "</td>";
+  const marked = (s) => esc(s).replace("\u0001", "<mark>").replace("\u0002", "</mark>");
+  const trace = (steps) => '<ol class="trace">' + steps.map((x) => "<li><code>" + marked(x.expr) + '</code> <span class="to' + (x.res === undefined ? " bad" : "") + '">→ ' + esc(x.res === undefined ? "грешка" : x.res) + "</span>" + (x.note ? "<small>" + x.note + "</small>" : "") + "</li>").join("") + "</ol>";
+  const noArrow = (s) => { if (/→|->/.test(s)) throw new Error("В C# няма операция →. Запиши a → b като !a || b."); return s; };
+
+  const RUN = {
+    eval() {
+      const s = noArrow(SRC.eval);
+      const E = { a: lit("int", st.a), b: lit("int", st.b), c: lit("int", st.c), x: lit("int", st.x), p: lit("bool", st.p), q: lit("bool", st.q) };
+      const r = evaluate(s, E), used = Array.from(varsOf(parse(s)));
+      let h = lbl("Код") + '<pre class="expr">' + highlight((used.length ? used.map((v) => E[v].type + " " + v + " = " + showLit(E[v]) + ";").join(" ") + "\n" : "") + "Console.WriteLine(" + s.trim() + ");") + "</pre>" +
+        (r.steps.length ? lbl("Ред на пресмятане") + trace(r.steps) : "");
+      if (r.error) return h + con(['<span class="bad">Unhandled exception. System.DivideByZeroException: Attempted to divide by zero.</span>']) + why("Делителят е 0 и програмата спира. Ако първо провериш дали е различен от 0 и ползваш <code>&amp;&amp;</code>, делението ще се прескочи.");
+      const v = r.value, isBool = r.type === "bool";
+      h += lbl("Резултат (" + r.type + ")") + '<p class="val ' + (isBool ? (v.v ? "t" : "f") : "") + '">' + esc(isBool ? TF(v.v) : v.v) + "</p>";
+      if (!isBool) h += why("Изразът е правилен, но стойността му не е bool и не може да стои в <code>if (…)</code>.");
+      else if (r.steps.some((x) => /не се изчислява/.test(x.note))) h += why("Съкратено изчисляване: лявата страна вече решава отговора, затова C# изобщо не смята дясната.");
+      return h;
+    },
+    table() {
+      const { ast, vars } = parseBool(SRC.table), cols = subExprs(ast);
+      if (!cols.length) cols.push({ s: show(ast), n: ast });
+      const rows = boolRows(vars), n = rows.filter((e) => boolVal(ast, e)).length;
+      const sum = n === rows.length ? "Изразът е <b>винаги верен</b> (тавтология)." : n === 0 ? "Изразът е <b>винаги неверен</b> (противоречие)." : cols.length > 1 ? "Последната колона е целият израз, а преди нея са междинните резултати." : "";
+      return truthTable(vars, cols, cols.length - 1) + why("Верен в <b>" + n + "</b> от общо " + rows.length + " случая. " + sum + (/→|->/.test(SRC.table) ? " В C# импликацията a → b се пише <code>!a || b</code>." : ""));
+    },
+    equiv() {
+      const A = parseBool(SRC.equiv), B = parseBool(src2);
+      const vars = Array.from(new Set(A.vars.concat(B.vars))).sort();
+      if (vars.length > 4) throw new Error("Общо най-много 4 променливи.");
+      const rows = boolRows(vars).map((e) => ({ e, p: boolVal(A.ast, e), q: boolVal(B.ast, e) })), d = rows.find((r) => r.p !== r.q);
+      return '<p class="val ' + (d ? "f" : "t") + '">' + (d ? "Не са еднакви" : "Еднакви са") + "</p>" +
+        '<div class="table-scroll"><table class="tt"><thead><tr>' + vars.map((v) => '<th class="v">' + esc(v) + "</th>").join("") + "<th>" + esc(show(A.ast)) + "</th><th>" + esc(show(B.ast)) + '</th><th aria-label="съвпадат ли"></th></tr></thead><tbody>' +
+        rows.map((r) => "<tr" + (r.p !== r.q ? ' class="diff"' : "") + ">" + vars.map((v) => '<td class="v">' + (r.e[v] ? 1 : 0) + "</td>").join("") + cell(r.p) + cell(r.q) + "<td>" + (r.p === r.q ? "=" : "≠") + "</td></tr>").join("") + "</tbody></table></div>" +
+        why(d ? "Стига и един различен ред. Например при " + vars.map((v) => v + " = " + d.e[v]).join(", ") + " първият израз е " + d.p + ", а вторият е " + d.q + "." : "Двете колони съвпадат на всеки ред, затова единият израз може да замени другия в програмата.");
+    },
+    axis() {
+      const s = noArrow(SRC.axis), at = (x) => evaluate(s, { x: lit("int", x) });
+      const r0 = at(st.sel);
+      if (r0.type !== "bool") throw new Error("Трябва условие – израз със стойност bool, например x >= 1 && x <= 5.");
+      const ok = []; let cells = "";
+      for (let x = -10; x <= 10; x++) {
+        const r = at(x), v = !r.error && r.value.v;
+        if (v) ok.push(x);
+        cells += '<button type="button" class="' + (r.error ? "e" : v ? "t" : "f") + (x === st.sel ? " sel" : "") + '" data-x="' + x + '" aria-label="x = ' + x + ": " + (r.error ? "грешка" : v) + '">' + x + "</button>";
+      }
+      return lbl("Зелено = условието е true") + '<div class="axis" id="axis">' + cells + "</div>" +
+        why(!ok.length ? "Не е вярно за нито едно число от −10 до 10. Провери дали условието не си противоречи." : ok.length === 21 ? "Вярно е за всички числа от −10 до 10." : "Вярно е за: <b>" + ok.join(", ") + "</b>.") +
+        lbl("Проверка за x = " + st.sel) + trace(r0.steps);
+    },
+    if() {
+      const P = PROGS[st.prog], V = inp[st.prog], r = P.run(V);
+      const h = lbl("Изпълнени редове") + '<pre class="expr prog">' + P.code.map((c, i) => '<span class="' + (r.hit.indexOf(i) >= 0 ? "hit" : "skip") + '">' + highlight(c) + "</span>").join("") + "</pre>";
+      const typed = P.inputs.slice(0, r.err ? r.hit.length : P.inputs.length).map((i) => '<span class="in">' + esc(V[i[0]]) + "</span>");
+      if (r.err) return h + con(typed.concat('<span class="bad">Unhandled exception. System.FormatException</span>')) + why("Въведеното не е число от нужния тип, затова Parse спира програмата още преди проверката.");
+      return h + '<p class="cond"><code>' + esc(r.cond) + '</code> <span class="res ' + (r.val ? "t" : "f") + '">' + TF(r.val) + "</span></p>" + con(typed.concat(r.out.map(esc))) +
+        why((r.val ? "Условието е вярно, затова се изпълнява кодът след <code>if</code>." : "Условието не е вярно, затова се изпълнява кодът след <code>else</code>.") + (r.tip ? " " + esc(r.tip) : ""));
+    }
+  };
+
+  function run() {
+    let h;
+    try { h = RUN[st.op](); }
+    catch (e) { h = '<p class="val err">' + esc(e.message) + "</p>" + why("Поправи израза или избери някой от бързите примери."); }
+    $("out").innerHTML = h;
+  }
+  $("out").addEventListener("click", (e) => {
+    const b = e.target.closest("#axis button"); if (!b) return;
+    st.sel = Number(b.dataset.x); run();
+    const again = $("out").querySelector('[data-x="' + st.sel + '"]'); if (again) again.focus();
+  });
+
+  function loadLab(p) {
+    st.op = p.op;
+    if (p.src !== undefined) SRC[p.op] = p.src;
+    if (p.src2 !== undefined) src2 = p.src2;
+    ["a", "b", "c", "x", "prog"].forEach((k) => { if (p[k] !== undefined) st[k] = p[k]; });
+    buildParams(); run();
+    showTab("lab");
+    $("panel-lab").scrollIntoView({ block: "start" });
+  }
+
+  select(0);
+  buildParams(); run();
+})();
+    </script>
+
+    <script>
+        // Упражнения: генерират се от EXERCISES; проверка, показване на отговорите и точки (само в паметта - без localStorage)
+(function(){
+  "use strict";
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const el = (tag, props, kids) => { const e = document.createElement(tag); Object.assign(e, props || {}); (kids || []).forEach(k => e.append(k)); return e; };
+
+  /* ---------- данни ---------- */
+  // kind: select (описание → избор), order (подреди стъпките), toggle (два бутона),
+  //       match (съпоставяне по групи), quiz (избор от 4 отговора)
+  const EXERCISES = [
+    { kind: "match", tab: "Операции", title: "Знаците в C# и тяхното значение",
+      intro: "Свържете всяка операция с нейното значение.",
+      groups: [
+        { title: "Сравняване", items: [
+          ["==", "равно на"], ["!=", "различно от"], [">", "по-голямо"], [">=", "по-голямо или равно"], ["<", "по-малко"], ["<=", "по-малко или равно"]
+        ] },
+        { title: "Логически операции и присвояване", items: [
+          ["&&", "вярно само ако и двете страни са верни"],
+          ["||", "вярно, ако поне едната страна е вярна"],
+          ["!", "обръща стойността"],
+          ["^", "вярно, ако точно едната страна е вярна"],
+          ["=", "дава стойност на променлива"]
+        ] }
+      ] },
+
+    { kind: "toggle", tab: "True или False", title: "Каква е стойността на израза?",
+      intro: "Нека int a = 3, b = 2, c = 4; и bool p = true, q = false; Пресметнете всеки израз.",
+      labels: ["True", "False"], mono: true,
+      mq: "Нека <code>int a = 3, b = 2, c = 4;</code> и <code>bool p = true, q = false;</code> Каква е стойността на израза?",
+      items: [
+        ["a < b && 3 < 0", false, "3 < 2 е false, а при && това вече решава отговора."],
+        ["a < b || 3 < 0", false, "И двете сравнения са false."],
+        ["!((a - b) > c)", true, "3 - 2 = 1; 1 > 4 е false; отрицанието дава true."],
+        ["a + b >= c", true, "Първо сборът: 5 >= 4."],
+        ["a == b + 1", true, "Първо сборът: 2 + 1 = 3, после 3 == 3."],
+        ["p || q && q", true, "&& е преди ||: q && q е false, а true || false е true."],
+        ["(p || q) && q", false, "Скобите са първи: true && false е false."],
+        ["p ^ p", false, "При ^ двете страни трябва да са различни."],
+        ["!q && c % 2 == 0", true, "!false е true и 4 % 2 == 0 е true."],
+        ["c != 4 || a <= b", false, "4 != 4 е false и 3 <= 2 е false."]
+      ],
+      showMsg: "Редът е: отрицание, аритметика, сравнения, && и накрая ||." },
+
+    { kind: "select", tab: "От думи към код", title: "Запишете условието на C#",
+      intro: "Изберете израза, който отговаря точно на условието за цялото число x.",
+      opts: ["x >= 1 && x <= 5", "x < 1 || x > 5", "x > 1 && x < 5", "x % 2 == 0", "x % 2 != 0", "x % 10 == 0", "x > 0", "x >= 0"],
+      items: [
+        ["x е от 1 до 5, включително двата края", "x >= 1 && x <= 5", "По-голямо или равно на 1 И по-малко или равно на 5."],
+        ["x е извън интервала от 1 до 5", "x < 1 || x > 5", "По-малко от 1 ИЛИ по-голямо от 5."],
+        ["x е между 1 и 5, без краищата", "x > 1 && x < 5", "Краищата не участват, затова неравенствата са строги."],
+        ["x е четно число", "x % 2 == 0", "Остатъкът при деление на 2 е 0."],
+        ["x е нечетно число", "x % 2 != 0", "Остатъкът не е 0. При отрицателни нечетни числа той е -1, затова != 0 е по-сигурно от == 1."],
+        ["x завършва на 0", "x % 10 == 0", "Последната цифра е остатъкът при деление на 10."],
+        ["x е положително число", "x > 0", "0 не е положително число."],
+        ["x не е отрицателно число", "x >= 0", "Отрицанието на x < 0 е x >= 0, тоест нулата влиза."]
+      ] },
+
+    { kind: "match", tab: "Де Морган", title: "Отрицание на условие",
+      intro: "Свържете всеки израз с равносилния му израз.",
+      groups: [
+        { title: "Отрицание на сравнение", items: [
+          ["!(a > b)", "a <= b"], ["!(a >= b)", "a < b"], ["!(a == b)", "a != b"], ["!(a < b)", "a >= b"]
+        ] },
+        { title: "Отрицание на сложно условие", items: [
+          ["!(x && y)", "!x || !y"], ["!(x || y)", "!x && !y"], ["!(a >= 0 && a <= 10)", "a < 0 || a > 10"], ["!(a < 0 || a > 10)", "a >= 0 && a <= 10"]
+        ] }
+      ] },
+
+    { kind: "order", tab: "Приоритет", title: "Кое се изпълнява първо?",
+      intro: "Подредете операциите от най-висок към най-нисък приоритет в C#.",
+      steps: ["<b>!</b> – отрицание", "<b>* / %</b> – умножение, деление, остатък", "<b>+ -</b> – събиране, изваждане", "<b>&lt; &gt; &lt;= &gt;=</b> – по-малко, по-голямо", "<b>== !=</b> – равно, различно", "<b>&amp;&amp;</b> – „и“", "<b>||</b> – „или“"],
+      showMsg: "Отрицание → аритметика → сравнения → && → ||." },
+
+    { kind: "order", tab: "Подреди програмата", title: "Четно или нечетно",
+      intro: "Подредете редовете така, че програмата да печата even за четно и odd за нечетно число.",
+      steps: ["<b>int num = int.Parse(Console.ReadLine());</b>", "<b>if (num % 2 == 0)</b>", "<b>{ Console.WriteLine(\"even\"); }</b>", "<b>else</b>", "<b>{ Console.WriteLine(\"odd\"); }</b>"],
+      showMsg: "Първо прочитаме числото, после го проверяваме. else стои веднага след блока на if." },
+
+    { kind: "toggle", tab: "Правилно или грешно", title: "Правилно или грешно",
+      intro: "Прочетете всяко твърдение и отбележете дали е правилно, или грешно.",
+      labels: ["Правилно", "Грешно"],
+      items: [
+        ["Променлива от тип bool може да има само две стойности.", true, "Те са true и false."],
+        ["Променлива от тип bool заема 1 бит в паметта.", false, "Заема 1 байт: sizeof(bool) е 1."],
+        ["В кода на C# булевата константа се пише True, с главна буква.", false, "В кода е true. С главна буква се появява само при извеждане."],
+        ["Низове могат да се сравняват с < и >.", false, "За низове са позволени само == и !=. За азбучен ред се ползва string.Compare."],
+        ["Символите (char) се сравняват по кодовете си в Unicode.", true, "Затова 'A' < 'a' е true: 65 < 97."],
+        ["Ако лявата страна на && е false, дясната не се изчислява.", true, "Това е съкратеното изчисляване."],
+        ["Операциите & и && винаги изчисляват и двете страни.", false, "Само & (и |) винаги изчисляват и двете. && спира по-рано, ако може."],
+        ["Изразът 1 <= x <= 5 е правилен в C#.", false, "Трябват две сравнения: x >= 1 && x <= 5."],
+        ["Частта else може да липсва.", true, "Тогава при false програмата просто продължава нататък."],
+        ["Променлива, декларирана в блока на if, може да се ползва и след него.", false, "Тя съществува само между { и }."],
+        ["Импликацията a → b е невярна само когато a е вярно, а b е невярно.", true, "Във всички други случаи е вярна."]
+      ] },
+
+    { kind: "quiz", tab: "Тест", title: "Провери се",
+      intro: "Изберете верния отговор на всеки въпрос.",
+      items: [
+        ["Какво ще отпечата кодът?\n\nbool flag1 = true, flag2 = false;\nConsole.WriteLine(flag1 + \" \" + flag2);", ["True False", "true false", "1 0", "Грешка при компилация"], 0, "При извеждане булевите стойности се пишат с главна буква."],
+        ["Какво ще отпечата кодът?\n\nint a = 12, b = 6, c = 20;\nbool flag = (a + b) >= c;\nConsole.WriteLine(flag);", ["False", "True", "18", "Грешка при компилация"], 0, "12 + 6 = 18, а 18 >= 20 не е вярно."],
+        ["Какво ще стане с този код?\n\nint a = 5;\nif (a = 5)\n{\n    Console.WriteLine(\"ok\");\n}", ["Няма да се компилира", "Ще отпечата ok", "Няма да отпечата нищо", "Ще отпечата True"], 0, "= присвоява, а не сравнява. Стойността на a = 5 е int, а if иска bool. Трябва a == 5."],
+        ["Какво ще стане с този код?\n\nint a = 0;\nConsole.WriteLine(a != 0 && 10 / a > 2);", ["Ще отпечата False", "Ще отпечата True", "Ще спре с DivideByZeroException", "Няма да се компилира"], 0, "a != 0 е false, затова && прескача делението."],
+        ["Какво ще стане с този код? Внимание: операцията е &, а не &&.\n\nint a = 0;\nConsole.WriteLine(a != 0 & 10 / a > 2);", ["Ще спре с DivideByZeroException", "Ще отпечата False", "Ще отпечата True", "Няма да се компилира"], 0, "& винаги изчислява и двете страни, затова се стига до 10 / 0."],
+        ["Какво ще отпечата кодът?\n\nConsole.WriteLine(true || false && false);", ["True", "False", "true", "Грешка при компилация"], 0, "&& е преди ||: true || (false && false) е true || false, тоест True."],
+        ["За кои цели числа x е вярно условието?\n\nx >= 1 && x <= -5", ["За никои", "За всички", "За числата от -5 до 1", "Само за 1 и -5"], 0, "Няма число, което да е поне 1 и същевременно най-много -5."],
+        ["Кой израз е равносилен на този?\n\n!(x >= 1 && x <= 5)", ["x < 1 || x > 5", "x < 1 && x > 5", "x <= 1 || x >= 5", "x > 1 && x < 5"], 0, "Де Морган: && става ||, а всяко сравнение се обръща."],
+        ["Какво ще отпечата кодът?\n\nstring color = \"red\";\nif (color == \"red\")\n    Console.WriteLine(\"tomato\");\nelse\n    Console.WriteLine(\"banana\");\nConsole.WriteLine(\"bye\");", ["tomato и bye", "само tomato", "banana и bye", "tomato, banana и bye"], 0, "Без { } към else принадлежи само следващата команда. bye се печата винаги."],
+        ["Какво ще отпечата кодът?\n\ndouble grade = 5.50;\nif (grade >= 5.50)\n{ Console.WriteLine(\"Excellent!\"); }\nelse\n{ Console.WriteLine(\"Not excellent.\"); }", ["Excellent!", "Not excellent.", "И двете", "Нищо"], 0, ">= включва и равенството."],
+        ["Защо този код не се компилира?\n\nint day = 12;\nif (day >= 10)\n{\n    int salary = 900;\n}\nConsole.WriteLine(salary);", ["salary съществува само в блока на if", "Липсва else", "900 не се побира в int", "Липсва ; след if"], 0, "Обхватът на salary е блокът { }. Трябва да се декларира преди if."],
+        ["Обещание: „Ако вали, взимам чадър.“ Кога е нарушено?", ["Вали, а нямам чадър", "Не вали, а имам чадър", "Не вали и нямам чадър", "Вали и имам чадър"], 0, "Импликацията е невярна само при вярно условие и невярно следствие."]
+      ] }
+  ];
+  /* ---------- край на данните ---------- */
+
+  /* ---------- точки ---------- */
+  const size = ex => ex.kind === "order" ? ex.steps.length : ex.kind === "match" ? ex.groups.reduce((s, g) => s + g.items.length, 0) : ex.items.length;
+  const maxes = {}, scores = {}, shown = {};
+  EXERCISES.forEach((ex, i) => { const k = i + 1; maxes[k] = size(ex); scores[k] = null; shown[k] = false; });
+  function updateTotal() {
+    let sum = 0, max = 0;
+    for (const key in maxes) { max += maxes[key]; if (scores[key] !== null) sum += scores[key]; }
+    $("#total").textContent = "Общо: " + sum + " / " + max + " точки";
+  }
+  function setScore(k, s) {
+    scores[k] = s;
+    $("#tab" + k + " .tscore").textContent = s + "/" + maxes[k];
+    updateTotal();
+  }
+  function feedback(k, ok, extra) {
+    const f = $("#fb" + k), max = maxes[k], all = ok === max;
+    f.className = "feedback " + (all ? "good" : "try");
+    f.textContent = all ? "Отлично! Всичко е вярно." : "Верни: " + ok + " от " + max + ". " + (extra ? extra + " " : "") + "Поправете грешните и проверете отново.";
+  }
+  function info(k, text) { const f = $("#fb" + k); f.className = "feedback info"; f.textContent = text; }
+  function clearFb(k) { const f = $("#fb" + k); f.className = "feedback"; f.textContent = ""; }
+  function lockedCheck(k) {
+    if (!shown[k]) return false;
+    info(k, "Отговорите вече са показани, затова тази проверка не носи точки. Натиснете „Започни отначало“, за да опитате пак.");
+    return true;
+  }
+
+  /* ---------- раздели (генерират се от EXERCISES) ---------- */
+  const nav = $("#exNav"), main = $("#exMain");
+  function showExTab(k) {
+    $$('#exNav [role="tab"]').forEach(t => t.setAttribute("aria-selected", String(t.dataset.tab === k)));
+    $$("#exMain .ex-panel").forEach(p => { p.hidden = p.id !== "ex" + k; });
+  }
+  EXERCISES.forEach((ex, i) => {
+    const k = i + 1;
+    const tab = el("button", {type: "button", id: "tab" + k}, [k + ". " + ex.tab + " ", el("span", {className: "tscore", textContent: "–"})]);
+    tab.setAttribute("role", "tab");
+    tab.dataset.tab = String(k);
+    tab.setAttribute("aria-selected", String(k === 1));
+    tab.setAttribute("aria-controls", "ex" + k);
+    tab.addEventListener("click", () => showExTab(String(k)));
+    nav.appendChild(tab);
+    const btn = (id, cls, text) => el("button", {type: "button", className: cls, id: id + k, textContent: text});
+    const fb = el("div", {className: "feedback", id: "fb" + k});
+    fb.setAttribute("aria-live", "polite");
+    const sec = el("section", {className: "ex-panel", id: "ex" + k}, [
+      el("h3", {className: "ex-title", textContent: ex.title}),
+      el("p", {className: "intro", textContent: ex.intro}),
+      el("div", {className: "ex-body", id: "body" + k}),
+      el("div", {className: "actions"}, [btn("check", "btn", "Провери"), btn("show", "btn sec", "Покажи отговорите"), btn("reset", "btn sec", "Започни отначало")]),
+      fb
+    ]);
+    sec.setAttribute("role", "tabpanel");
+    sec.setAttribute("aria-labelledby", "tab" + k);
+    sec.hidden = k !== 1;
+    main.appendChild(sec);
+  });
+
+  /* ---------- падащи менюта ---------- */
+  function selectFor(options, label) {
+    const s = el("select");
+    s.setAttribute("aria-label", label);
+    s.appendChild(el("option", {value: "", textContent: "– изберете –"}));
+    options.forEach(o => s.appendChild(el("option", {value: o, textContent: o})));
+    s.addEventListener("change", () => { s.classList.remove("ok", "bad"); const m = s.parentNode.querySelector(".mark"); if (m) m.textContent = ""; const h = s.parentNode.querySelector(".hint"); if (h) h.hidden = true; });
+    return s;
+  }
+  function checkSel(s) {
+    const right = s.value === s.dataset.ans, mark = s.parentNode.querySelector(".mark");
+    s.classList.remove("ok", "bad"); s.classList.add(right ? "ok" : "bad");
+    if (mark) { mark.className = "mark " + (right ? "ok" : "bad"); mark.textContent = right ? "✓" : "✗"; mark.setAttribute("aria-label", right ? "вярно" : "грешно"); }
+    const h = s.parentNode.querySelector(".hint"); if (h) h.hidden = right;
+    return right;
+  }
+  function showSel(s) { s.value = s.dataset.ans; checkSel(s); }
+  const checkSelects = box => { let ok = 0; $$("select", box).forEach(s => { if (checkSel(s)) ok++; }); return [ok, ""]; };
+
+  /* ---------- подреждане ---------- */
+  function renumber(list) {
+    const items = $$(".step", list);
+    items.forEach((li, i) => {
+      $(".num", li).textContent = (i + 1) + ".";
+      $(".up", li).disabled = i === 0;
+      $(".down", li).disabled = i === items.length - 1;
+    });
+  }
+  function move(li, dir) {
+    const list = li.parentNode;
+    if (dir < 0 && li.previousElementSibling) list.insertBefore(li, li.previousElementSibling);
+    else if (dir > 0 && li.nextElementSibling) list.insertBefore(li.nextElementSibling, li);
+    $$(".step", list).forEach(s => s.classList.remove("ok", "bad"));
+    li.classList.remove("moved"); void li.offsetWidth; li.classList.add("moved");
+    renumber(list);
+    const same = dir < 0 ? $(".up", li) : $(".down", li);
+    (same.disabled ? $(".mv:not(:disabled)", li) : same).focus();
+  }
+
+  /* ---------- видове упражнения ---------- */
+  const KINDS = {
+    select: {
+      build(ex, box) {
+        const card = el("div", {className: "card"});
+        shuffle(ex.items).forEach(([text, ans, hint]) => {
+          const s = selectFor(ex.opts, text); s.dataset.ans = ans;
+          const row = el("div", {className: "zq"}, [el("span", {className: "zl", textContent: text}), s, el("span", {className: "mark"})]);
+          if (hint) { const h = el("p", {className: "hint", textContent: hint}); h.hidden = true; row.appendChild(h); }
+          card.appendChild(row);
+        });
+        box.appendChild(card);
+      },
+      check: checkSelects,
+      show(box) { $$("select", box).forEach(showSel); $$(".hint", box).forEach(h => { h.hidden = false; }); }
+    },
+    match: {
+      build(ex, box) {
+        const wrap = el("div", {className: ex.groups.length > 1 ? "two" : ""});
+        ex.groups.forEach(g => {
+          const opts = shuffle(Array.from(new Set(g.items.map(d => d[1]))));
+          const card = el("div", {className: "card"}, [el("h3", {textContent: g.title})]);
+          shuffle(g.items).forEach(([term, ans]) => {
+            const s = selectFor(opts, g.title + ": " + term); s.dataset.ans = ans;
+            card.appendChild(el("div", {className: "urow"}, [el("span", {className: "code", textContent: term}), s, el("span", {className: "mark"})]));
+          });
+          wrap.appendChild(card);
+        });
+        box.appendChild(wrap);
+      },
+      check: checkSelects,
+      show(box) { $$("select", box).forEach(showSel); }
+    },
+    toggle: {
+      build(ex, box) {
+        const list = el("div", {className: "vs"});
+        shuffle(ex.items).forEach(([text, ans, hint]) => {
+          const ty = el("button", {type: "button", className: "tg", textContent: ex.labels[0]});
+          const tn = el("button", {type: "button", className: "tg", textContent: ex.labels[1]});
+          ty.dataset.v = "true"; tn.dataset.v = "false";
+          const row = el("div", {className: "vrow"});
+          row.dataset.ans = String(ans);
+          [ty, tn].forEach(t => {
+            t.setAttribute("aria-pressed", "false");
+            t.setAttribute("aria-label", t.textContent + " – " + text);
+            t.addEventListener("click", () => {
+              [ty, tn].forEach(o => { o.setAttribute("aria-pressed", String(o === t)); o.classList.remove("ok", "bad"); });
+              $(".hint", row).hidden = true;
+            });
+          });
+          const h = el("p", {className: "hint", textContent: hint}); h.hidden = true;
+          row.append(el("span", {className: "name" + (ex.mono ? " mono" : ""), textContent: text}), ty, tn, h);
+          list.appendChild(row);
+        });
+        box.appendChild(list);
+      },
+      check(box) {
+        let ok = 0, left = 0;
+        $$(".vrow", box).forEach(r => {
+          const pick = $('.tg[aria-pressed="true"]', r);
+          $$(".tg", r).forEach(t => t.classList.remove("ok", "bad"));
+          if (!pick) { left++; return; }
+          const right = pick.dataset.v === r.dataset.ans;
+          if (right) ok++;
+          pick.classList.add(right ? "ok" : "bad");
+          $(".hint", r).hidden = right;
+        });
+        return [ok, left ? "Без отговор: " + left + "." : ""];
+      },
+      show(box) {
+        $$(".vrow", box).forEach(r => {
+          $$(".tg", r).forEach(t => { const on = t.dataset.v === r.dataset.ans; t.setAttribute("aria-pressed", String(on)); t.classList.remove("ok", "bad"); if (on) t.classList.add("ok"); });
+          $(".hint", r).hidden = false;
+        });
+      }
+    },
+    order: {
+      build(ex, box) {
+        const list = el("ol", {className: "steps"});
+        let order = shuffle(ex.steps.map((_, i) => i));
+        while (order.every((v, i) => v === i)) order = shuffle(order);
+        order.forEach(i => {
+          const up = el("button", {type: "button", className: "mv up", textContent: "▲"});
+          const down = el("button", {type: "button", className: "mv down", textContent: "▼"});
+          const txt = el("span", {className: "txt"}); txt.innerHTML = ex.steps[i];
+          up.setAttribute("aria-label", "Премести нагоре: " + txt.textContent);
+          down.setAttribute("aria-label", "Премести надолу: " + txt.textContent);
+          const li = el("li", {className: "step"}, [el("span", {className: "num"}), txt, up, down]);
+          li.dataset.idx = i;
+          up.addEventListener("click", () => move(li, -1));
+          down.addEventListener("click", () => move(li, 1));
+          list.appendChild(li);
+        });
+        box.appendChild(list);
+        renumber(list);
+      },
+      check(box) {
+        let ok = 0;
+        $$(".step", box).forEach((li, i) => {
+          const right = Number(li.dataset.idx) === i;
+          if (right) ok++;
+          li.classList.remove("ok", "bad"); li.classList.add(right ? "ok" : "bad");
+        });
+        return [ok, "Зелените стъпки са на мястото си."];
+      },
+      show(box) {
+        const list = $(".steps", box);
+        $$(".step", list).sort((a, b) => a.dataset.idx - b.dataset.idx).forEach(li => { list.appendChild(li); li.classList.remove("bad"); li.classList.add("ok"); });
+        renumber(list);
+      }
+    },
+    quiz: {
+      build(ex, box) {
+        const list = el("div", {className: "quiz"});
+        shuffle(ex.items).forEach(([q, answers, right, hint], n) => {
+          const opts = el("div", {className: "opts"});
+          shuffle(answers.map((a, i) => [a, i === right])).forEach(([a, isRight]) => {
+            const b = el("button", {type: "button", className: "opt", textContent: a});
+            b.dataset.right = String(isRight);
+            b.setAttribute("aria-pressed", "false");
+            b.addEventListener("click", () => {
+              $$(".opt", opts).forEach(o => { o.setAttribute("aria-pressed", String(o === b)); o.classList.remove("ok", "bad"); });
+              $(".hint", opts.parentNode).hidden = true;
+            });
+            opts.appendChild(b);
+          });
+          const h = el("p", {className: "hint", textContent: hint}); h.hidden = true;
+          const title = el("h3", {}, [el("span", {className: "letter", textContent: (n + 1) + "."}), q]);
+          list.appendChild(el("div", {className: "q"}, [title, opts, h]));
+        });
+        box.appendChild(list);
+      },
+      check(box) {
+        let ok = 0, left = 0;
+        $$(".q", box).forEach(q => {
+          const pick = $('.opt[aria-pressed="true"]', q);
+          $$(".opt", q).forEach(o => o.classList.remove("ok", "bad"));
+          if (!pick) { left++; return; }
+          const right = pick.dataset.right === "true";
+          if (right) ok++;
+          pick.classList.add(right ? "ok" : "bad");
+          $(".hint", q).hidden = right;
+        });
+        return [ok, left ? "Без отговор: " + left + "." : ""];
+      },
+      show(box) {
+        $$(".q", box).forEach(q => {
+          $$(".opt", q).forEach(o => { const on = o.dataset.right === "true"; o.setAttribute("aria-pressed", "false"); o.classList.remove("ok", "bad"); if (on) o.classList.add("ok"); });
+          $(".hint", q).hidden = false;
+        });
+      }
+    }
+  };
+
+  function build(k) {
+    const ex = EXERCISES[k - 1], box = $("#body" + k);
+    shown[k] = false;
+    box.innerHTML = "";
+    KINDS[ex.kind].build(ex, box);
+    clearFb(k);
+  }
+  EXERCISES.forEach((ex, i) => {
+    const k = i + 1, kind = KINDS[ex.kind];
+    $("#check" + k).addEventListener("click", () => {
+      if (lockedCheck(k)) return;
+      const [ok, extra] = kind.check($("#body" + k));
+      setScore(k, ok); feedback(k, ok, extra);
+    });
+    $("#show" + k).addEventListener("click", () => {
+      shown[k] = true;
+      kind.show($("#body" + k));
+      info(k, ex.showMsg || "Това са верните отговори с обяснения.");
+    });
+    $("#reset" + k).addEventListener("click", () => build(k));
+    build(k);
+  });
+  updateTotal();
+})();
+    </script>
+<!-- fullscreen-toggle: мини бутон горе вдясно за цял екран (виж README). В Moodle iframe-ът трябва да има allowfullscreen, иначе бутонът се скрива сам. -->
+<style>
+#fs-toggle{position:fixed;top:10px;right:10px;z-index:2147483000;width:34px;height:34px;padding:0;border:0;border-radius:8px;background:rgba(15,23,42,.55);color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;opacity:.75;transition:opacity .2s,background .2s}
+#fs-toggle:hover,#fs-toggle:focus-visible{opacity:1;background:rgba(15,23,42,.9)}
+#fs-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<button id="fs-toggle" type="button" title="Цял екран" aria-label="Цял екран"></button>
+<script>
+(function () {
+    var btn = document.getElementById('fs-toggle');
+    var root = document.documentElement;
+    var enter = root.requestFullscreen || root.webkitRequestFullscreen;
+    var exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (!btn || !enter || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) return;
+    var IN = '<svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>';
+    var OUT = '<svg viewBox="0 0 24 24"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></svg>';
+    function active() { return document.fullscreenElement || document.webkitFullscreenElement; }
+    function sync() {
+        btn.innerHTML = active() ? OUT : IN;
+        var t = active() ? 'Изход от цял екран' : 'Цял екран';
+        btn.title = t; btn.setAttribute('aria-label', t);
+    }
+    btn.addEventListener('click', function () {
+        try { active() ? exit.call(document) : enter.call(root); } catch (e) {}
+    });
+    document.addEventListener('fullscreenchange', sync);
+    document.addEventListener('webkitfullscreenchange', sync);
+    sync();
+    btn.style.display = 'inline-flex';
+})();
+</script>
+</body>
+</html>

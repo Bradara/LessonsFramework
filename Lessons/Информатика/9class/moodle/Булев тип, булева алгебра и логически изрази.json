@@ -1,0 +1,606 @@
+{
+  "category": "Информатика 9 клас/Булев тип, булева алгебра и логически изрази",
+  "prefix": "ИНФ9-БУЛ",
+  "groups": [
+    {
+      "category": "1. Операции",
+      "questions": [
+        {
+          "type": "matching",
+          "name": "Сравняване",
+          "text": "Свържете всяка операция с нейното значение.",
+          "pairs": [
+            [
+              "==",
+              "равно на"
+            ],
+            [
+              "!=",
+              "различно от"
+            ],
+            [
+              ">",
+              "по-голямо"
+            ],
+            [
+              ">=",
+              "по-голямо или равно"
+            ],
+            [
+              "<",
+              "по-малко"
+            ],
+            [
+              "<=",
+              "по-малко или равно"
+            ]
+          ],
+          "grade": 3
+        },
+        {
+          "type": "matching",
+          "name": "Логически операции и присвояване",
+          "text": "Свържете всяка операция с нейното значение.",
+          "pairs": [
+            [
+              "&&",
+              "вярно само ако и двете страни са верни"
+            ],
+            [
+              "||",
+              "вярно, ако поне едната страна е вярна"
+            ],
+            [
+              "!",
+              "обръща стойността"
+            ],
+            [
+              "^",
+              "вярно, ако точно едната страна е вярна"
+            ],
+            [
+              "=",
+              "дава стойност на променлива"
+            ]
+          ],
+          "grade": 3
+        }
+      ]
+    },
+    {
+      "category": "2. True или False",
+      "questions": [
+        {
+          "type": "multichoice",
+          "name": "a < b && 3 < 0",
+          "text": "<p>Нека <code>int a = 3, b = 2, c = 4;</code> и <code>bool p = true, q = false;</code> Каква е стойността на израза?</p><pre>a &lt; b &amp;&amp; 3 &lt; 0</pre>",
+          "answers": [
+            "True",
+            "False"
+          ],
+          "correct": 1,
+          "shuffle": false,
+          "generalfeedback": "3 &lt; 2 е false, а при &amp;&amp; това вече решава отговора."
+        },
+        {
+          "type": "multichoice",
+          "name": "a < b || 3 < 0",
+          "text": "<p>Нека <code>int a = 3, b = 2, c = 4;</code> и <code>bool p = true, q = false;</code> Каква е стойността на израза?</p><pre>a &lt; b || 3 &lt; 0</pre>",
+          "answers": [
+            "True",
+            "False"
+          ],
+          "correct": 1,
+          "shuffle": false,
+          "generalfeedback": "И двете сравнения са false."
+        },
+        {
+          "type": "multichoice",
+          "name": "!((a - b) > c)",
+          "text": "<p>Нека <code>int a = 3, b = 2, c = 4;</code> и <code>bool p = true, q = false;</code> Каква е стойността на израза?</p><pre>!((a - b) &gt; c)</pre>",
+          "answers": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "shuffle": false,
+          "generalfeedback": "3 - 2 = 1; 1 &gt; 4 е false; отрицанието дава true."
+        },
+        {
+          "type": "multichoice",
+          "name": "a + b >= c",
+          "text": "<p>Нека <code>int a = 3, b = 2, c = 4;</code> и <code>bool p = true, q = false;</code> Каква е стойността на израза?</p><pre>a + b &gt;= c</pre>",
+          "answers": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "shuffle": false,
+          "generalfeedback": "Първо сборът: 5 &gt;= 4."
+        },
+        {
+          "type": "multichoice",
+          "name": "a == b + 1",
+          "text": "<p>Нека <code>int a = 3, b = 2, c = 4;</code> и <code>bool p = true, q = false;</code> Каква е стойността на израза?</p><pre>a == b + 1</pre>",
+          "answers": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "shuffle": false,
+          "generalfeedback": "Първо сборът: 2 + 1 = 3, после 3 == 3."
+        },
+        {
+          "type": "multichoice",
+          "name": "p || q && q",
+          "text": "<p>Нека <code>int a = 3, b = 2, c = 4;</code> и <code>bool p = true, q = false;</code> Каква е стойността на израза?</p><pre>p || q &amp;&amp; q</pre>",
+          "answers": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "shuffle": false,
+          "generalfeedback": "&amp;&amp; е преди ||: q &amp;&amp; q е false, а true || false е true."
+        },
+        {
+          "type": "multichoice",
+          "name": "(p || q) && q",
+          "text": "<p>Нека <code>int a = 3, b = 2, c = 4;</code> и <code>bool p = true, q = false;</code> Каква е стойността на израза?</p><pre>(p || q) &amp;&amp; q</pre>",
+          "answers": [
+            "True",
+            "False"
+          ],
+          "correct": 1,
+          "shuffle": false,
+          "generalfeedback": "Скобите са първи: true &amp;&amp; false е false."
+        },
+        {
+          "type": "multichoice",
+          "name": "p ^ p",
+          "text": "<p>Нека <code>int a = 3, b = 2, c = 4;</code> и <code>bool p = true, q = false;</code> Каква е стойността на израза?</p><pre>p ^ p</pre>",
+          "answers": [
+            "True",
+            "False"
+          ],
+          "correct": 1,
+          "shuffle": false,
+          "generalfeedback": "При ^ двете страни трябва да са различни."
+        },
+        {
+          "type": "multichoice",
+          "name": "!q && c % 2 == 0",
+          "text": "<p>Нека <code>int a = 3, b = 2, c = 4;</code> и <code>bool p = true, q = false;</code> Каква е стойността на израза?</p><pre>!q &amp;&amp; c % 2 == 0</pre>",
+          "answers": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "shuffle": false,
+          "generalfeedback": "!false е true и 4 % 2 == 0 е true."
+        },
+        {
+          "type": "multichoice",
+          "name": "c != 4 || a <= b",
+          "text": "<p>Нека <code>int a = 3, b = 2, c = 4;</code> и <code>bool p = true, q = false;</code> Каква е стойността на израза?</p><pre>c != 4 || a &lt;= b</pre>",
+          "answers": [
+            "True",
+            "False"
+          ],
+          "correct": 1,
+          "shuffle": false,
+          "generalfeedback": "4 != 4 е false и 3 &lt;= 2 е false."
+        }
+      ]
+    },
+    {
+      "category": "3. От думи към код",
+      "questions": [
+        {
+          "type": "matching",
+          "name": "Запишете условието на C# – 1",
+          "text": "За всяко условие изберете израза на C#, който му отговаря точно.",
+          "pairs": [
+            [
+              "x е от 1 до 5, включително двата края",
+              "x >= 1 && x <= 5"
+            ],
+            [
+              "x е извън интервала от 1 до 5",
+              "x < 1 || x > 5"
+            ],
+            [
+              "x е между 1 и 5, без краищата",
+              "x > 1 && x < 5"
+            ],
+            [
+              "x е четно число",
+              "x % 2 == 0"
+            ]
+          ],
+          "distractors": [
+            "x % 2 != 0",
+            "x % 10 == 0"
+          ],
+          "generalfeedback": "<p>x е от 1 до 5, включително двата края: По-голямо или равно на 1 И по-малко или равно на 5.</p><p>x е извън интервала от 1 до 5: По-малко от 1 ИЛИ по-голямо от 5.</p><p>x е между 1 и 5, без краищата: Краищата не участват, затова неравенствата са строги.</p><p>x е четно число: Остатъкът при деление на 2 е 0.</p>",
+          "grade": 2
+        },
+        {
+          "type": "matching",
+          "name": "Запишете условието на C# – 2",
+          "text": "За всяко условие изберете израза на C#, който му отговаря точно.",
+          "pairs": [
+            [
+              "x е нечетно число",
+              "x % 2 != 0"
+            ],
+            [
+              "x завършва на 0",
+              "x % 10 == 0"
+            ],
+            [
+              "x е положително число",
+              "x > 0"
+            ],
+            [
+              "x не е отрицателно число",
+              "x >= 0"
+            ]
+          ],
+          "distractors": [
+            "x >= 1 && x <= 5",
+            "x < 1 || x > 5"
+          ],
+          "generalfeedback": "<p>x е нечетно число: Остатъкът не е 0. При отрицателни нечетни числа той е -1, затова != 0 е по-сигурно от == 1.</p><p>x завършва на 0: Последната цифра е остатъкът при деление на 10.</p><p>x е положително число: 0 не е положително число.</p><p>x не е отрицателно число: Отрицанието на x &lt; 0 е x &gt;= 0, тоест нулата влиза.</p>",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "category": "4. Де Морган",
+      "questions": [
+        {
+          "type": "matching",
+          "name": "Отрицание на сравнение",
+          "text": "Свържете всеки израз с равносилния му израз.",
+          "pairs": [
+            [
+              "!(a > b)",
+              "a <= b"
+            ],
+            [
+              "!(a >= b)",
+              "a < b"
+            ],
+            [
+              "!(a == b)",
+              "a != b"
+            ],
+            [
+              "!(a < b)",
+              "a >= b"
+            ]
+          ],
+          "grade": 2
+        },
+        {
+          "type": "matching",
+          "name": "Отрицание на сложно условие",
+          "text": "Свържете всеки израз с равносилния му израз.",
+          "pairs": [
+            [
+              "!(x && y)",
+              "!x || !y"
+            ],
+            [
+              "!(x || y)",
+              "!x && !y"
+            ],
+            [
+              "!(a >= 0 && a <= 10)",
+              "a < 0 || a > 10"
+            ],
+            [
+              "!(a < 0 || a > 10)",
+              "a >= 0 && a <= 10"
+            ]
+          ],
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "category": "5. Приоритет",
+      "questions": [
+        {
+          "type": "gapselect",
+          "name": "Кое се изпълнява първо?",
+          "text": "<p>Подредете операциите от най-висок към най-нисък приоритет в C#.</p><p>1. [[1]]</p><p>2. [[2]]</p><p>3. [[3]]</p><p>4. [[4]]</p><p>5. [[5]]</p><p>6. [[6]]</p><p>7. [[7]]</p>",
+          "options": [
+            "! – отрицание",
+            "* / % – умножение, деление, остатък",
+            "+ - – събиране, изваждане",
+            "< > <= >= – по-малко, по-голямо",
+            "== != – равно, различно",
+            "&& – „и“",
+            "|| – „или“"
+          ],
+          "generalfeedback": "Отрицание → аритметика → сравнения → &amp;&amp; → ||.",
+          "grade": 4
+        }
+      ]
+    },
+    {
+      "category": "6. Подреди програмата",
+      "questions": [
+        {
+          "type": "gapselect",
+          "name": "Четно или нечетно",
+          "text": "<p>Подредете редовете така, че програмата да печата even за четно и odd за нечетно число.</p><p>1. [[1]]</p><p>2. [[2]]</p><p>3. [[3]]</p><p>4. [[4]]</p><p>5. [[5]]</p>",
+          "options": [
+            "int num = int.Parse(Console.ReadLine());",
+            "if (num % 2 == 0)",
+            "{ Console.WriteLine(\"even\"); }",
+            "else",
+            "{ Console.WriteLine(\"odd\"); }"
+          ],
+          "generalfeedback": "Първо прочитаме числото, после го проверяваме. else стои веднага след блока на if.",
+          "grade": 3
+        }
+      ]
+    },
+    {
+      "category": "7. Правилно или грешно",
+      "questions": [
+        {
+          "type": "truefalse",
+          "name": "Променлива от тип bool може да има само две стойности.",
+          "text": "Променлива от тип bool може да има само две стойности.",
+          "answer": true,
+          "feedback": "Те са true и false.",
+          "generalfeedback": "Те са true и false."
+        },
+        {
+          "type": "truefalse",
+          "name": "Променлива от тип bool заема 1 бит в паметта.",
+          "text": "Променлива от тип bool заема 1 бит в паметта.",
+          "answer": false,
+          "feedback": "Заема 1 байт: sizeof(bool) е 1.",
+          "generalfeedback": "Заема 1 байт: sizeof(bool) е 1."
+        },
+        {
+          "type": "truefalse",
+          "name": "В кода на C# булевата константа се пише True, с главна бу…",
+          "text": "В кода на C# булевата константа се пише True, с главна буква.",
+          "answer": false,
+          "feedback": "В кода е true. С главна буква се появява само при извеждане.",
+          "generalfeedback": "В кода е true. С главна буква се появява само при извеждане."
+        },
+        {
+          "type": "truefalse",
+          "name": "Низове могат да се сравняват с < и >.",
+          "text": "Низове могат да се сравняват с &lt; и &gt;.",
+          "answer": false,
+          "feedback": "За низове са позволени само == и !=. За азбучен ред се ползва string.Compare.",
+          "generalfeedback": "За низове са позволени само == и !=. За азбучен ред се ползва string.Compare."
+        },
+        {
+          "type": "truefalse",
+          "name": "Символите (char) се сравняват по кодовете си в Unicode.",
+          "text": "Символите (char) се сравняват по кодовете си в Unicode.",
+          "answer": true,
+          "feedback": "Затова 'A' &lt; 'a' е true: 65 &lt; 97.",
+          "generalfeedback": "Затова 'A' &lt; 'a' е true: 65 &lt; 97."
+        },
+        {
+          "type": "truefalse",
+          "name": "Ако лявата страна на && е false, дясната не се изчислява.",
+          "text": "Ако лявата страна на &amp;&amp; е false, дясната не се изчислява.",
+          "answer": true,
+          "feedback": "Това е съкратеното изчисляване.",
+          "generalfeedback": "Това е съкратеното изчисляване."
+        },
+        {
+          "type": "truefalse",
+          "name": "Операциите & и && винаги изчисляват и двете страни.",
+          "text": "Операциите &amp; и &amp;&amp; винаги изчисляват и двете страни.",
+          "answer": false,
+          "feedback": "Само &amp; (и |) винаги изчисляват и двете. &amp;&amp; спира по-рано, ако може.",
+          "generalfeedback": "Само &amp; (и |) винаги изчисляват и двете. &amp;&amp; спира по-рано, ако може."
+        },
+        {
+          "type": "truefalse",
+          "name": "Изразът 1 <= x <= 5 е правилен в C#.",
+          "text": "Изразът 1 &lt;= x &lt;= 5 е правилен в C#.",
+          "answer": false,
+          "feedback": "Трябват две сравнения: x &gt;= 1 &amp;&amp; x &lt;= 5.",
+          "generalfeedback": "Трябват две сравнения: x &gt;= 1 &amp;&amp; x &lt;= 5."
+        },
+        {
+          "type": "truefalse",
+          "name": "Частта else може да липсва.",
+          "text": "Частта else може да липсва.",
+          "answer": true,
+          "feedback": "Тогава при false програмата просто продължава нататък.",
+          "generalfeedback": "Тогава при false програмата просто продължава нататък."
+        },
+        {
+          "type": "truefalse",
+          "name": "Променлива, декларирана в блока на if, може да се ползва …",
+          "text": "Променлива, декларирана в блока на if, може да се ползва и след него.",
+          "answer": false,
+          "feedback": "Тя съществува само между { и }.",
+          "generalfeedback": "Тя съществува само между { и }."
+        },
+        {
+          "type": "truefalse",
+          "name": "Импликацията a → b е невярна само когато a е вярно, а b е…",
+          "text": "Импликацията a → b е невярна само когато a е вярно, а b е невярно.",
+          "answer": true,
+          "feedback": "Във всички други случаи е вярна.",
+          "generalfeedback": "Във всички други случаи е вярна."
+        }
+      ]
+    },
+    {
+      "category": "8. Тест",
+      "questions": [
+        {
+          "type": "multichoice",
+          "name": "Какво ще отпечата кодът? bool flag1 = true, flag2 = false…",
+          "text": "<p>Какво ще отпечата кодът?</p><pre>bool flag1 = true, flag2 = false;\nConsole.WriteLine(flag1 + \" \" + flag2);</pre>",
+          "answers": [
+            "True False",
+            "true false",
+            "1 0",
+            "Грешка при компилация"
+          ],
+          "correct": 0,
+          "generalfeedback": "При извеждане булевите стойности се пишат с главна буква."
+        },
+        {
+          "type": "multichoice",
+          "name": "Какво ще отпечата кодът? int a = 12, b = 6, c = 20; bool …",
+          "text": "<p>Какво ще отпечата кодът?</p><pre>int a = 12, b = 6, c = 20;\nbool flag = (a + b) &gt;= c;\nConsole.WriteLine(flag);</pre>",
+          "answers": [
+            "False",
+            "True",
+            "18",
+            "Грешка при компилация"
+          ],
+          "correct": 0,
+          "generalfeedback": "12 + 6 = 18, а 18 &gt;= 20 не е вярно."
+        },
+        {
+          "type": "multichoice",
+          "name": "Какво ще стане с този код? int a = 5; if (a = 5) { Consol…",
+          "text": "<p>Какво ще стане с този код?</p><pre>int a = 5;\nif (a = 5)\n{\n    Console.WriteLine(\"ok\");\n}</pre>",
+          "answers": [
+            "Няма да се компилира",
+            "Ще отпечата ok",
+            "Няма да отпечата нищо",
+            "Ще отпечата True"
+          ],
+          "correct": 0,
+          "generalfeedback": "= присвоява, а не сравнява. Стойността на a = 5 е int, а if иска bool. Трябва a == 5."
+        },
+        {
+          "type": "multichoice",
+          "name": "Какво ще стане с този код? int a = 0; Console.WriteLine(a…",
+          "text": "<p>Какво ще стане с този код?</p><pre>int a = 0;\nConsole.WriteLine(a != 0 &amp;&amp; 10 / a &gt; 2);</pre>",
+          "answers": [
+            "Ще отпечата False",
+            "Ще отпечата True",
+            "Ще спре с DivideByZeroException",
+            "Няма да се компилира"
+          ],
+          "correct": 0,
+          "generalfeedback": "a != 0 е false, затова &amp;&amp; прескача делението."
+        },
+        {
+          "type": "multichoice",
+          "name": "Какво ще стане с този код? Внимание: операцията е &, а не…",
+          "text": "<p>Какво ще стане с този код? Внимание: операцията е &amp;, а не &amp;&amp;.</p><pre>int a = 0;\nConsole.WriteLine(a != 0 &amp; 10 / a &gt; 2);</pre>",
+          "answers": [
+            "Ще спре с DivideByZeroException",
+            "Ще отпечата False",
+            "Ще отпечата True",
+            "Няма да се компилира"
+          ],
+          "correct": 0,
+          "generalfeedback": "&amp; винаги изчислява и двете страни, затова се стига до 10 / 0."
+        },
+        {
+          "type": "multichoice",
+          "name": "Какво ще отпечата кодът? Console.WriteLine(true || false …",
+          "text": "<p>Какво ще отпечата кодът?</p><pre>Console.WriteLine(true || false &amp;&amp; false);</pre>",
+          "answers": [
+            "True",
+            "False",
+            "true",
+            "Грешка при компилация"
+          ],
+          "correct": 0,
+          "generalfeedback": "&amp;&amp; е преди ||: true || (false &amp;&amp; false) е true || false, тоест True."
+        },
+        {
+          "type": "multichoice",
+          "name": "За кои цели числа x е вярно условието? x >= 1 && x <= -5",
+          "text": "<p>За кои цели числа x е вярно условието?</p><pre>x &gt;= 1 &amp;&amp; x &lt;= -5</pre>",
+          "answers": [
+            "За никои",
+            "За всички",
+            "За числата от -5 до 1",
+            "Само за 1 и -5"
+          ],
+          "correct": 0,
+          "generalfeedback": "Няма число, което да е поне 1 и същевременно най-много -5."
+        },
+        {
+          "type": "multichoice",
+          "name": "Кой израз е равносилен на този? !(x >= 1 && x <= 5)",
+          "text": "<p>Кой израз е равносилен на този?</p><pre>!(x &gt;= 1 &amp;&amp; x &lt;= 5)</pre>",
+          "answers": [
+            "x &lt; 1 || x &gt; 5",
+            "x &lt; 1 &amp;&amp; x &gt; 5",
+            "x &lt;= 1 || x &gt;= 5",
+            "x &gt; 1 &amp;&amp; x &lt; 5"
+          ],
+          "correct": 0,
+          "generalfeedback": "Де Морган: &amp;&amp; става ||, а всяко сравнение се обръща."
+        },
+        {
+          "type": "multichoice",
+          "name": "Какво ще отпечата кодът? string color = \"red\"; if (color …",
+          "text": "<p>Какво ще отпечата кодът?</p><pre>string color = \"red\";\nif (color == \"red\")\n    Console.WriteLine(\"tomato\");\nelse\n    Console.WriteLine(\"banana\");\nConsole.WriteLine(\"bye\");</pre>",
+          "answers": [
+            "tomato и bye",
+            "само tomato",
+            "banana и bye",
+            "tomato, banana и bye"
+          ],
+          "correct": 0,
+          "generalfeedback": "Без { } към else принадлежи само следващата команда. bye се печата винаги."
+        },
+        {
+          "type": "multichoice",
+          "name": "Какво ще отпечата кодът? double grade = 5.50; if (grade >…",
+          "text": "<p>Какво ще отпечата кодът?</p><pre>double grade = 5.50;\nif (grade &gt;= 5.50)\n{ Console.WriteLine(\"Excellent!\"); }\nelse\n{ Console.WriteLine(\"Not excellent.\"); }</pre>",
+          "answers": [
+            "Excellent!",
+            "Not excellent.",
+            "И двете",
+            "Нищо"
+          ],
+          "correct": 0,
+          "generalfeedback": "&gt;= включва и равенството."
+        },
+        {
+          "type": "multichoice",
+          "name": "Защо този код не се компилира? int day = 12; if (day >= 1…",
+          "text": "<p>Защо този код не се компилира?</p><pre>int day = 12;\nif (day &gt;= 10)\n{\n    int salary = 900;\n}\nConsole.WriteLine(salary);</pre>",
+          "answers": [
+            "salary съществува само в блока на if",
+            "Липсва else",
+            "900 не се побира в int",
+            "Липсва ; след if"
+          ],
+          "correct": 0,
+          "generalfeedback": "Обхватът на salary е блокът { }. Трябва да се декларира преди if."
+        },
+        {
+          "type": "multichoice",
+          "name": "Обещание: „Ако вали, взимам чадър.“ Кога е нарушено?",
+          "text": "Обещание: „Ако вали, взимам чадър.“ Кога е нарушено?",
+          "answers": [
+            "Вали, а нямам чадър",
+            "Не вали, а имам чадър",
+            "Не вали и нямам чадър",
+            "Вали и имам чадър"
+          ],
+          "correct": 0,
+          "generalfeedback": "Импликацията е невярна само при вярно условие и невярно следствие."
+        }
+      ]
+    }
+  ]
+}
