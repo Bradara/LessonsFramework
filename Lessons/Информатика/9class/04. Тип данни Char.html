@@ -873,6 +873,85 @@ Console.WriteLine(c);`,
   renderQuiz();
 })();
     </script>
+<!-- pills-carousel -->
+<style>
+.pills-bar{display:flex;align-items:center;gap:6px;padding:6px;margin-bottom:22px;background:#f5f3ff;border-radius:24px;position:sticky;top:8px;z-index:5;box-shadow:0 2px 10px rgba(76,58,138,.12)}
+.pills-bar .lesson-pills{flex:1;min-width:0;display:flex;flex-wrap:nowrap;gap:8px;padding:4px;margin:0;background:none;border-radius:0;position:static;overflow-x:auto;scrollbar-width:none;--l:0px;--r:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}
+.pills-bar .lesson-pills::-webkit-scrollbar{display:none}
+.pills-bar .pill{flex:none;white-space:nowrap}
+.pills-ctl{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:36px;height:36px;padding:0;border:0;border-radius:999px;background:#fff;color:#764ba2;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:background .2s,color .2s,opacity .2s}
+.pills-ctl:hover:not(:disabled){background:#764ba2;color:#fff}
+.pills-ctl:focus-visible{outline:3px solid #a78bfa;outline-offset:2px}
+.pills-ctl:disabled{opacity:.3;cursor:default}
+.pills-ctl svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.pills-all{padding:0 12px}
+.pills-bar.fits .pills-ctl,.pills-bar.open .pills-arrow{display:none}
+.pills-bar.open{align-items:flex-start}
+.pills-bar.open .lesson-pills{flex-wrap:wrap;max-height:60vh;overflow-y:auto;-webkit-mask-image:none;mask-image:none}
+.pills-bar.open .pills-all svg{transform:rotate(180deg)}
+@media (max-width:768px){.pills-bar{top:4px;margin-right:14px}.pills-arrow,.pills-all span{display:none}.pills-all{padding:0}}
+</style>
+<script>
+// Хапчетата на един ред: избраното се центрира, стрелките превъртат, „Всички“ разгъва.
+// Блокът е еднакъв във всички уроци и разчита само на .lesson-pills > .pill(.active).
+(function () {
+    var nav = document.querySelector('.lesson-pills');
+    if (!nav || nav.closest('.pills-bar')) return;
+    var smooth = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    var bar = document.createElement('div'), width = 0;
+    bar.className = 'pills-bar';
+    nav.parentNode.insertBefore(bar, nav);
+    function ctl(cls, label, path, text) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'pills-ctl ' + cls; b.title = label; b.setAttribute('aria-label', label);
+        b.innerHTML = (text ? '<span>' + text + '</span>' : '') + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>';
+        bar.appendChild(b);
+        return b;
+    }
+    var prev = ctl('pills-arrow', 'Превърти подтемите наляво', 'M15 5l-7 7 7 7');
+    bar.appendChild(nav);
+    var next = ctl('pills-arrow', 'Превърти подтемите надясно', 'M9 5l7 7-7 7');
+    var all = ctl('pills-all', 'Всички подтеми', 'M5 9l7 7 7-7', 'Всички');
+    function isOpen() { return bar.classList.contains('open'); }
+    function update() {
+        var max = nav.scrollWidth - nav.clientWidth, x = nav.scrollLeft;
+        if (!isOpen() && nav.clientWidth) bar.classList.toggle('fits', max <= 2);
+        prev.disabled = x <= 2;
+        next.disabled = x >= max - 2;
+        nav.style.setProperty('--l', x > 2 ? '28px' : '0px');
+        nav.style.setProperty('--r', x < max - 2 ? '28px' : '0px');
+    }
+    // Превърта се само самата лента, за да не подскача страницата.
+    function center(animate) {
+        var p = nav.querySelector('.pill.active');
+        if (!p || !nav.clientWidth) return;
+        var r = p.getBoundingClientRect(), n = nav.getBoundingClientRect();
+        nav.scrollTo({ left: nav.scrollLeft + r.left - n.left - (n.width - r.width) / 2, behavior: animate ? smooth : 'auto' });
+    }
+    function setOpen(open) {
+        var label = open ? 'Свий на един ред' : 'Всички подтеми';
+        bar.classList.toggle('open', open);
+        all.setAttribute('aria-expanded', String(open));
+        all.setAttribute('aria-label', label); all.title = label;
+        all.firstElementChild.textContent = open ? 'Свий' : 'Всички';
+        update();
+    }
+    function page(d) { nav.scrollBy({ left: d * nav.clientWidth * 0.7, behavior: smooth }); }
+    prev.addEventListener('click', function () { page(-1); });
+    next.addEventListener('click', function () { page(1); });
+    all.addEventListener('click', function () { setOpen(!isOpen()); if (!isOpen()) center(false); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('.pill') && isOpen()) { setOpen(false); center(false); } });
+    nav.addEventListener('scroll', update, { passive: true });
+    new MutationObserver(function () { if (isOpen()) setOpen(false); center(true); }).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    new ResizeObserver(function () {
+        var w = nav.clientWidth;
+        if (w && w !== width && !isOpen()) center(false);
+        width = w; update();
+    }).observe(nav);
+    setOpen(false);
+    center(false);
+})();
+</script>
 <!-- fullscreen-toggle: мини бутон горе вдясно за цял екран (виж README). В Moodle iframe-ът трябва да има allowfullscreen, иначе бутонът се скрива сам. -->
 <style>
 #fs-toggle{position:fixed;top:10px;right:10px;z-index:2147483000;width:34px;height:34px;padding:0;border:0;border-radius:8px;background:rgba(15,23,42,.55);color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;opacity:.75;transition:opacity .2s,background .2s}
