@@ -207,6 +207,9 @@
         .pager-btn:hover:not(:disabled) { background: #764ba2; color: white; }
         .pager-btn:disabled { opacity: .35; cursor: default; }
         .pager-pos { font-size: 0.9rem; color: #777; font-weight: 600; }
+        .pager-btn, .pager-pos { white-space: nowrap; }
+        @media (max-width: 480px) { .lesson-pager { gap: 8px; } .lesson-pager .pager-btn { padding: 8px 12px; font-size: .85rem; } }
+        @media (max-width: 380px) { .lesson-pager .pager-btn { font-size: 0; gap: 0; } .lesson-pager .pager-btn i { font-size: 1rem; } }
 
         @media (max-width: 768px) {
             .lesson-pills { border-radius: 16px; position: static; }
@@ -1452,6 +1455,197 @@ mindmap
     center(false);
 })();
 </script>
+<!-- presentation-mode: бутон „Презентация“ над хапчетата; еднакъв във всички уроци -->
+<style>
+.ps-open{display:inline-flex;align-items:center;gap:8px;justify-self:start;margin:0 0 14px;padding:10px 18px;border:0;border-radius:10px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;font:inherit;font-weight:600;font-size:.95rem;cursor:pointer}
+.ps-open:hover{box-shadow:0 4px 12px rgba(102,126,234,.4)}
+.sec-head .ps-open{margin:0}
+html.presenting,html.presenting body{overflow:hidden}
+html.presenting #fs-toggle{display:none!important}
+#present{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:#fff}
+#present[hidden],.ps-off,.ps-stage .detail .chip,.ps-stage #tryBranch{display:none!important}
+.ps-stage{flex:1;min-height:0;overflow:auto;display:grid;align-content:safe center;justify-items:center}
+.ps-stage>*{width:100%;max-width:1240px;min-width:0;box-sizing:border-box;padding:18px 28px!important;animation:none!important}
+.ps-stage .detail{border:0;border-radius:0;box-shadow:none}
+.ps-stage .detail h3{font-size:1.7rem;line-height:1.2;color:#4c3a8a}
+.ps-stage .detail li{font-size:1.15em}
+.ps-stage .detail .rtable{font-size:15px}
+.ps-stage .person img{width:144px;height:180px}
+.ps-stage .sw{transition:none} /* иначе мащабът се мери по средата на анимацията */
+.ps-stage .ps-item{transition:opacity .3s}
+.ps-stage .ps-wait{opacity:0;visibility:hidden}
+.ps-progress{height:4px;background:#ece8fa}
+.ps-progress div{height:100%;background:linear-gradient(90deg,#667eea,#764ba2);transition:width .3s}
+.ps-ctl{display:flex;align-items:center;gap:10px;padding:8px 16px;background:#f5f3ff}
+.ps-ctl .pager-btn{padding:6px 16px}
+#psPos{flex:1;text-align:center;font-weight:600;color:#4c3a8a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:600px){.ps-stage>*{padding:14px!important}.ps-ctl .pager-btn span{display:none}}
+</style>
+<script>
+// Всяка подтема се разделя на слайдове, а точките и картите се появяват една по една.
+// Работи и с #detail (BR[]), и със секции .lesson-sec; разчита само на .lesson-pills > .pill(.active).
+(function () {
+  const nav = document.querySelector(".lesson-pills");
+  if (!nav) return;
+  const $ = (id) => document.getElementById(id);
+  const pills = Array.from(nav.querySelectorAll(".pill"));
+  const bar = nav.closest(".pills-bar") || nav, head = bar.parentNode.querySelector(".sec-head");
+  const open = document.createElement("button");
+  open.type = "button"; open.className = "ps-open"; open.id = "psOpen";
+  open.innerHTML = '<i class="fas fa-display"></i> Презентация';
+  if (head) head.appendChild(open); else bar.before(open);
+
+  const layer = document.createElement("div");
+  layer.id = "present"; layer.hidden = true;
+  layer.setAttribute("role", "dialog"); layer.setAttribute("aria-modal", "true"); layer.setAttribute("aria-label", "Презентация на урока");
+  layer.innerHTML = '<div class="ps-stage" id="psStage"></div><div class="ps-progress"><div id="psBar"></div></div><div class="ps-ctl">' +
+    '<button type="button" class="pager-btn" id="psPrev" aria-label="Назад"><i class="fas fa-arrow-left"></i> <span>Назад</span></button>' +
+    '<span id="psPos" aria-live="polite"></span>' +
+    '<button type="button" class="pager-btn" id="psNext" aria-label="Напред"><span>Напред</span> <i class="fas fa-arrow-right"></i></button>' +
+    '<button type="button" class="pager-btn" id="psExit" aria-label="Край на презентацията" title="Край (Esc)"><i class="fas fa-xmark"></i> <span>Край</span></button></div>';
+  document.body.appendChild(layer);
+  const stage = $("psStage"), page = document.querySelector(".container"), home = document.createComment("ps-home");
+  if (nav.closest(".lesson")) stage.classList.add("lesson"); // стиловете на секциите са под .lesson
+
+  let on = false, full = false, cur = 0, part = 0, shown = 1, box = null, blocks = [], slides = [];
+  const active = () => Math.max(0, pills.findIndex((p) => p.classList.contains("active")));
+  const items = () => slides[part].items;
+
+  // #detail: правила | таблица/схема | код и бележка
+  function buildDetail() {
+    const split = box.querySelector(":scope > .split"), ul = box.querySelector(split ? ".split ul" : ":scope > ul");
+    const code = Array.from(box.querySelectorAll(":scope > pre.code, :scope > .note"));
+    const extra = Array.from(split ? split.firstElementChild.children : box.children).filter((e) => e !== ul && !code.includes(e) && !e.matches(".chip, h3, .detail-sub, .btn"));
+    // две графики се делят: първата е до правилата, втората – до таблицата
+    const figs = split ? Array.from(split.lastElementChild.children) : [], two = extra.length > 0 && figs.length === 2;
+    blocks = [ul].concat(extra, code, figs, split || []);
+    const wrap = split ? [split] : [];
+    slides = [{ show: wrap.concat(ul, two ? figs[0] : figs), items: Array.from(ul.children) }];
+    if (extra.length) slides.push({ show: wrap.concat(extra, two ? figs[1] : figs), items: [] });
+    if (code.length) slides.push({ show: code, items: [] });
+  }
+  // .lesson-sec: всеки слайд е въвеждащ текст + един списък, група карти, таблица или каре
+  function buildSection() {
+    blocks = Array.from(box.children).slice(1);
+    slides = [];
+    let s = null, done = true;
+    Array.from(blocks).forEach((b) => {
+      const major = b.matches("ul, ol, table, div");
+      if (!s || (done && !b.matches(".note-small")) || (b.matches("h3") && s.show.length)) { slides.push(s = { show: [], items: [] }); done = false; }
+      s.show.push(b);
+      if (!major) return;
+      done = true;
+      if (!b.matches("ul, ol, .net-grid")) return;
+      s.items = Array.from(b.children);
+      if (b.matches(".net-grid") && s.items.length > 4) { // много карти: на два слайда, за да останат четливи
+        const second = s.items.splice(Math.ceil(s.items.length / 2));
+        blocks = blocks.concat(s.items, second);
+        s.show.push(...s.items);
+        slides.push(s = { show: [b].concat(second), items: second });
+      }
+    });
+  }
+  function release() {
+    if (!box) return;
+    box.querySelectorAll(".ps-off, .ps-wait, .ps-item").forEach((e) => e.classList.remove("ps-off", "ps-wait", "ps-item"));
+    box.style.zoom = "";
+    home.replaceWith(box);
+    box = null;
+  }
+  function go(k, last) {
+    release();
+    if (k !== active()) pills[k].click();
+    cur = k;
+    box = $("detail") || $("sec-" + pills[k].dataset.sec);
+    box.before(home);
+    stage.appendChild(box);
+    if (box.id === "detail") buildDetail(); else buildSection();
+    slides.forEach((s) => s.items.forEach((e) => e.classList.add("ps-item")));
+    part = last ? slides.length - 1 : 0;
+    shown = last ? items().length : 1;
+    draw(); fit();
+  }
+  function draw() {
+    blocks.forEach((b) => b.classList.toggle("ps-off", !slides[part].show.includes(b)));
+    items().forEach((e, i) => e.classList.toggle("ps-wait", i >= shown));
+    $("psPos").textContent = (cur + 1) + " / " + pills.length + " · " + pills[cur].textContent.trim();
+    $("psBar").style.width = 100 * (cur + (part + 1) / slides.length) / pills.length + "%";
+    $("psPrev").disabled = cur === 0 && part === 0 && shown <= 1;
+    $("psNext").disabled = cur === pills.length - 1 && part === slides.length - 1 && shown >= items().length;
+  }
+  // най-големият мащаб, при който слайдът се събира и по височина, и по ширина
+  function fit() {
+    if (!on) return;
+    const narrow = window.innerWidth < 900, min = narrow ? 1 : 0.9;
+    const fits = (z) => {
+      box.style.zoom = z;
+      return stage.scrollHeight <= stage.clientHeight && stage.scrollWidth <= stage.clientWidth && !Array.from(box.querySelectorAll("pre.code, .table-scroll")).some((e) => e.scrollWidth > e.clientWidth + 1);
+    };
+    let lo = min, hi = narrow ? 1.3 : Math.max(min, Math.min(2.6, stage.clientWidth / 860));
+    stage.style.overflow = "hidden"; // без скролбар, за да не влияе на измерването
+    if (!fits(hi)) {
+      for (let i = 0; i < 8; i++) { const m = (lo + hi) / 2; if (fits(m)) lo = m; else hi = m; }
+      while (!fits(lo) && lo > min) lo -= 0.02;
+    }
+    // на телефон височината може да се превърта, но широчината трябва да се събира
+    for (let z = min; z > 0.6 && stage.scrollWidth > stage.clientWidth; ) box.style.zoom = z -= 0.02;
+    stage.style.overflow = "";
+    stage.scrollTop = 0;
+  }
+  function turn(p, all) { part = p; shown = all ? items().length : 1; draw(); fit(); }
+  function step(dir) {
+    if (dir > 0) {
+      if (shown < items().length) { shown++; draw(); items()[shown - 1].scrollIntoView({ block: "nearest" }); }
+      else if (part < slides.length - 1) turn(part + 1, false);
+      else if (cur < pills.length - 1) go(cur + 1, false);
+    } else {
+      if (shown > 1 && items().length) { shown--; draw(); }
+      else if (part > 0) turn(part - 1, true);
+      else if (cur > 0) go(cur - 1, true);
+    }
+  }
+  function start() {
+    const root = document.documentElement;
+    on = true;
+    root.classList.add("presenting");
+    layer.hidden = false;
+    if (page) page.inert = true;
+    go(active(), false);
+    $("psNext").focus();
+    // в iframe без allow="fullscreen" остава презентация в рамките на прозореца
+    if (document.fullscreenEnabled && !document.fullscreenElement) root.requestFullscreen().then(() => { full = true; }, () => {});
+  }
+  function stop() {
+    if (!on) return;
+    on = false;
+    release();
+    document.documentElement.classList.remove("presenting");
+    layer.hidden = true;
+    if (page) page.inert = false;
+    if (full && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    full = false;
+    pills[cur].click(); // лентата се центрира отново
+    open.focus();
+  }
+  open.addEventListener("click", start);
+  $("psExit").addEventListener("click", stop);
+  $("psPrev").addEventListener("click", () => step(-1));
+  $("psNext").addEventListener("click", () => step(1));
+  window.addEventListener("resize", fit);
+  document.addEventListener("fullscreenchange", () => { if (full && !document.fullscreenElement) stop(); });
+  document.addEventListener("keydown", (e) => {
+    if (!on || e.ctrlKey || e.altKey || e.metaKey) return;
+    const inField = e.target.matches("input, select"), onButton = e.target.matches("button");
+    let dir = 0;
+    // PageUp/PageDown изпращат дистанционните за презентации – работят винаги
+    if (e.key === "PageDown" || (e.key === "ArrowRight" && !inField) || (e.key === " " && !inField && !onButton)) dir = 1;
+    else if (e.key === "PageUp" || (e.key === "ArrowLeft" && !inField)) dir = -1;
+    else if (e.key === "Escape") { stop(); return; }
+    if (dir) { e.preventDefault(); step(dir); }
+  });
+})();
+</script>
+
 <!-- fullscreen-toggle: мини бутон горе вдясно за цял екран (виж README). В Moodle iframe-ът трябва да има allowfullscreen, иначе бутонът се скрива сам. -->
 <style>
 #fs-toggle{position:fixed;top:10px;right:10px;z-index:2147483000;width:34px;height:34px;padding:0;border:0;border-radius:8px;background:rgba(15,23,42,.55);color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;opacity:.75;transition:opacity .2s,background .2s}
