@@ -45,6 +45,11 @@
     "path": "Lessons/IT/8 клас/10. Инсталиране деинсталиране и идентифициране.html"
   },
   {
+    "name": "11. Практическа работа с инсталиране и деинсталиране на софтуер и откриване на проблеми",
+    "type": "file",
+    "path": "Lessons/IT/8 клас/11. Практическа работа с инсталиране и деинсталиране на софтуер и откриване на проблеми.html"
+  },
+  {
     "name": "2. data-guardian",
     "type": "file",
     "path": "Lessons/IT/8 клас/2. data-guardian.html"
@@ -250,14 +255,14 @@
     "path": "Lessons/Other/SchoolLibrary/"
   },
   {
-    "name": "img",
-    "type": "folder",
-    "path": "Lessons/Other/SchoolLibrary/img/"
-  },
-  {
     "name": "SchoolLibrary - представяне",
     "type": "file",
     "path": "Lessons/Other/SchoolLibrary/SchoolLibrary - представяне.html"
+  },
+  {
+    "name": "img",
+    "type": "folder",
+    "path": "Lessons/Other/SchoolLibrary/img/"
   },
   {
     "name": "Роботика",
@@ -275,11 +280,6 @@
     "path": "Lessons/Quizzes/"
   },
   {
-    "name": "Informatics",
-    "type": "folder",
-    "path": "Lessons/Quizzes/Informatics/"
-  },
-  {
     "name": "IT",
     "type": "folder",
     "path": "Lessons/Quizzes/IT/"
@@ -288,6 +288,11 @@
     "name": "stani-bogat",
     "type": "file",
     "path": "Lessons/Quizzes/IT/stani-bogat.html"
+  },
+  {
+    "name": "Informatics",
+    "type": "folder",
+    "path": "Lessons/Quizzes/Informatics/"
   },
   {
     "name": "Информатика",
@@ -318,6 +323,11 @@
     "name": "18. Низове в C",
     "type": "file",
     "path": "Lessons/Информатика/9class/18. Низове в C.html"
+  },
+  {
+    "name": "summaries",
+    "type": "folder",
+    "path": "Lessons/Информатика/9class/summaries/"
   },
   {
     "name": "Булев тип, булева алгебра и логически изрази",
